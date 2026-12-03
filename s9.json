@@ -1,0 +1,1365 @@
+{
+ "200": {
+  "n": 200,
+  "title": "Make membership decisions reversible and allow reapplying.",
+  "state": "OPEN",
+  "who": [],
+  "est": 240.0,
+  "prio": "P0",
+  "epic": "Teams, roles & scheduling",
+  "tt": "Backend",
+  "labels": [
+   "enhancement"
+  ],
+  "parent": 285,
+  "blockedBy": [],
+  "blocking": []
+ },
+ "577": {
+  "n": 577,
+  "title": "Restyle the Discussions screens to match the Figma",
+  "state": "OPEN",
+  "who": [
+   "nestama4real"
+  ],
+  "est": 500.0,
+  "prio": "P2",
+  "epic": "Communication",
+  "tt": "Frontend",
+  "labels": [
+   "enhancement"
+  ],
+  "parent": 31,
+  "blockedBy": [],
+  "blocking": []
+ },
+ "296": {
+  "n": 296,
+  "title": "Show the volunteer the status of their application",
+  "state": "OPEN",
+  "who": [],
+  "est": 150.0,
+  "prio": "P0",
+  "epic": "Organization & event setup",
+  "tt": "Frontend",
+  "labels": [
+   "enhancement"
+  ],
+  "parent": 285,
+  "blockedBy": [],
+  "blocking": []
+ },
+ "474": {
+  "n": 474,
+  "title": "Hide the teams' members from candidates",
+  "state": "OPEN",
+  "who": [],
+  "est": 60.0,
+  "prio": "P2",
+  "epic": "Project foundations",
+  "tt": "Backend",
+  "labels": [
+   "enhancement"
+  ],
+  "parent": null,
+  "blockedBy": [],
+  "blocking": []
+ },
+ "506": {
+  "n": 506,
+  "title": "Share the QR code as an image",
+  "state": "OPEN",
+  "who": [
+   "Dimspronos"
+  ],
+  "est": 180.0,
+  "prio": "P2",
+  "epic": "Organization & event setup",
+  "tt": "Frontend",
+  "labels": [
+   "enhancement"
+  ],
+  "parent": 501,
+  "blockedBy": [],
+  "blocking": []
+ },
+ "595": {
+  "n": 595,
+  "title": "Notify organizers of new applications",
+  "state": "OPEN",
+  "who": [],
+  "est": 90.0,
+  "prio": "P2",
+  "epic": "Communication",
+  "tt": "Backend",
+  "labels": [
+   "enhancement"
+  ],
+  "parent": 588,
+  "blockedBy": [],
+  "blocking": []
+ },
+ "702": {
+  "n": 702,
+  "title": "Pin the latest announcement under the header",
+  "state": "OPEN",
+  "who": [
+   "nestama4real"
+  ],
+  "est": 60.0,
+  "prio": "P2",
+  "epic": "Communication",
+  "tt": "Frontend",
+  "labels": [
+   "enhancement"
+  ],
+  "parent": 577,
+  "blockedBy": [
+   700,
+   666
+  ],
+  "blocking": []
+ },
+ "705": {
+  "n": 705,
+  "title": "Mark a channel as read only once it is seen",
+  "state": "OPEN",
+  "who": [
+   "nestama4real"
+  ],
+  "est": 60.0,
+  "prio": "P2",
+  "epic": "Communication",
+  "tt": "Backend",
+  "labels": [
+   "enhancement"
+  ],
+  "parent": 577,
+  "blockedBy": [
+   704
+  ],
+  "blocking": [
+   716,
+   715
+  ]
+ },
+ "706": {
+  "n": 706,
+  "title": "Show the last message and unread count of a channel",
+  "state": "OPEN",
+  "who": [
+   "nestama4real"
+  ],
+  "est": 60.0,
+  "prio": "P2",
+  "epic": "Communication",
+  "tt": "Frontend",
+  "labels": [
+   "enhancement"
+  ],
+  "parent": 577,
+  "blockedBy": [
+   697
+  ],
+  "blocking": [
+   707
+  ]
+ },
+ "707": {
+  "n": 707,
+  "title": "Load the last message and unread count of each channel",
+  "state": "OPEN",
+  "who": [
+   "nestama4real"
+  ],
+  "est": 60.0,
+  "prio": "P2",
+  "epic": "Communication",
+  "tt": "Backend",
+  "labels": [
+   "enhancement"
+  ],
+  "parent": 577,
+  "blockedBy": [
+   706,
+   704,
+   703
+  ],
+  "blocking": []
+ },
+ "715": {
+  "n": 715,
+  "title": "Show where the unread messages start in the chat",
+  "state": "OPEN",
+  "who": [
+   "nestama4real"
+  ],
+  "est": 60.0,
+  "prio": "P2",
+  "epic": "Communication",
+  "tt": "Frontend",
+  "labels": [
+   "enhancement"
+  ],
+  "parent": 577,
+  "blockedBy": [
+   705,
+   698
+  ],
+  "blocking": []
+ },
+ "716": {
+  "n": 716,
+  "title": "Bring the user back down to the new messages",
+  "state": "OPEN",
+  "who": [
+   "nestama4real"
+  ],
+  "est": 60.0,
+  "prio": "P2",
+  "epic": "Communication",
+  "tt": "Frontend",
+  "labels": [
+   "enhancement"
+  ],
+  "parent": 577,
+  "blockedBy": [
+   705,
+   698
+  ],
+  "blocking": []
+ },
+ "733": {
+  "n": 733,
+  "title": "Break a chat group after a long gap",
+  "state": "OPEN",
+  "who": [
+   "nestama4real"
+  ],
+  "est": 45.0,
+  "prio": "P2",
+  "epic": "Communication",
+  "tt": "Frontend",
+  "labels": [
+   "enhancement"
+  ],
+  "parent": 577,
+  "blockedBy": [
+   698
+  ],
+  "blocking": []
+ },
+ "765": {
+  "n": 765,
+  "title": "Call the join code by one name",
+  "state": "OPEN",
+  "who": [],
+  "est": 30.0,
+  "prio": "P2",
+  "epic": "Organization & event setup",
+  "tt": "Frontend",
+  "labels": [
+   "refactor"
+  ],
+  "parent": 501,
+  "blockedBy": [],
+  "blocking": []
+ },
+ "693": {
+  "n": 693,
+  "title": "Report and block from the chat",
+  "state": "OPEN",
+  "who": [
+   "Lvuilleum"
+  ],
+  "est": 150.0,
+  "prio": "P0",
+  "epic": "Communication",
+  "tt": "Frontend",
+  "labels": [
+   "enhancement"
+  ],
+  "parent": 686,
+  "blockedBy": [],
+  "blocking": []
+ },
+ "694": {
+  "n": 694,
+  "title": "Show the reports of an event to its organizer",
+  "state": "OPEN",
+  "who": [
+   "Lvuilleum"
+  ],
+  "est": 150.0,
+  "prio": "P0",
+  "epic": "Communication",
+  "tt": "Frontend",
+  "labels": [
+   "enhancement"
+  ],
+  "parent": 686,
+  "blockedBy": [],
+  "blocking": []
+ },
+ "749": {
+  "n": 749,
+  "title": "Confirm the choice between Volunteer and Organizer",
+  "state": "OPEN",
+  "who": [
+   "luigiIeracitano"
+  ],
+  "est": 60.0,
+  "prio": "P1",
+  "epic": "Sign-in & app modes",
+  "tt": "Frontend",
+  "labels": [
+   "enhancement"
+  ],
+  "parent": 792,
+  "blockedBy": [],
+  "blocking": [
+   748
+  ]
+ },
+ "748": {
+  "n": 748,
+  "title": "Introduce the app on its first screens",
+  "state": "OPEN",
+  "who": [
+   "luigiIeracitano"
+  ],
+  "est": 180.0,
+  "prio": "P1",
+  "epic": "Sign-in & app modes",
+  "tt": "Frontend",
+  "labels": [
+   "enhancement"
+  ],
+  "parent": 792,
+  "blockedBy": [
+   749
+  ],
+  "blocking": []
+ },
+ "690": {
+  "n": 690,
+  "title": "Add the deletion of the account to Settings",
+  "state": "OPEN",
+  "who": [
+   "sefaav"
+  ],
+  "est": 210.0,
+  "prio": "P0",
+  "epic": "Volunteer profile",
+  "tt": "Frontend",
+  "labels": [
+   "enhancement"
+  ],
+  "parent": 685,
+  "blockedBy": [
+   689
+  ],
+  "blocking": []
+ },
+ "739": {
+  "n": 739,
+  "title": "Follow the volunteer's application status live",
+  "state": "OPEN",
+  "who": [],
+  "est": 150.0,
+  "prio": "P1",
+  "epic": "Organization & event setup",
+  "tt": "Backend",
+  "labels": [
+   "enhancement"
+  ],
+  "parent": 285,
+  "blockedBy": [],
+  "blocking": []
+ },
+ "747": {
+  "n": 747,
+  "title": "Remove the coordinate fields from the forms",
+  "state": "OPEN",
+  "who": [],
+  "est": 90.0,
+  "prio": "P1",
+  "epic": "Organization & event setup",
+  "tt": "Frontend",
+  "labels": [
+   "enhancement"
+  ],
+  "parent": 288,
+  "blockedBy": [],
+  "blocking": []
+ },
+ "740": {
+  "n": 740,
+  "title": "Find why the map's pin disappears or the map gets stuck",
+  "state": "OPEN",
+  "who": [
+   "yuaelTek"
+  ],
+  "est": 120.0,
+  "prio": "P1",
+  "epic": "Event-day coverage",
+  "tt": "Frontend",
+  "labels": [
+   "bug"
+  ],
+  "parent": 793,
+  "blockedBy": [],
+  "blocking": []
+ },
+ "801": {
+  "n": 801,
+  "title": "Delete an event from the organizer's app",
+  "state": "OPEN",
+  "who": [
+   "thibaudPn"
+  ],
+  "est": 180.0,
+  "prio": "P0",
+  "epic": "Organization & event setup",
+  "tt": "Frontend",
+  "labels": [
+   "enhancement"
+  ],
+  "parent": 170,
+  "blockedBy": [
+   800
+  ],
+  "blocking": [
+   802
+  ]
+ },
+ "802": {
+  "n": 802,
+  "title": "Show the members that their event was deleted",
+  "state": "OPEN",
+  "who": [
+   "thibaudPn"
+  ],
+  "est": 320.0,
+  "prio": "P2",
+  "epic": "Organization & event setup",
+  "tt": "Frontend",
+  "labels": [
+   "enhancement"
+  ],
+  "parent": 170,
+  "blockedBy": [
+   801
+  ],
+  "blocking": []
+ },
+ "817": {
+  "n": 817,
+  "title": "Clean up residual data after account deletion",
+  "state": "OPEN",
+  "who": [
+   "sefaav"
+  ],
+  "est": 210.0,
+  "prio": "P1",
+  "epic": "Project foundations",
+  "tt": "Backend",
+  "labels": [
+   "enhancement"
+  ],
+  "parent": 685,
+  "blockedBy": [
+   689
+  ],
+  "blocking": []
+ },
+ "822": {
+  "n": 822,
+  "title": "Redesign the requests list",
+  "state": "OPEN",
+  "who": [
+   "nestama4real"
+  ],
+  "est": 120.0,
+  "prio": "P1",
+  "epic": "Teams, roles & scheduling",
+  "tt": "Frontend",
+  "labels": [
+   "enhancement"
+  ],
+  "parent": 502,
+  "blockedBy": [],
+  "blocking": []
+ },
+ "825": {
+  "n": 825,
+  "title": "Share the shift picking rules of Join event and Change my shifts",
+  "state": "OPEN",
+  "who": [
+   "nestama4real"
+  ],
+  "est": 60.0,
+  "prio": "P1",
+  "epic": "Teams, roles & scheduling",
+  "tt": "Frontend",
+  "labels": [
+   "refactor"
+  ],
+  "parent": 502,
+  "blockedBy": [],
+  "blocking": [
+   925
+  ]
+ },
+ "873": {
+  "n": 873,
+  "title": "Redesign the live map",
+  "state": "OPEN",
+  "who": [],
+  "est": null,
+  "prio": "P2",
+  "epic": "Event-day coverage",
+  "tt": "Other",
+  "labels": [
+   "enhancement"
+  ],
+  "parent": null,
+  "blockedBy": [],
+  "blocking": []
+ },
+ "875": {
+  "n": 875,
+  "title": "Redesign the mission pins",
+  "state": "OPEN",
+  "who": [],
+  "est": 150.0,
+  "prio": "P2",
+  "epic": "Event-day coverage",
+  "tt": "Frontend",
+  "labels": [
+   "enhancement"
+  ],
+  "parent": 873,
+  "blockedBy": [
+   874
+  ],
+  "blocking": [
+   876
+  ]
+ },
+ "876": {
+  "n": 876,
+  "title": "Merge the missions sharing a place",
+  "state": "OPEN",
+  "who": [],
+  "est": 90.0,
+  "prio": "P2",
+  "epic": "Event-day coverage",
+  "tt": "Frontend",
+  "labels": [
+   "enhancement"
+  ],
+  "parent": 873,
+  "blockedBy": [
+   875
+  ],
+  "blocking": []
+ },
+ "877": {
+  "n": 877,
+  "title": "Raise a mission card on tap",
+  "state": "OPEN",
+  "who": [],
+  "est": 180.0,
+  "prio": "P2",
+  "epic": "Event-day coverage",
+  "tt": "Frontend",
+  "labels": [
+   "enhancement"
+  ],
+  "parent": 873,
+  "blockedBy": [
+   874
+  ],
+  "blocking": [
+   886,
+   880,
+   879,
+   878
+  ]
+ },
+ "878": {
+  "n": 878,
+  "title": "Swipe between missions in the card",
+  "state": "OPEN",
+  "who": [],
+  "est": 120.0,
+  "prio": "P2",
+  "epic": "Event-day coverage",
+  "tt": "Frontend",
+  "labels": [
+   "enhancement"
+  ],
+  "parent": 873,
+  "blockedBy": [
+   877
+  ],
+  "blocking": []
+ },
+ "879": {
+  "n": 879,
+  "title": "Open the route to a mission",
+  "state": "OPEN",
+  "who": [],
+  "est": 60.0,
+  "prio": "P2",
+  "epic": "Event-day coverage",
+  "tt": "Frontend",
+  "labels": [
+   "enhancement"
+  ],
+  "parent": 873,
+  "blockedBy": [
+   877
+  ],
+  "blocking": []
+ },
+ "880": {
+  "n": 880,
+  "title": "Fold the mission card",
+  "state": "OPEN",
+  "who": [],
+  "est": 150.0,
+  "prio": "P2",
+  "epic": "Event-day coverage",
+  "tt": "Frontend",
+  "labels": [
+   "enhancement"
+  ],
+  "parent": 873,
+  "blockedBy": [
+   877
+  ],
+  "blocking": []
+ },
+ "882": {
+  "n": 882,
+  "title": "Show a volunteer their team and manager",
+  "state": "OPEN",
+  "who": [],
+  "est": 90.0,
+  "prio": "P2",
+  "epic": "Event-day coverage",
+  "tt": "Frontend",
+  "labels": [
+   "enhancement"
+  ],
+  "parent": 873,
+  "blockedBy": [
+   901,
+   902,
+   890,
+   881
+  ],
+  "blocking": []
+ },
+ "883": {
+  "n": 883,
+  "title": "Show a manager the staff",
+  "state": "OPEN",
+  "who": [],
+  "est": 90.0,
+  "prio": "P2",
+  "epic": "Event-day coverage",
+  "tt": "Frontend",
+  "labels": [
+   "enhancement"
+  ],
+  "parent": 873,
+  "blockedBy": [
+   901,
+   889,
+   888,
+   881
+  ],
+  "blocking": []
+ },
+ "884": {
+  "n": 884,
+  "title": "Show each role its missions",
+  "state": "OPEN",
+  "who": [],
+  "est": 90.0,
+  "prio": "P2",
+  "epic": "Event-day coverage",
+  "tt": "Frontend",
+  "labels": [
+   "enhancement"
+  ],
+  "parent": 873,
+  "blockedBy": [
+   881,
+   874
+  ],
+  "blocking": []
+ },
+ "885": {
+  "n": 885,
+  "title": "Filter the map by role",
+  "state": "OPEN",
+  "who": [],
+  "est": 90.0,
+  "prio": "P2",
+  "epic": "Event-day coverage",
+  "tt": "Frontend",
+  "labels": [
+   "enhancement"
+  ],
+  "parent": 873,
+  "blockedBy": [
+   881
+  ],
+  "blocking": []
+ },
+ "886": {
+  "n": 886,
+  "title": "Open a person's card",
+  "state": "OPEN",
+  "who": [],
+  "est": 180.0,
+  "prio": "P2",
+  "epic": "Event-day coverage",
+  "tt": "Frontend",
+  "labels": [
+   "enhancement"
+  ],
+  "parent": 873,
+  "blockedBy": [
+   881,
+   877
+  ],
+  "blocking": [
+   887
+  ]
+ },
+ "887": {
+  "n": 887,
+  "title": "Contact a person from the map",
+  "state": "OPEN",
+  "who": [],
+  "est": 60.0,
+  "prio": "P2",
+  "epic": "Event-day coverage",
+  "tt": "Frontend",
+  "labels": [
+   "enhancement"
+  ],
+  "parent": 873,
+  "blockedBy": [
+   886
+  ],
+  "blocking": []
+ },
+ "889": {
+  "n": 889,
+  "title": "Share the organizer's position",
+  "state": "OPEN",
+  "who": [],
+  "est": 150.0,
+  "prio": "P2",
+  "epic": "Event-day coverage",
+  "tt": "Backend",
+  "labels": [
+   "enhancement"
+  ],
+  "parent": 873,
+  "blockedBy": [
+   655,
+   888
+  ],
+  "blocking": [
+   883
+  ]
+ },
+ "893": {
+  "n": 893,
+  "title": "Run the map behind the top bar",
+  "state": "OPEN",
+  "who": [],
+  "est": 60.0,
+  "prio": "P2",
+  "epic": "Event-day coverage",
+  "tt": "Frontend",
+  "labels": [
+   "enhancement"
+  ],
+  "parent": 873,
+  "blockedBy": [
+   894
+  ],
+  "blocking": []
+ },
+ "894": {
+  "n": 894,
+  "title": "Float the top bar as bubbles",
+  "state": "OPEN",
+  "who": [],
+  "est": 150.0,
+  "prio": "P2",
+  "epic": "Project foundations",
+  "tt": "Frontend",
+  "labels": [
+   "enhancement"
+  ],
+  "parent": null,
+  "blockedBy": [],
+  "blocking": [
+   914,
+   895,
+   893
+  ]
+ },
+ "895": {
+  "n": 895,
+  "title": "Switch events from the title of the top bar",
+  "state": "OPEN",
+  "who": [],
+  "est": 150.0,
+  "prio": "P2",
+  "epic": "Event information",
+  "tt": "Frontend",
+  "labels": [
+   "enhancement"
+  ],
+  "parent": null,
+  "blockedBy": [
+   914,
+   894
+  ],
+  "blocking": []
+ },
+ "901": {
+  "n": 901,
+  "title": "Say who reads a manager's position in the consent texts",
+  "state": "OPEN",
+  "who": [
+   "nestama4real"
+  ],
+  "est": 60.0,
+  "prio": "P2",
+  "epic": "Event-day coverage",
+  "tt": "Frontend",
+  "labels": [
+   "enhancement"
+  ],
+  "parent": 873,
+  "blockedBy": [],
+  "blocking": [
+   883,
+   882
+  ]
+ },
+ "902": {
+  "n": 902,
+  "title": "Hide a volunteer's position from a teammate they blocked",
+  "state": "OPEN",
+  "who": [
+   "sefaav"
+  ],
+  "est": 180.0,
+  "prio": "P1",
+  "epic": "Event-day coverage",
+  "tt": "Backend",
+  "labels": [
+   "enhancement"
+  ],
+  "parent": null,
+  "blockedBy": [],
+  "blocking": [
+   882
+  ]
+ },
+ "904": {
+  "n": 904,
+  "title": "Pick the event dates with the date and time pickers only",
+  "state": "OPEN",
+  "who": [
+   "thibaudPn"
+  ],
+  "est": 105.0,
+  "prio": "P1",
+  "epic": "Organization & event setup",
+  "tt": "Frontend",
+  "labels": [
+   "enhancement"
+  ],
+  "parent": 288,
+  "blockedBy": [],
+  "blocking": []
+ },
+ "181": {
+  "n": 181,
+  "title": "Writes hang offline outside event creation",
+  "state": "OPEN",
+  "who": [
+   "Dimspronos"
+  ],
+  "est": 360.0,
+  "prio": "P0",
+  "epic": "Project foundations",
+  "tt": "Backend",
+  "labels": [
+   "bug"
+  ],
+  "parent": null,
+  "blockedBy": [],
+  "blocking": []
+ },
+ "341": {
+  "n": 341,
+  "title": "Store when a check-in happened, not when it synced",
+  "state": "OPEN",
+  "who": [
+   "yuaelTek"
+  ],
+  "est": 180.0,
+  "prio": "P1",
+  "epic": "Event-day coverage",
+  "tt": "Backend",
+  "labels": [
+   "enhancement"
+  ],
+  "parent": 136,
+  "blockedBy": [],
+  "blocking": []
+ },
+ "823": {
+  "n": 823,
+  "title": "Handle an announcement sent offline",
+  "state": "OPEN",
+  "who": [],
+  "est": 120.0,
+  "prio": "P1",
+  "epic": "Communication",
+  "tt": "Backend",
+  "labels": [
+   "enhancement"
+  ],
+  "parent": null,
+  "blockedBy": [],
+  "blocking": []
+ },
+ "860": {
+  "n": 860,
+  "title": "Tell the sender when a queued chat message is refused",
+  "state": "OPEN",
+  "who": [
+   "yuaelTek"
+  ],
+  "est": 180.0,
+  "prio": "P1",
+  "epic": "Communication",
+  "tt": "Backend",
+  "labels": [
+   "bug"
+  ],
+  "parent": null,
+  "blockedBy": [],
+  "blocking": []
+ },
+ "490": {
+  "n": 490,
+  "title": "Show when the map cannot read the volunteers' positions",
+  "state": "OPEN",
+  "who": [
+   "yuaelTek"
+  ],
+  "est": 120.0,
+  "prio": "P2",
+  "epic": "Event-day coverage",
+  "tt": "Frontend",
+  "labels": [
+   "enhancement"
+  ],
+  "parent": null,
+  "blockedBy": [],
+  "blocking": []
+ },
+ "753": {
+  "n": 753,
+  "title": "Check the organizer's assignments in the rules",
+  "state": "OPEN",
+  "who": [],
+  "est": 150.0,
+  "prio": "P1",
+  "epic": "Project foundations",
+  "tt": "Backend",
+  "labels": [
+   "bug"
+  ],
+  "parent": null,
+  "blockedBy": [],
+  "blocking": []
+ },
+ "337": {
+  "n": 337,
+  "title": "Stop volunteers who left an event from reading its missions and check-ins",
+  "state": "OPEN",
+  "who": [],
+  "est": 150.0,
+  "prio": "P1",
+  "epic": "Project foundations",
+  "tt": "Backend",
+  "labels": [
+   "bug"
+  ],
+  "parent": null,
+  "blockedBy": [],
+  "blocking": []
+ },
+ "784": {
+  "n": 784,
+  "title": "Refuse overlapping missions when saving a schedule",
+  "state": "OPEN",
+  "who": [],
+  "est": 150.0,
+  "prio": "P1",
+  "epic": "Teams, roles & scheduling",
+  "tt": "Backend",
+  "labels": [
+   "bug"
+  ],
+  "parent": null,
+  "blockedBy": [],
+  "blocking": []
+ },
+ "907": {
+  "n": 907,
+  "title": "Harmonize the mission cards of the three roles",
+  "state": "OPEN",
+  "who": [],
+  "est": 240.0,
+  "prio": "P2",
+  "epic": "Project foundations",
+  "tt": "Frontend",
+  "labels": [
+   "enhancement"
+  ],
+  "parent": null,
+  "blockedBy": [],
+  "blocking": []
+ },
+ "850": {
+  "n": 850,
+  "title": "Say when location sharing only has the approximate location",
+  "state": "OPEN",
+  "who": [],
+  "est": 90.0,
+  "prio": "P2",
+  "epic": "Event-day coverage",
+  "tt": "Frontend",
+  "labels": [
+   "enhancement"
+  ],
+  "parent": null,
+  "blockedBy": [],
+  "blocking": []
+ },
+ "914": {
+  "n": 914,
+  "title": "Swipe between the tabs of an event",
+  "state": "OPEN",
+  "who": [],
+  "est": 240.0,
+  "prio": "P2",
+  "epic": "Event information",
+  "tt": "Frontend",
+  "labels": [
+   "enhancement"
+  ],
+  "parent": null,
+  "blockedBy": [
+   894
+  ],
+  "blocking": [
+   916,
+   895
+  ]
+ },
+ "915": {
+  "n": 915,
+  "title": "Show the pull to refresh as a floating bubble",
+  "state": "OPEN",
+  "who": [],
+  "est": 150.0,
+  "prio": "P2",
+  "epic": "Project foundations",
+  "tt": "Frontend",
+  "labels": [
+   "enhancement"
+  ],
+  "parent": null,
+  "blockedBy": [],
+  "blocking": []
+ },
+ "916": {
+  "n": 916,
+  "title": "Swipe from an event back to My events",
+  "state": "OPEN",
+  "who": [],
+  "est": 180.0,
+  "prio": "P2",
+  "epic": "Event information",
+  "tt": "Frontend",
+  "labels": [
+   "enhancement"
+  ],
+  "parent": null,
+  "blockedBy": [
+   914
+  ],
+  "blocking": []
+ },
+ "918": {
+  "n": 918,
+  "title": "Show a default cover from the type on My Events cards",
+  "state": "OPEN",
+  "who": [
+   "Lvuilleum"
+  ],
+  "est": 180.0,
+  "prio": "P2",
+  "epic": "Organization & event setup",
+  "tt": "Frontend",
+  "labels": [
+   "enhancement"
+  ],
+  "parent": 917,
+  "blockedBy": [],
+  "blocking": [
+   922,
+   919
+  ]
+ },
+ "919": {
+  "n": 919,
+  "title": "Show the cover in the Create an event form",
+  "state": "OPEN",
+  "who": [
+   "Lvuilleum"
+  ],
+  "est": 120.0,
+  "prio": "P2",
+  "epic": "Organization & event setup",
+  "tt": "Frontend",
+  "labels": [
+   "enhancement"
+  ],
+  "parent": 917,
+  "blockedBy": [
+   918
+  ],
+  "blocking": [
+   921
+  ]
+ },
+ "920": {
+  "n": 920,
+  "title": "Store event cover photos in Firebase Storage",
+  "state": "OPEN",
+  "who": [],
+  "est": 240.0,
+  "prio": "P2",
+  "epic": "Organization & event setup",
+  "tt": "Backend",
+  "labels": [
+   "enhancement"
+  ],
+  "parent": 917,
+  "blockedBy": [],
+  "blocking": [
+   923,
+   921
+  ]
+ },
+ "921": {
+  "n": 921,
+  "title": "Choose a cover photo when creating an event",
+  "state": "OPEN",
+  "who": [],
+  "est": 240.0,
+  "prio": "P2",
+  "epic": "Organization & event setup",
+  "tt": "Frontend",
+  "labels": [
+   "enhancement"
+  ],
+  "parent": 917,
+  "blockedBy": [
+   920,
+   919
+  ],
+  "blocking": [
+   923
+  ]
+ },
+ "922": {
+  "n": 922,
+  "title": "Show the organizer's photo on the event covers",
+  "state": "OPEN",
+  "who": [],
+  "est": 150.0,
+  "prio": "P2",
+  "epic": "Organization & event setup",
+  "tt": "Frontend",
+  "labels": [
+   "enhancement"
+  ],
+  "parent": 917,
+  "blockedBy": [
+   918
+  ],
+  "blocking": []
+ },
+ "923": {
+  "n": 923,
+  "title": "Delete an event's cover photo when the event or the account is deleted",
+  "state": "OPEN",
+  "who": [],
+  "est": 150.0,
+  "prio": "P1",
+  "epic": "Organization & event setup",
+  "tt": "Backend",
+  "labels": [
+   "enhancement"
+  ],
+  "parent": null,
+  "blockedBy": [
+   921,
+   920
+  ],
+  "blocking": []
+ },
+ "924": {
+  "n": 924,
+  "title": "Update the README with the architecture, the setup and what the app really does",
+  "state": "OPEN",
+  "who": [
+   "luigiIeracitano"
+  ],
+  "est": 180.0,
+  "prio": "P0",
+  "epic": "Project foundations",
+  "tt": "Other",
+  "labels": [
+   "documentation"
+  ],
+  "parent": null,
+  "blockedBy": [],
+  "blocking": []
+ },
+ "925": {
+  "n": 925,
+  "title": "Refuse assignments outside a volunteer's shifts",
+  "state": "OPEN",
+  "who": [],
+  "est": 180.0,
+  "prio": "P1",
+  "epic": "Teams, roles & scheduling",
+  "tt": "Frontend",
+  "labels": [
+   "bug"
+  ],
+  "parent": 502,
+  "blockedBy": [
+   825
+  ],
+  "blocking": []
+ },
+ "926": {
+  "n": 926,
+  "title": "Add a scheduling and assignment end-to-end test",
+  "state": "OPEN",
+  "who": [
+   "Dimspronos"
+  ],
+  "est": 60.0,
+  "prio": "P1",
+  "epic": "Project foundations",
+  "tt": "Other",
+  "labels": [
+   "enhancement"
+  ],
+  "parent": null,
+  "blockedBy": [],
+  "blocking": []
+ },
+ "927": {
+  "n": 927,
+  "title": "Add an offline GPS check-in end-to-end test",
+  "state": "OPEN",
+  "who": [
+   "luigiIeracitano"
+  ],
+  "est": 60.0,
+  "prio": "P1",
+  "epic": "Project foundations",
+  "tt": "Other",
+  "labels": [
+   "enhancement"
+  ],
+  "parent": null,
+  "blockedBy": [],
+  "blocking": []
+ },
+ "928": {
+  "n": 928,
+  "title": "Follow People live",
+  "state": "OPEN",
+  "who": [],
+  "est": 150.0,
+  "prio": "P1",
+  "epic": "Organization & event setup",
+  "tt": "Backend",
+  "labels": [
+   "enhancement"
+  ],
+  "parent": null,
+  "blockedBy": [],
+  "blocking": []
+ },
+ "929": {
+  "n": 929,
+  "title": "Redesign team creation and management, and widen the team icons",
+  "state": "OPEN",
+  "who": [
+   "luigiIeracitano"
+  ],
+  "est": 300.0,
+  "prio": "P1",
+  "epic": "Teams, roles & scheduling",
+  "tt": "Frontend",
+  "labels": [
+   "enhancement"
+  ],
+  "parent": null,
+  "blockedBy": [],
+  "blocking": []
+ },
+ "930": {
+  "n": 930,
+  "title": "Guide the organizer through the event setup with a checklist",
+  "state": "OPEN",
+  "who": [],
+  "est": 240.0,
+  "prio": "P2",
+  "epic": "Organization & event setup",
+  "tt": "Frontend",
+  "labels": [
+   "enhancement"
+  ],
+  "parent": null,
+  "blockedBy": [],
+  "blocking": []
+ }
+}
