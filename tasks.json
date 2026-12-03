@@ -2,7 +2,7 @@
  "sprint": 9,
  "repo": "Shifter-Swent/shifter",
  "project": 2,
- "builtAt": "2026-12-03T22:58:53+00:00",
+ "builtAt": "2026-12-03T23:03:06+00:00",
  "tiers": {
   "A": "Pull in first — mandatory M3 work and the coaches' feedback",
   "B": "Correctness, security and reliability",
@@ -12,7 +12,7 @@
  "people": [
   {
    "login": "Dimspronos",
-   "name": "Mattia",
+   "name": "Dimspronos",
    "team": "Offline mode and end-to-end tests",
    "issues": [
     181,
@@ -23,7 +23,7 @@
   },
   {
    "login": "luigiIeracitano",
-   "name": "Luigi",
+   "name": "luigiIeracitano",
    "team": "First screens, documentation and team screens",
    "issues": [
     748,
@@ -36,7 +36,7 @@
   },
   {
    "login": "Lvuilleum",
-   "name": "Liam",
+   "name": "Lvuilleum",
    "team": "Moderation and event covers",
    "issues": [
     693,
@@ -48,7 +48,7 @@
   },
   {
    "login": "nestama4real",
-   "name": "Nestor",
+   "name": "nestama4real",
    "team": "Chat and membership",
    "issues": [
     577,
@@ -67,7 +67,7 @@
   },
   {
    "login": "sefaav",
-   "name": "Sefa",
+   "name": "sefaav",
    "team": "Account deletion and privacy",
    "issues": [
     690,
@@ -78,7 +78,7 @@
   },
   {
    "login": "thibaudPn",
-   "name": "Thibaud (PO)",
+   "name": "thibaudPn",
    "team": "Event deletion and forms",
    "issues": [
     801,
@@ -89,7 +89,7 @@
   },
   {
    "login": "yuaelTek",
-   "name": "Yuael",
+   "name": "yuaelTek",
    "team": "Event day, the map and the Sonar gate",
    "issues": [
     341,
