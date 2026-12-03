@@ -1,0 +1,350 @@
+{
+ "syncedAt": "2026-12-03T22:58:53+00:00",
+ "source": "Scrum Board",
+ "items": {
+  "181": {
+   "status": "Sprint Backlog",
+   "issue": "OPEN"
+  },
+  "200": {
+   "status": "Sprint Backlog",
+   "issue": "OPEN"
+  },
+  "296": {
+   "status": "Sprint Backlog",
+   "issue": "OPEN"
+  },
+  "337": {
+   "status": "Sprint Backlog",
+   "issue": "OPEN"
+  },
+  "341": {
+   "status": "Sprint Backlog",
+   "issue": "OPEN"
+  },
+  "474": {
+   "status": "Sprint Backlog",
+   "issue": "OPEN"
+  },
+  "490": {
+   "status": "Sprint Backlog",
+   "issue": "OPEN"
+  },
+  "506": {
+   "status": "Sprint Backlog",
+   "issue": "OPEN"
+  },
+  "577": {
+   "status": "Sprint Backlog",
+   "issue": "OPEN"
+  },
+  "595": {
+   "status": "Sprint Backlog",
+   "issue": "OPEN"
+  },
+  "690": {
+   "status": "Sprint Backlog",
+   "issue": "OPEN"
+  },
+  "693": {
+   "status": "Sprint Backlog",
+   "issue": "OPEN"
+  },
+  "694": {
+   "status": "Sprint Backlog",
+   "issue": "OPEN"
+  },
+  "702": {
+   "status": "Sprint Backlog",
+   "issue": "OPEN"
+  },
+  "705": {
+   "status": "Sprint Backlog",
+   "issue": "OPEN"
+  },
+  "706": {
+   "status": "Sprint Backlog",
+   "issue": "OPEN"
+  },
+  "707": {
+   "status": "Sprint Backlog",
+   "issue": "OPEN"
+  },
+  "715": {
+   "status": "Sprint Backlog",
+   "issue": "OPEN"
+  },
+  "716": {
+   "status": "Sprint Backlog",
+   "issue": "OPEN"
+  },
+  "733": {
+   "status": "Sprint Backlog",
+   "issue": "OPEN"
+  },
+  "739": {
+   "status": "Sprint Backlog",
+   "issue": "OPEN"
+  },
+  "740": {
+   "status": "Sprint Backlog",
+   "issue": "OPEN"
+  },
+  "747": {
+   "status": "Sprint Backlog",
+   "issue": "OPEN"
+  },
+  "748": {
+   "status": "Sprint Backlog",
+   "issue": "OPEN"
+  },
+  "749": {
+   "status": "Sprint Backlog",
+   "issue": "OPEN"
+  },
+  "753": {
+   "status": "Sprint Backlog",
+   "issue": "OPEN"
+  },
+  "765": {
+   "status": "Sprint Backlog",
+   "issue": "OPEN"
+  },
+  "784": {
+   "status": "Sprint Backlog",
+   "issue": "OPEN"
+  },
+  "801": {
+   "status": "Sprint Backlog",
+   "issue": "OPEN"
+  },
+  "802": {
+   "status": "Sprint Backlog",
+   "issue": "OPEN"
+  },
+  "817": {
+   "status": "Sprint Backlog",
+   "issue": "OPEN"
+  },
+  "822": {
+   "status": "Sprint Backlog",
+   "issue": "OPEN"
+  },
+  "823": {
+   "status": "Sprint Backlog",
+   "issue": "OPEN"
+  },
+  "825": {
+   "status": "Sprint Backlog",
+   "issue": "OPEN"
+  },
+  "850": {
+   "status": "Sprint Backlog",
+   "issue": "OPEN"
+  },
+  "860": {
+   "status": "Sprint Backlog",
+   "issue": "OPEN"
+  },
+  "873": {
+   "status": "Sprint Backlog",
+   "issue": "OPEN"
+  },
+  "875": {
+   "status": "Sprint Backlog",
+   "issue": "OPEN"
+  },
+  "876": {
+   "status": "Sprint Backlog",
+   "issue": "OPEN"
+  },
+  "877": {
+   "status": "Sprint Backlog",
+   "issue": "OPEN"
+  },
+  "878": {
+   "status": "Sprint Backlog",
+   "issue": "OPEN"
+  },
+  "879": {
+   "status": "Sprint Backlog",
+   "issue": "OPEN"
+  },
+  "880": {
+   "status": "Sprint Backlog",
+   "issue": "OPEN"
+  },
+  "882": {
+   "status": "Sprint Backlog",
+   "issue": "OPEN"
+  },
+  "883": {
+   "status": "Sprint Backlog",
+   "issue": "OPEN"
+  },
+  "884": {
+   "status": "Sprint Backlog",
+   "issue": "OPEN"
+  },
+  "885": {
+   "status": "Sprint Backlog",
+   "issue": "OPEN"
+  },
+  "886": {
+   "status": "Sprint Backlog",
+   "issue": "OPEN"
+  },
+  "887": {
+   "status": "Sprint Backlog",
+   "issue": "OPEN"
+  },
+  "889": {
+   "status": "Sprint Backlog",
+   "issue": "OPEN"
+  },
+  "893": {
+   "status": "Sprint Backlog",
+   "issue": "OPEN"
+  },
+  "894": {
+   "status": "Sprint Backlog",
+   "issue": "OPEN"
+  },
+  "895": {
+   "status": "Sprint Backlog",
+   "issue": "OPEN"
+  },
+  "901": {
+   "status": "Sprint Backlog",
+   "issue": "OPEN"
+  },
+  "902": {
+   "status": "Sprint Backlog",
+   "issue": "OPEN"
+  },
+  "904": {
+   "status": "Sprint Backlog",
+   "issue": "OPEN"
+  },
+  "907": {
+   "status": "Sprint Backlog",
+   "issue": "OPEN"
+  },
+  "914": {
+   "status": "Sprint Backlog",
+   "issue": "OPEN"
+  },
+  "915": {
+   "status": "Sprint Backlog",
+   "issue": "OPEN"
+  },
+  "916": {
+   "status": "Sprint Backlog",
+   "issue": "OPEN"
+  },
+  "918": {
+   "status": "Sprint Backlog",
+   "issue": "OPEN"
+  },
+  "919": {
+   "status": "Sprint Backlog",
+   "issue": "OPEN"
+  },
+  "920": {
+   "status": "Sprint Backlog",
+   "issue": "OPEN"
+  },
+  "921": {
+   "status": "Sprint Backlog",
+   "issue": "OPEN"
+  },
+  "922": {
+   "status": "Sprint Backlog",
+   "issue": "OPEN"
+  },
+  "923": {
+   "status": "Sprint Backlog",
+   "issue": "OPEN"
+  },
+  "924": {
+   "status": "Sprint Backlog",
+   "issue": "OPEN"
+  },
+  "925": {
+   "status": "Sprint Backlog",
+   "issue": "OPEN"
+  },
+  "926": {
+   "status": "Sprint Backlog",
+   "issue": "OPEN"
+  },
+  "927": {
+   "status": "Sprint Backlog",
+   "issue": "OPEN"
+  },
+  "928": {
+   "status": "Sprint Backlog",
+   "issue": "OPEN"
+  },
+  "929": {
+   "status": "Sprint Backlog",
+   "issue": "OPEN"
+  },
+  "930": {
+   "status": "Sprint Backlog",
+   "issue": "OPEN"
+  },
+  "655": {
+   "status": null,
+   "issue": "CLOSED"
+  },
+  "666": {
+   "status": null,
+   "issue": "CLOSED"
+  },
+  "689": {
+   "status": null,
+   "issue": "OPEN"
+  },
+  "697": {
+   "status": null,
+   "issue": "CLOSED"
+  },
+  "698": {
+   "status": null,
+   "issue": "CLOSED"
+  },
+  "700": {
+   "status": null,
+   "issue": "CLOSED"
+  },
+  "703": {
+   "status": null,
+   "issue": "OPEN"
+  },
+  "704": {
+   "status": null,
+   "issue": "CLOSED"
+  },
+  "800": {
+   "status": null,
+   "issue": "OPEN"
+  },
+  "874": {
+   "status": null,
+   "issue": "CLOSED"
+  },
+  "881": {
+   "status": null,
+   "issue": "CLOSED"
+  },
+  "888": {
+   "status": null,
+   "issue": "CLOSED"
+  },
+  "890": {
+   "status": null,
+   "issue": "CLOSED"
+  }
+ }
+}

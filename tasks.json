@@ -1,0 +1,1629 @@
+{
+ "sprint": 9,
+ "repo": "Shifter-Swent/shifter",
+ "project": 2,
+ "builtAt": "2026-12-03T22:58:53+00:00",
+ "tiers": {
+  "A": "Pull in first — mandatory M3 work and the coaches' feedback",
+  "B": "Correctness, security and reliability",
+  "C": "User experience and consistency",
+  "D": "Design families — cosmetic, large, and mostly waiting on each other"
+ },
+ "people": [
+  {
+   "login": "Dimspronos",
+   "name": "Mattia",
+   "team": "Offline mode and end-to-end tests",
+   "issues": [
+    181,
+    506,
+    926
+   ],
+   "minutes": 600.0
+  },
+  {
+   "login": "luigiIeracitano",
+   "name": "Luigi",
+   "team": "First screens, documentation and team screens",
+   "issues": [
+    748,
+    749,
+    924,
+    927,
+    929
+   ],
+   "minutes": 780.0
+  },
+  {
+   "login": "Lvuilleum",
+   "name": "Liam",
+   "team": "Moderation and event covers",
+   "issues": [
+    693,
+    694,
+    918,
+    919
+   ],
+   "minutes": 600.0
+  },
+  {
+   "login": "nestama4real",
+   "name": "Nestor",
+   "team": "Chat and membership",
+   "issues": [
+    577,
+    702,
+    705,
+    706,
+    707,
+    715,
+    716,
+    733,
+    822,
+    825,
+    901
+   ],
+   "minutes": 1145.0
+  },
+  {
+   "login": "sefaav",
+   "name": "Sefa",
+   "team": "Account deletion and privacy",
+   "issues": [
+    690,
+    817,
+    902
+   ],
+   "minutes": 600.0
+  },
+  {
+   "login": "thibaudPn",
+   "name": "Thibaud (PO)",
+   "team": "Event deletion and forms",
+   "issues": [
+    801,
+    802,
+    904
+   ],
+   "minutes": 605.0
+  },
+  {
+   "login": "yuaelTek",
+   "name": "Yuael",
+   "team": "Event day, the map and the Sonar gate",
+   "issues": [
+    341,
+    490,
+    740,
+    860
+   ],
+   "minutes": 600.0
+  }
+ ],
+ "tasks": {
+  "181": {
+   "n": 181,
+   "title": "Writes hang offline outside event creation",
+   "who": [
+    "Dimspronos"
+   ],
+   "est": 360.0,
+   "prio": "P0",
+   "epic": "Project foundations",
+   "kind": "Backend",
+   "labels": [
+    "bug"
+   ],
+   "parent": null,
+   "blockedBy": [],
+   "blocking": [],
+   "rank": null,
+   "why": null,
+   "tier": null
+  },
+  "200": {
+   "n": 200,
+   "title": "Make membership decisions reversible and allow reapplying.",
+   "who": [],
+   "est": 240.0,
+   "prio": "P0",
+   "epic": "Teams, roles & scheduling",
+   "kind": "Backend",
+   "labels": [
+    "enhancement"
+   ],
+   "parent": 285,
+   "blockedBy": [],
+   "blocking": [],
+   "rank": 6,
+   "why": "Coaches' row 17: a rejection is final. P0, and what #296 reports to the volunteer.",
+   "tier": "A"
+  },
+  "296": {
+   "n": 296,
+   "title": "Show the volunteer the status of their application",
+   "who": [],
+   "est": 150.0,
+   "prio": "P0",
+   "epic": "Organization & event setup",
+   "kind": "Frontend",
+   "labels": [
+    "enhancement"
+   ],
+   "parent": 285,
+   "blockedBy": [],
+   "blocking": [],
+   "rank": 2,
+   "why": "Coaches' row 18: a rejected application just disappears. P0, and the volunteer side of #200.",
+   "tier": "A"
+  },
+  "337": {
+   "n": 337,
+   "title": "Stop volunteers who left an event from reading its missions and check-ins",
+   "who": [],
+   "est": 150.0,
+   "prio": "P1",
+   "epic": "Project foundations",
+   "kind": "Backend",
+   "labels": [
+    "bug"
+   ],
+   "parent": null,
+   "blockedBy": [],
+   "blocking": [],
+   "rank": 8,
+   "why": "A volunteer who left an event still reads its missions and check-ins: M3 Functionality blue, no information disclosure.",
+   "tier": "B"
+  },
+  "341": {
+   "n": 341,
+   "title": "Store when a check-in happened, not when it synced",
+   "who": [
+    "yuaelTek"
+   ],
+   "est": 180.0,
+   "prio": "P1",
+   "epic": "Event-day coverage",
+   "kind": "Backend",
+   "labels": [
+    "enhancement"
+   ],
+   "parent": 136,
+   "blockedBy": [],
+   "blocking": [],
+   "rank": null,
+   "why": null,
+   "tier": null
+  },
+  "474": {
+   "n": 474,
+   "title": "Hide the teams' members from candidates",
+   "who": [],
+   "est": 60.0,
+   "prio": "P2",
+   "epic": "Project foundations",
+   "kind": "Backend",
+   "labels": [
+    "enhancement"
+   ],
+   "parent": null,
+   "blockedBy": [],
+   "blocking": [],
+   "rank": 12,
+   "why": "Candidates can read every team's members through the event's teams.",
+   "tier": "B"
+  },
+  "490": {
+   "n": 490,
+   "title": "Show when the map cannot read the volunteers' positions",
+   "who": [
+    "yuaelTek"
+   ],
+   "est": 120.0,
+   "prio": "P2",
+   "epic": "Event-day coverage",
+   "kind": "Frontend",
+   "labels": [
+    "enhancement"
+   ],
+   "parent": null,
+   "blockedBy": [],
+   "blocking": [],
+   "rank": null,
+   "why": null,
+   "tier": null
+  },
+  "506": {
+   "n": 506,
+   "title": "Share the QR code as an image",
+   "who": [
+    "Dimspronos"
+   ],
+   "est": 180.0,
+   "prio": "P2",
+   "epic": "Organization & event setup",
+   "kind": "Frontend",
+   "labels": [
+    "enhancement"
+   ],
+   "parent": 501,
+   "blockedBy": [],
+   "blocking": [],
+   "rank": null,
+   "why": null,
+   "tier": null
+  },
+  "577": {
+   "n": 577,
+   "title": "Restyle the Discussions screens to match the Figma",
+   "who": [
+    "nestama4real"
+   ],
+   "est": 500.0,
+   "prio": "P2",
+   "epic": "Communication",
+   "kind": "Frontend",
+   "labels": [
+    "enhancement"
+   ],
+   "parent": 31,
+   "blockedBy": [],
+   "blocking": [],
+   "rank": null,
+   "why": null,
+   "tier": null
+  },
+  "595": {
+   "n": 595,
+   "title": "Notify organizers of new applications",
+   "who": [],
+   "est": 90.0,
+   "prio": "P2",
+   "epic": "Communication",
+   "kind": "Backend",
+   "labels": [
+    "enhancement"
+   ],
+   "parent": 588,
+   "blockedBy": [],
+   "blocking": [],
+   "rank": 16,
+   "why": "Organizers are not notified of a new application.",
+   "tier": "C"
+  },
+  "690": {
+   "n": 690,
+   "title": "Add the deletion of the account to Settings",
+   "who": [
+    "sefaav"
+   ],
+   "est": 210.0,
+   "prio": "P0",
+   "epic": "Volunteer profile",
+   "kind": "Frontend",
+   "labels": [
+    "enhancement"
+   ],
+   "parent": 685,
+   "blockedBy": [
+    689
+   ],
+   "blocking": [],
+   "rank": null,
+   "why": null,
+   "tier": null
+  },
+  "693": {
+   "n": 693,
+   "title": "Report and block from the chat",
+   "who": [
+    "Lvuilleum"
+   ],
+   "est": 150.0,
+   "prio": "P0",
+   "epic": "Communication",
+   "kind": "Frontend",
+   "labels": [
+    "enhancement"
+   ],
+   "parent": 686,
+   "blockedBy": [],
+   "blocking": [],
+   "rank": null,
+   "why": null,
+   "tier": null
+  },
+  "694": {
+   "n": 694,
+   "title": "Show the reports of an event to its organizer",
+   "who": [
+    "Lvuilleum"
+   ],
+   "est": 150.0,
+   "prio": "P0",
+   "epic": "Communication",
+   "kind": "Frontend",
+   "labels": [
+    "enhancement"
+   ],
+   "parent": 686,
+   "blockedBy": [],
+   "blocking": [],
+   "rank": null,
+   "why": null,
+   "tier": null
+  },
+  "702": {
+   "n": 702,
+   "title": "Pin the latest announcement under the header",
+   "who": [
+    "nestama4real"
+   ],
+   "est": 60.0,
+   "prio": "P2",
+   "epic": "Communication",
+   "kind": "Frontend",
+   "labels": [
+    "enhancement"
+   ],
+   "parent": 577,
+   "blockedBy": [
+    666,
+    700
+   ],
+   "blocking": [],
+   "rank": null,
+   "why": null,
+   "tier": null
+  },
+  "705": {
+   "n": 705,
+   "title": "Mark a channel as read only once it is seen",
+   "who": [
+    "nestama4real"
+   ],
+   "est": 60.0,
+   "prio": "P2",
+   "epic": "Communication",
+   "kind": "Backend",
+   "labels": [
+    "enhancement"
+   ],
+   "parent": 577,
+   "blockedBy": [
+    704
+   ],
+   "blocking": [
+    715,
+    716
+   ],
+   "rank": null,
+   "why": null,
+   "tier": null
+  },
+  "706": {
+   "n": 706,
+   "title": "Show the last message and unread count of a channel",
+   "who": [
+    "nestama4real"
+   ],
+   "est": 60.0,
+   "prio": "P2",
+   "epic": "Communication",
+   "kind": "Frontend",
+   "labels": [
+    "enhancement"
+   ],
+   "parent": 577,
+   "blockedBy": [
+    697
+   ],
+   "blocking": [
+    707
+   ],
+   "rank": null,
+   "why": null,
+   "tier": null
+  },
+  "707": {
+   "n": 707,
+   "title": "Load the last message and unread count of each channel",
+   "who": [
+    "nestama4real"
+   ],
+   "est": 60.0,
+   "prio": "P2",
+   "epic": "Communication",
+   "kind": "Backend",
+   "labels": [
+    "enhancement"
+   ],
+   "parent": 577,
+   "blockedBy": [
+    703,
+    704,
+    706
+   ],
+   "blocking": [],
+   "rank": null,
+   "why": null,
+   "tier": null
+  },
+  "715": {
+   "n": 715,
+   "title": "Show where the unread messages start in the chat",
+   "who": [
+    "nestama4real"
+   ],
+   "est": 60.0,
+   "prio": "P2",
+   "epic": "Communication",
+   "kind": "Frontend",
+   "labels": [
+    "enhancement"
+   ],
+   "parent": 577,
+   "blockedBy": [
+    698,
+    705
+   ],
+   "blocking": [],
+   "rank": null,
+   "why": null,
+   "tier": null
+  },
+  "716": {
+   "n": 716,
+   "title": "Bring the user back down to the new messages",
+   "who": [
+    "nestama4real"
+   ],
+   "est": 60.0,
+   "prio": "P2",
+   "epic": "Communication",
+   "kind": "Frontend",
+   "labels": [
+    "enhancement"
+   ],
+   "parent": 577,
+   "blockedBy": [
+    698,
+    705
+   ],
+   "blocking": [],
+   "rank": null,
+   "why": null,
+   "tier": null
+  },
+  "733": {
+   "n": 733,
+   "title": "Break a chat group after a long gap",
+   "who": [
+    "nestama4real"
+   ],
+   "est": 45.0,
+   "prio": "P2",
+   "epic": "Communication",
+   "kind": "Frontend",
+   "labels": [
+    "enhancement"
+   ],
+   "parent": 577,
+   "blockedBy": [
+    698
+   ],
+   "blocking": [],
+   "rank": null,
+   "why": null,
+   "tier": null
+  },
+  "739": {
+   "n": 739,
+   "title": "Follow the volunteer's application status live",
+   "who": [],
+   "est": 150.0,
+   "prio": "P1",
+   "epic": "Organization & event setup",
+   "kind": "Backend",
+   "labels": [
+    "enhancement"
+   ],
+   "parent": 285,
+   "blockedBy": [],
+   "blocking": [],
+   "rank": 3,
+   "why": "Coaches' row 5: My events loads once, so an accepted volunteer still reads \"pending\".",
+   "tier": "A"
+  },
+  "740": {
+   "n": 740,
+   "title": "Find why the map's pin disappears or the map gets stuck",
+   "who": [
+    "yuaelTek"
+   ],
+   "est": 120.0,
+   "prio": "P1",
+   "epic": "Event-day coverage",
+   "kind": "Frontend",
+   "labels": [
+    "bug"
+   ],
+   "parent": 793,
+   "blockedBy": [],
+   "blocking": [],
+   "rank": null,
+   "why": null,
+   "tier": null
+  },
+  "747": {
+   "n": 747,
+   "title": "Remove the coordinate fields from the forms",
+   "who": [],
+   "est": 90.0,
+   "prio": "P1",
+   "epic": "Organization & event setup",
+   "kind": "Frontend",
+   "labels": [
+    "enhancement"
+   ],
+   "parent": 288,
+   "blockedBy": [],
+   "blocking": [],
+   "rank": 5,
+   "why": "Coaches' row 2: the forms still show raw coordinates. #746 is merged, so it is unblocked.",
+   "tier": "A"
+  },
+  "748": {
+   "n": 748,
+   "title": "Introduce the app on its first screens",
+   "who": [
+    "luigiIeracitano"
+   ],
+   "est": 180.0,
+   "prio": "P1",
+   "epic": "Sign-in & app modes",
+   "kind": "Frontend",
+   "labels": [
+    "enhancement"
+   ],
+   "parent": 792,
+   "blockedBy": [
+    749
+   ],
+   "blocking": [],
+   "rank": null,
+   "why": null,
+   "tier": null
+  },
+  "749": {
+   "n": 749,
+   "title": "Confirm the choice between Volunteer and Organizer",
+   "who": [
+    "luigiIeracitano"
+   ],
+   "est": 60.0,
+   "prio": "P1",
+   "epic": "Sign-in & app modes",
+   "kind": "Frontend",
+   "labels": [
+    "enhancement"
+   ],
+   "parent": 792,
+   "blockedBy": [],
+   "blocking": [
+    748
+   ],
+   "rank": null,
+   "why": null,
+   "tier": null
+  },
+  "753": {
+   "n": 753,
+   "title": "Check the organizer's assignments in the rules",
+   "who": [],
+   "est": 150.0,
+   "prio": "P1",
+   "epic": "Project foundations",
+   "kind": "Backend",
+   "labels": [
+    "bug"
+   ],
+   "parent": null,
+   "blockedBy": [],
+   "blocking": [],
+   "rank": 9,
+   "why": "The rules check nothing of the organizer's assignments: an over-full or closed mission can still be assigned.",
+   "tier": "B"
+  },
+  "765": {
+   "n": 765,
+   "title": "Call the join code by one name",
+   "who": [],
+   "est": 30.0,
+   "prio": "P2",
+   "epic": "Organization & event setup",
+   "kind": "Frontend",
+   "labels": [
+    "refactor"
+   ],
+   "parent": 501,
+   "blockedBy": [],
+   "blocking": [],
+   "rank": 15,
+   "why": "The join code has three names across the screens. 30 minutes.",
+   "tier": "C"
+  },
+  "784": {
+   "n": 784,
+   "title": "Refuse overlapping missions when saving a schedule",
+   "who": [],
+   "est": 150.0,
+   "prio": "P1",
+   "epic": "Teams, roles & scheduling",
+   "kind": "Backend",
+   "labels": [
+    "bug"
+   ],
+   "parent": null,
+   "blockedBy": [],
+   "blocking": [],
+   "rank": 10,
+   "why": "Accepting a schedule can book someone twice when a manager assigns by hand in the same window.",
+   "tier": "B"
+  },
+  "801": {
+   "n": 801,
+   "title": "Delete an event from the organizer's app",
+   "who": [
+    "thibaudPn"
+   ],
+   "est": 180.0,
+   "prio": "P0",
+   "epic": "Organization & event setup",
+   "kind": "Frontend",
+   "labels": [
+    "enhancement"
+   ],
+   "parent": 170,
+   "blockedBy": [
+    800
+   ],
+   "blocking": [
+    802
+   ],
+   "rank": null,
+   "why": null,
+   "tier": null
+  },
+  "802": {
+   "n": 802,
+   "title": "Show the members that their event was deleted",
+   "who": [
+    "thibaudPn"
+   ],
+   "est": 320.0,
+   "prio": "P2",
+   "epic": "Organization & event setup",
+   "kind": "Frontend",
+   "labels": [
+    "enhancement"
+   ],
+   "parent": 170,
+   "blockedBy": [
+    801
+   ],
+   "blocking": [],
+   "rank": null,
+   "why": null,
+   "tier": null
+  },
+  "817": {
+   "n": 817,
+   "title": "Clean up residual data after account deletion",
+   "who": [
+    "sefaav"
+   ],
+   "est": 210.0,
+   "prio": "P1",
+   "epic": "Project foundations",
+   "kind": "Backend",
+   "labels": [
+    "enhancement"
+   ],
+   "parent": 685,
+   "blockedBy": [
+    689
+   ],
+   "blocking": [],
+   "rank": null,
+   "why": null,
+   "tier": null
+  },
+  "822": {
+   "n": 822,
+   "title": "Redesign the requests list",
+   "who": [
+    "nestama4real"
+   ],
+   "est": 120.0,
+   "prio": "P1",
+   "epic": "Teams, roles & scheduling",
+   "kind": "Frontend",
+   "labels": [
+    "enhancement"
+   ],
+   "parent": 502,
+   "blockedBy": [],
+   "blocking": [],
+   "rank": null,
+   "why": null,
+   "tier": null
+  },
+  "823": {
+   "n": 823,
+   "title": "Handle an announcement sent offline",
+   "who": [],
+   "est": 120.0,
+   "prio": "P1",
+   "epic": "Communication",
+   "kind": "Backend",
+   "labels": [
+    "enhancement"
+   ],
+   "parent": null,
+   "blockedBy": [],
+   "blocking": [],
+   "rank": 7,
+   "why": "M3 offline: an announcement sent offline is never posted. Needs the stand-up decision in the issue.",
+   "tier": "A"
+  },
+  "825": {
+   "n": 825,
+   "title": "Share the shift picking rules of Join event and Change my shifts",
+   "who": [
+    "nestama4real"
+   ],
+   "est": 60.0,
+   "prio": "P1",
+   "epic": "Teams, roles & scheduling",
+   "kind": "Frontend",
+   "labels": [
+    "refactor"
+   ],
+   "parent": 502,
+   "blockedBy": [],
+   "blocking": [
+    925
+   ],
+   "rank": null,
+   "why": null,
+   "tier": null
+  },
+  "850": {
+   "n": 850,
+   "title": "Say when location sharing only has the approximate location",
+   "who": [],
+   "est": 90.0,
+   "prio": "P2",
+   "epic": "Event-day coverage",
+   "kind": "Frontend",
+   "labels": [
+    "enhancement"
+   ],
+   "parent": null,
+   "blockedBy": [],
+   "blocking": [],
+   "rank": 11,
+   "why": "Sharing says \"no location access\" when only the approximate location was granted.",
+   "tier": "B"
+  },
+  "860": {
+   "n": 860,
+   "title": "Tell the sender when a queued chat message is refused",
+   "who": [
+    "yuaelTek"
+   ],
+   "est": 180.0,
+   "prio": "P1",
+   "epic": "Communication",
+   "kind": "Backend",
+   "labels": [
+    "bug"
+   ],
+   "parent": null,
+   "blockedBy": [],
+   "blocking": [],
+   "rank": null,
+   "why": null,
+   "tier": null
+  },
+  "873": {
+   "n": 873,
+   "title": "Redesign the live map",
+   "who": [],
+   "est": null,
+   "prio": "P2",
+   "epic": "Event-day coverage",
+   "kind": "Other",
+   "labels": [
+    "enhancement"
+   ],
+   "parent": null,
+   "blockedBy": [],
+   "blocking": [],
+   "rank": 27,
+   "why": "The map redesign itself: a tracking issue, its work is the sub-issues below.",
+   "tier": "D"
+  },
+  "875": {
+   "n": 875,
+   "title": "Redesign the mission pins",
+   "who": [],
+   "est": 150.0,
+   "prio": "P2",
+   "epic": "Event-day coverage",
+   "kind": "Frontend",
+   "labels": [
+    "enhancement"
+   ],
+   "parent": 873,
+   "blockedBy": [
+    874
+   ],
+   "blocking": [
+    876
+   ],
+   "rank": 28,
+   "why": "Redesign the mission pins. Unblocks #876.",
+   "tier": "D"
+  },
+  "876": {
+   "n": 876,
+   "title": "Merge the missions sharing a place",
+   "who": [],
+   "est": 90.0,
+   "prio": "P2",
+   "epic": "Event-day coverage",
+   "kind": "Frontend",
+   "labels": [
+    "enhancement"
+   ],
+   "parent": 873,
+   "blockedBy": [
+    875
+   ],
+   "blocking": [],
+   "rank": 33,
+   "why": "Merge the missions sharing a place. Needs #875.",
+   "tier": "D"
+  },
+  "877": {
+   "n": 877,
+   "title": "Raise a mission card on tap",
+   "who": [],
+   "est": 180.0,
+   "prio": "P2",
+   "epic": "Event-day coverage",
+   "kind": "Frontend",
+   "labels": [
+    "enhancement"
+   ],
+   "parent": 873,
+   "blockedBy": [
+    874
+   ],
+   "blocking": [
+    878,
+    879,
+    880,
+    886
+   ],
+   "rank": 29,
+   "why": "Raise a mission card on tap. Unblocks #878, #879, #880 and #886.",
+   "tier": "D"
+  },
+  "878": {
+   "n": 878,
+   "title": "Swipe between missions in the card",
+   "who": [],
+   "est": 120.0,
+   "prio": "P2",
+   "epic": "Event-day coverage",
+   "kind": "Frontend",
+   "labels": [
+    "enhancement"
+   ],
+   "parent": 873,
+   "blockedBy": [
+    877
+   ],
+   "blocking": [],
+   "rank": 34,
+   "why": "Swipe between missions in the card. Needs #877.",
+   "tier": "D"
+  },
+  "879": {
+   "n": 879,
+   "title": "Open the route to a mission",
+   "who": [],
+   "est": 60.0,
+   "prio": "P2",
+   "epic": "Event-day coverage",
+   "kind": "Frontend",
+   "labels": [
+    "enhancement"
+   ],
+   "parent": 873,
+   "blockedBy": [
+    877
+   ],
+   "blocking": [],
+   "rank": 35,
+   "why": "Open the route to a mission. Needs #877.",
+   "tier": "D"
+  },
+  "880": {
+   "n": 880,
+   "title": "Fold the mission card",
+   "who": [],
+   "est": 150.0,
+   "prio": "P2",
+   "epic": "Event-day coverage",
+   "kind": "Frontend",
+   "labels": [
+    "enhancement"
+   ],
+   "parent": 873,
+   "blockedBy": [
+    877
+   ],
+   "blocking": [],
+   "rank": 36,
+   "why": "Fold the mission card. Needs #877.",
+   "tier": "D"
+  },
+  "882": {
+   "n": 882,
+   "title": "Show a volunteer their team and manager",
+   "who": [],
+   "est": 90.0,
+   "prio": "P2",
+   "epic": "Event-day coverage",
+   "kind": "Frontend",
+   "labels": [
+    "enhancement"
+   ],
+   "parent": 873,
+   "blockedBy": [
+    881,
+    890,
+    901,
+    902
+   ],
+   "blocking": [],
+   "rank": 39,
+   "why": "Show a volunteer their team and manager. Needs #901 and #902 (both assigned).",
+   "tier": "D"
+  },
+  "883": {
+   "n": 883,
+   "title": "Show a manager the staff",
+   "who": [],
+   "est": 90.0,
+   "prio": "P2",
+   "epic": "Event-day coverage",
+   "kind": "Frontend",
+   "labels": [
+    "enhancement"
+   ],
+   "parent": 873,
+   "blockedBy": [
+    881,
+    888,
+    889,
+    901
+   ],
+   "blocking": [],
+   "rank": 40,
+   "why": "Show a manager the staff. Needs #901, #889 and #902.",
+   "tier": "D"
+  },
+  "884": {
+   "n": 884,
+   "title": "Show each role its missions",
+   "who": [],
+   "est": 90.0,
+   "prio": "P2",
+   "epic": "Event-day coverage",
+   "kind": "Frontend",
+   "labels": [
+    "enhancement"
+   ],
+   "parent": 873,
+   "blockedBy": [
+    874,
+    881
+   ],
+   "blocking": [],
+   "rank": 30,
+   "why": "Show each role its missions.",
+   "tier": "D"
+  },
+  "885": {
+   "n": 885,
+   "title": "Filter the map by role",
+   "who": [],
+   "est": 90.0,
+   "prio": "P2",
+   "epic": "Event-day coverage",
+   "kind": "Frontend",
+   "labels": [
+    "enhancement"
+   ],
+   "parent": 873,
+   "blockedBy": [
+    881
+   ],
+   "blocking": [],
+   "rank": 31,
+   "why": "Filter the map by role.",
+   "tier": "D"
+  },
+  "886": {
+   "n": 886,
+   "title": "Open a person's card",
+   "who": [],
+   "est": 180.0,
+   "prio": "P2",
+   "epic": "Event-day coverage",
+   "kind": "Frontend",
+   "labels": [
+    "enhancement"
+   ],
+   "parent": 873,
+   "blockedBy": [
+    877,
+    881
+   ],
+   "blocking": [
+    887
+   ],
+   "rank": 37,
+   "why": "Open a person's card. Needs #877. Unblocks #887.",
+   "tier": "D"
+  },
+  "887": {
+   "n": 887,
+   "title": "Contact a person from the map",
+   "who": [],
+   "est": 60.0,
+   "prio": "P2",
+   "epic": "Event-day coverage",
+   "kind": "Frontend",
+   "labels": [
+    "enhancement"
+   ],
+   "parent": 873,
+   "blockedBy": [
+    886
+   ],
+   "blocking": [],
+   "rank": 38,
+   "why": "Contact a person from the map. Needs #886.",
+   "tier": "D"
+  },
+  "889": {
+   "n": 889,
+   "title": "Share the organizer's position",
+   "who": [],
+   "est": 150.0,
+   "prio": "P2",
+   "epic": "Event-day coverage",
+   "kind": "Backend",
+   "labels": [
+    "enhancement"
+   ],
+   "parent": 873,
+   "blockedBy": [
+    655,
+    888
+   ],
+   "blocking": [
+    883
+   ],
+   "rank": 32,
+   "why": "Share the organizer's position. Unblocks #883.",
+   "tier": "D"
+  },
+  "893": {
+   "n": 893,
+   "title": "Run the map behind the top bar",
+   "who": [],
+   "est": 60.0,
+   "prio": "P2",
+   "epic": "Event-day coverage",
+   "kind": "Frontend",
+   "labels": [
+    "enhancement"
+   ],
+   "parent": 873,
+   "blockedBy": [
+    894
+   ],
+   "blocking": [],
+   "rank": 22,
+   "why": "Run the map behind the top bar. Needs #894.",
+   "tier": "D"
+  },
+  "894": {
+   "n": 894,
+   "title": "Float the top bar as bubbles",
+   "who": [],
+   "est": 150.0,
+   "prio": "P2",
+   "epic": "Project foundations",
+   "kind": "Frontend",
+   "labels": [
+    "enhancement"
+   ],
+   "parent": null,
+   "blockedBy": [],
+   "blocking": [
+    893,
+    895,
+    914
+   ],
+   "rank": 18,
+   "why": "Unblocks #893, #895 and #914: the floating top bar the three of them build on.",
+   "tier": "D"
+  },
+  "895": {
+   "n": 895,
+   "title": "Switch events from the title of the top bar",
+   "who": [],
+   "est": 150.0,
+   "prio": "P2",
+   "epic": "Event information",
+   "kind": "Frontend",
+   "labels": [
+    "enhancement"
+   ],
+   "parent": null,
+   "blockedBy": [
+    894,
+    914
+   ],
+   "blocking": [],
+   "rank": 21,
+   "why": "Switch events from the top bar title. Needs #894 and #914.",
+   "tier": "D"
+  },
+  "901": {
+   "n": 901,
+   "title": "Say who reads a manager's position in the consent texts",
+   "who": [
+    "nestama4real"
+   ],
+   "est": 60.0,
+   "prio": "P2",
+   "epic": "Event-day coverage",
+   "kind": "Frontend",
+   "labels": [
+    "enhancement"
+   ],
+   "parent": 873,
+   "blockedBy": [],
+   "blocking": [
+    882,
+    883
+   ],
+   "rank": null,
+   "why": null,
+   "tier": null
+  },
+  "902": {
+   "n": 902,
+   "title": "Hide a volunteer's position from a teammate they blocked",
+   "who": [
+    "sefaav"
+   ],
+   "est": 180.0,
+   "prio": "P1",
+   "epic": "Event-day coverage",
+   "kind": "Backend",
+   "labels": [
+    "enhancement"
+   ],
+   "parent": null,
+   "blockedBy": [],
+   "blocking": [
+    882
+   ],
+   "rank": null,
+   "why": null,
+   "tier": null
+  },
+  "904": {
+   "n": 904,
+   "title": "Pick the event dates with the date and time pickers only",
+   "who": [
+    "thibaudPn"
+   ],
+   "est": 105.0,
+   "prio": "P1",
+   "epic": "Organization & event setup",
+   "kind": "Frontend",
+   "labels": [
+    "enhancement"
+   ],
+   "parent": 288,
+   "blockedBy": [],
+   "blocking": [],
+   "rank": null,
+   "why": null,
+   "tier": null
+  },
+  "907": {
+   "n": 907,
+   "title": "Harmonize the mission cards of the three roles",
+   "who": [],
+   "est": 240.0,
+   "prio": "P2",
+   "epic": "Project foundations",
+   "kind": "Frontend",
+   "labels": [
+    "enhancement"
+   ],
+   "parent": null,
+   "blockedBy": [],
+   "blocking": [],
+   "rank": 14,
+   "why": "Three different mission cards for three roles: M3 User experience asks for visual consistency.",
+   "tier": "C"
+  },
+  "914": {
+   "n": 914,
+   "title": "Swipe between the tabs of an event",
+   "who": [],
+   "est": 240.0,
+   "prio": "P2",
+   "epic": "Event information",
+   "kind": "Frontend",
+   "labels": [
+    "enhancement"
+   ],
+   "parent": null,
+   "blockedBy": [
+    894
+   ],
+   "blocking": [
+    895,
+    916
+   ],
+   "rank": 19,
+   "why": "Swipe between an event's tabs. Needs #894.",
+   "tier": "D"
+  },
+  "915": {
+   "n": 915,
+   "title": "Show the pull to refresh as a floating bubble",
+   "who": [],
+   "est": 150.0,
+   "prio": "P2",
+   "epic": "Project foundations",
+   "kind": "Frontend",
+   "labels": [
+    "enhancement"
+   ],
+   "parent": null,
+   "blockedBy": [],
+   "blocking": [],
+   "rank": 17,
+   "why": "The pull to refresh does not match the floating bars.",
+   "tier": "C"
+  },
+  "916": {
+   "n": 916,
+   "title": "Swipe from an event back to My events",
+   "who": [],
+   "est": 180.0,
+   "prio": "P2",
+   "epic": "Event information",
+   "kind": "Frontend",
+   "labels": [
+    "enhancement"
+   ],
+   "parent": null,
+   "blockedBy": [
+    914
+   ],
+   "blocking": [],
+   "rank": 20,
+   "why": "Swipe from an event back to My events. Needs #914.",
+   "tier": "D"
+  },
+  "918": {
+   "n": 918,
+   "title": "Show a default cover from the type on My Events cards",
+   "who": [
+    "Lvuilleum"
+   ],
+   "est": 180.0,
+   "prio": "P2",
+   "epic": "Organization & event setup",
+   "kind": "Frontend",
+   "labels": [
+    "enhancement"
+   ],
+   "parent": 917,
+   "blockedBy": [],
+   "blocking": [
+    919,
+    922
+   ],
+   "rank": null,
+   "why": null,
+   "tier": null
+  },
+  "919": {
+   "n": 919,
+   "title": "Show the cover in the Create an event form",
+   "who": [
+    "Lvuilleum"
+   ],
+   "est": 120.0,
+   "prio": "P2",
+   "epic": "Organization & event setup",
+   "kind": "Frontend",
+   "labels": [
+    "enhancement"
+   ],
+   "parent": 917,
+   "blockedBy": [
+    918
+   ],
+   "blocking": [
+    921
+   ],
+   "rank": null,
+   "why": null,
+   "tier": null
+  },
+  "920": {
+   "n": 920,
+   "title": "Store event cover photos in Firebase Storage",
+   "who": [],
+   "est": 240.0,
+   "prio": "P2",
+   "epic": "Organization & event setup",
+   "kind": "Backend",
+   "labels": [
+    "enhancement"
+   ],
+   "parent": 917,
+   "blockedBy": [],
+   "blocking": [
+    921,
+    923
+   ],
+   "rank": 23,
+   "why": "Firebase Storage for the event covers: the only backend piece of that story.",
+   "tier": "D"
+  },
+  "921": {
+   "n": 921,
+   "title": "Choose a cover photo when creating an event",
+   "who": [],
+   "est": 240.0,
+   "prio": "P2",
+   "epic": "Organization & event setup",
+   "kind": "Frontend",
+   "labels": [
+    "enhancement"
+   ],
+   "parent": 917,
+   "blockedBy": [
+    919,
+    920
+   ],
+   "blocking": [
+    923
+   ],
+   "rank": 24,
+   "why": "Choose a cover photo. Needs #919 (Liam) and #920.",
+   "tier": "D"
+  },
+  "922": {
+   "n": 922,
+   "title": "Show the organizer's photo on the event covers",
+   "who": [],
+   "est": 150.0,
+   "prio": "P2",
+   "epic": "Organization & event setup",
+   "kind": "Frontend",
+   "labels": [
+    "enhancement"
+   ],
+   "parent": 917,
+   "blockedBy": [
+    918
+   ],
+   "blocking": [],
+   "rank": 25,
+   "why": "Show the organizer's photo on the covers. Needs #918 (Liam).",
+   "tier": "D"
+  },
+  "923": {
+   "n": 923,
+   "title": "Delete an event's cover photo when the event or the account is deleted",
+   "who": [],
+   "est": 150.0,
+   "prio": "P1",
+   "epic": "Organization & event setup",
+   "kind": "Backend",
+   "labels": [
+    "enhancement"
+   ],
+   "parent": null,
+   "blockedBy": [
+    920,
+    921
+   ],
+   "blocking": [],
+   "rank": 26,
+   "why": "Delete a cover when its event or its organizer's account goes. Needs #920 and #921.",
+   "tier": "D"
+  },
+  "924": {
+   "n": 924,
+   "title": "Update the README with the architecture, the setup and what the app really does",
+   "who": [
+    "luigiIeracitano"
+   ],
+   "est": 180.0,
+   "prio": "P0",
+   "epic": "Project foundations",
+   "kind": "Other",
+   "labels": [
+    "documentation"
+   ],
+   "parent": null,
+   "blockedBy": [],
+   "blocking": [],
+   "rank": null,
+   "why": null,
+   "tier": null
+  },
+  "925": {
+   "n": 925,
+   "title": "Refuse assignments outside a volunteer's shifts",
+   "who": [],
+   "est": 180.0,
+   "prio": "P1",
+   "epic": "Teams, roles & scheduling",
+   "kind": "Frontend",
+   "labels": [
+    "bug"
+   ],
+   "parent": 502,
+   "blockedBy": [
+    825
+   ],
+   "blocking": [],
+   "rank": 1,
+   "why": "Coaches' row 4, and M3 Functionality: an organizer can assign a volunteer outside every shift they chose. Waits only on #825, 1 h on day one.",
+   "tier": "A"
+  },
+  "926": {
+   "n": 926,
+   "title": "Add a scheduling and assignment end-to-end test",
+   "who": [
+    "Dimspronos"
+   ],
+   "est": 60.0,
+   "prio": "P1",
+   "epic": "Project foundations",
+   "kind": "Other",
+   "labels": [
+    "enhancement"
+   ],
+   "parent": null,
+   "blockedBy": [],
+   "blocking": [],
+   "rank": null,
+   "why": null,
+   "tier": null
+  },
+  "927": {
+   "n": 927,
+   "title": "Add an offline GPS check-in end-to-end test",
+   "who": [
+    "luigiIeracitano"
+   ],
+   "est": 60.0,
+   "prio": "P1",
+   "epic": "Project foundations",
+   "kind": "Other",
+   "labels": [
+    "enhancement"
+   ],
+   "parent": null,
+   "blockedBy": [],
+   "blocking": [],
+   "rank": null,
+   "why": null,
+   "tier": null
+  },
+  "928": {
+   "n": 928,
+   "title": "Follow People live",
+   "who": [],
+   "est": 150.0,
+   "prio": "P1",
+   "epic": "Organization & event setup",
+   "kind": "Backend",
+   "labels": [
+    "enhancement"
+   ],
+   "parent": null,
+   "blockedBy": [],
+   "blocking": [],
+   "rank": 4,
+   "why": "Coaches' row 7: People loads once. The last one-shot screen of a family already done elsewhere, so the shape is settled.",
+   "tier": "A"
+  },
+  "929": {
+   "n": 929,
+   "title": "Redesign team creation and management, and widen the team icons",
+   "who": [
+    "luigiIeracitano"
+   ],
+   "est": 300.0,
+   "prio": "P1",
+   "epic": "Teams, roles & scheduling",
+   "kind": "Frontend",
+   "labels": [
+    "enhancement"
+   ],
+   "parent": null,
+   "blockedBy": [],
+   "blocking": [],
+   "rank": null,
+   "why": null,
+   "tier": null
+  },
+  "930": {
+   "n": 930,
+   "title": "Guide the organizer through the event setup with a checklist",
+   "who": [],
+   "est": 240.0,
+   "prio": "P2",
+   "epic": "Organization & event setup",
+   "kind": "Frontend",
+   "labels": [
+    "enhancement"
+   ],
+   "parent": null,
+   "blockedBy": [],
+   "blocking": [],
+   "rank": 13,
+   "why": "Coaches' row 9: the empty-state cards are not a tutorial. The largest new feature on the list.",
+   "tier": "C"
+  }
+ },
+ "outsideBlockers": {
+  "655": "CLOSED",
+  "666": "CLOSED",
+  "689": "OPEN",
+  "697": "CLOSED",
+  "698": "CLOSED",
+  "700": "CLOSED",
+  "703": "OPEN",
+  "704": "CLOSED",
+  "800": "OPEN",
+  "874": "CLOSED",
+  "881": "CLOSED",
+  "888": "CLOSED",
+  "890": "CLOSED"
+ }
+}
