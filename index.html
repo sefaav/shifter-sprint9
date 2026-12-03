@@ -1,332 +1,1485 @@
 <!doctype html>
-<html lang="en">
+<html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shifter · Sprint 9</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Shifter Sprint 9</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" type="image/png" href="img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Inter:wght@400;500;600&family=Martian+Mono:wght@300..500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300..800&family=Inter:wght@400;500;600&family=Martian+Mono:wght@300..500&display=swap">
 <style>
-  :root{
-    --bg:#0e1014; --panel:#15181f; --panel2:#1b1f28; --line:#262c38;
-    --ink:#e8ecf3; --dim:#99a3b4; --faint:#6b7585;
-    --p0:#f2555a; --p1:#f2994a; --p2:#7c8699;
-    --done:#a78bfa; --ready:#49c17f; --blocked:#f2994a; --accent:#6ea8fe;
-  }
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif}
-  a{color:var(--accent);text-decoration:none}
-  a:hover{text-decoration:underline}
-  code,.mono{font-family:"Martian Mono",ui-monospace,monospace;font-size:.86em}
-  .wrap{max-width:1180px;margin:0 auto;padding:28px 20px 72px}
-  h1{font-family:"Funnel Display",Inter,sans-serif;font-size:30px;margin:0 0 4px;letter-spacing:-.01em}
-  h2{font-family:"Funnel Display",Inter,sans-serif;font-size:21px;margin:34px 0 12px}
-  h3{font-size:15px;margin:0;font-weight:600}
-  .sub{color:var(--dim);margin:0 0 18px}
-  header .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;
-    border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:12px 14px;margin-bottom:22px}
-  .sync{color:var(--dim);font-size:13px}
-  .sync b{color:var(--ink);font-weight:600}
-  button{font:inherit;font-size:13px;color:var(--ink);background:var(--panel2);border:1px solid var(--line);
-    border-radius:8px;padding:7px 12px;cursor:pointer}
-  button:hover{border-color:var(--faint)}
-  .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
-  .tabs button[aria-selected=true]{background:var(--accent);border-color:var(--accent);color:#0b0d11;font-weight:600}
-  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:8px}
-  .stat{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:12px 14px}
-  .stat .k{color:var(--dim);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
-  .stat .v{font-family:"Funnel Display",Inter,sans-serif;font-size:24px}
-  .lane{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:14px;margin-bottom:14px}
-  .lane>header{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;justify-content:space-between;margin-bottom:10px}
-  .lane .team{color:var(--dim);font-size:13px}
-  .load{font-size:13px;color:var(--dim)}
-  .load b{color:var(--ink)}
-  .over{color:var(--p1)}
-  .t{border:1px solid var(--line);background:var(--panel2);border-radius:10px;padding:10px 12px;margin-top:8px}
-  .t .top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-  .t .ttl{flex:1 1 320px;min-width:220px}
-  .pill{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--dim);white-space:nowrap}
-  .pill.P0{color:var(--p0);border-color:var(--p0)}
-  .pill.P1{color:var(--p1);border-color:var(--p1)}
-  .pill.P2{color:var(--p2)}
-  .pill.done{color:var(--done);border-color:var(--done)}
-  .pill.ready{color:var(--ready);border-color:var(--ready)}
-  .pill.blocked{color:var(--blocked);border-color:var(--blocked)}
-  .pill.pr{color:var(--accent);border-color:var(--accent)}
-  .t .meta{color:var(--faint);font-size:12.5px;margin-top:6px}
-  .t.done{opacity:.62}
-  .t.blocked{border-left:3px solid var(--blocked)}
-  .t.ready{border-left:3px solid var(--ready)}
-  .t.done{border-left:3px solid var(--done)}
-  .why{color:var(--dim);font-size:13px;margin-top:6px}
-  .rank{font-family:"Funnel Display",Inter,sans-serif;font-size:17px;color:var(--faint);min-width:28px}
-  .tier{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:14px;margin-bottom:14px}
-  .tier>h3{margin-bottom:4px}
-  .tier .note{color:var(--dim);font-size:13px;margin-bottom:6px}
-  table{width:100%;border-collapse:collapse;font-size:13.5px}
-  th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-  th{color:var(--dim);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
-  .err{border:1px solid var(--p1);color:var(--p1);border-radius:10px;padding:10px 12px;margin-bottom:14px;font-size:13.5px}
-  footer{color:var(--faint);font-size:12.5px;margin-top:34px;border-top:1px solid var(--line);padding-top:14px}
-  .hidden{display:none}
+/* Layout: one dark world (after cortexexam.com). Glass header with the people as a pill bar;
+   a big display head per view; overview = figures, day-one contracts, swimlane map that draws itself,
+   merge order, final screens; person page = queue, waiting, merged, with who to review on the side. */
+:root {
+  color-scheme: dark;
+  --bg: #04060a; --surface: #0d0f13; --surface-2: #14171c;
+  --ink: #eceef2; --ink-2: rgba(236, 238, 242, .72); --ink-3: rgba(236, 238, 242, .5);
+  --line: rgba(236, 238, 242, .08); --line-2: rgba(236, 238, 242, .16);
+  --card: rgba(236, 238, 242, .035); --card-hi: rgba(236, 238, 242, .07);
+  --blue: #2764ec; --blue-hi: #7aa2ff; --blue-bg: rgba(39, 100, 236, .18);
+  --green: #52d394; --green-bg: rgba(82, 211, 148, .12);
+  --amber: #f1b65a; --amber-bg: rgba(241, 182, 90, .12);
+  --f-display: "Funnel Display", "Funnel Sans", ui-sans-serif, system-ui, sans-serif;
+  --f-text: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-code: "Martian Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --f-mono: var(--f-text); /* labels and subtitles: Inter */
+  --r-sm: 8px; --r: 12px; --r-lg: 20px;
+  --ease: cubic-bezier(.625, .05, 0, 1);
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+html { background: var(--bg); }
+html { overflow-x: clip; }
+/* Page background: near-black with a faint blue cast, two soft blue pools and a fine grain */
+body::after {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 220px 220px,
+    radial-gradient(110% 70% at 12% -15%, rgba(39, 100, 236, .085), transparent 62%),
+    radial-gradient(80% 60% at 105% 115%, rgba(39, 100, 236, .05), transparent 60%),
+    linear-gradient(180deg, #060810 0%, #04060a 45%, #030407 100%);
+  
+  opacity: 1;
+}
+body { color: var(--ink); font-family: var(--f-text); font-size: 15px; line-height: 1.55; letter-spacing: -.005em; -webkit-font-smoothing: antialiased; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+h1, h2, h3, p { margin: 0; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; }
+code { font-family: var(--f-code); font-size: .82em; color: var(--ink); }
+:focus-visible { outline: 2px solid var(--blue-hi); outline-offset: 3px; border-radius: 6px; }
+::selection { background: var(--blue); color: #fff; }
+.wrap { max-width: 1320px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+@media (min-width: 900px) { .wrap { padding-left: max(40px, env(safe-area-inset-left, 0px)); padding-right: max(40px, env(safe-area-inset-right, 0px)); } }
+
+.eyebrow { font-family: var(--f-mono); font-size: 13px; font-weight: 500; line-height: 1.3; letter-spacing: -.005em; color: var(--ink-3); }
+.h-display { font-family: var(--f-display); font-weight: 460; font-size: clamp(52px, 8vw, 128px); line-height: .92; letter-spacing: -.04em; }
+.h-medium { font-family: var(--f-display); font-weight: 460; font-size: clamp(32px, 3.6vw, 56px); line-height: 1; letter-spacing: -.03em; }
+.h-small { font-family: var(--f-display); font-weight: 460; font-size: 24px; line-height: 1.1; letter-spacing: -.02em; }
+.dim { color: var(--ink-3); }
+/* Cursor halo: a faint blue light that trails the pointer */
+.cursor-glow { position: fixed; left: 0; top: 0; width: 560px; height: 560px; margin: -280px 0 0 -280px; border-radius: 50%; pointer-events: none; z-index: 4; mix-blend-mode: screen;
+  background: radial-gradient(closest-side, rgba(60, 115, 245, .085), rgba(39, 100, 236, .03) 50%, transparent 100%);
+  opacity: 0; transition: opacity .6s; will-change: transform; }
+.cursor-glow.on { opacity: 1; }
+/* Home title only: a soft blue halo behind the words */
+.h-display.glow { position: relative; isolation: isolate; width: fit-content; max-width: 100%; }
+.h-display.glow::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  inset: -35% -8% -45% -12%;
+  background: radial-gradient(closest-side at 38% 52%, rgba(39, 100, 236, .34), rgba(39, 100, 236, .12) 55%, transparent 100%);
+  filter: blur(48px);
+  animation: glow-in 2.4s var(--ease-out) .2s both;
+}
+@keyframes glow-in { from { opacity: 0; transform: scale(.85); } to { opacity: 1; transform: none; } }
+.w { display: inline-block; overflow: clip; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
+.wi { display: inline-block; }
+
+/* Buttons: pill, background shrinks, letters roll, arrow swaps */
+.btn { position: relative; isolation: isolate; display: inline-flex; align-items: center; gap: 12px; height: 44px; padding: 0 6px 0 20px; border: 0; background: none; color: var(--ink); cursor: pointer; font: 500 15px/1 var(--f-text); white-space: nowrap; }
+.btn.no-arrow { padding: 0 20px; }
+.btn-bg { position: absolute; inset: 0; z-index: -1; border-radius: 999px; transition: transform .8s var(--ease), background-color .3s; }
+.btn.is-blue .btn-bg { background: var(--blue); }
+.btn.is-blue { color: #fff; }
+.btn.is-dark .btn-bg { background: rgba(236, 238, 242, .08); box-shadow: inset 0 0 0 1px var(--line); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.btn-label { display: block; overflow: clip; line-height: 1.25; padding-block: .05em; }
+.btn-label .ch { display: inline-block; white-space: pre; text-shadow: 0 1.25em currentColor; transition: transform .8s var(--ease); transition-delay: calc(var(--i, 0) * 7ms); }
+.btn-arrow { position: relative; width: 32px; height: 32px; border-radius: 50%; background: rgba(255, 255, 255, .16); overflow: hidden; display: grid; place-items: center; flex: none; }
+.btn.is-dark .btn-arrow { background: rgba(236, 238, 242, .1); }
+.btn-arrow svg { position: absolute; width: 12px; height: 12px; transition: transform .8s var(--ease); }
+.btn-arrow svg + svg { transform: translate(-150%, 150%); }
+.btn:disabled { opacity: .45; cursor: default; }
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover .btn-bg { transform: scale(.95); }
+  .btn:hover .btn-label .ch { transform: translateY(-1.25em); }
+  .btn:hover .btn-arrow svg:first-child { transform: translate(150%, -150%); }
+  .btn:hover .btn-arrow svg + svg { transform: translate(0, 0); }
+}
+.btn:active .btn-bg { transform: scale(.92); transition-duration: .2s; }
+.tlink { background: none; border: 0; padding: 0; cursor: pointer; font-family: var(--f-mono); font-size: 13px; color: var(--ink-3); transition: color .2s; min-height: 32px; }
+.tlink:hover { color: var(--ink); }
+.ulink { font-family: var(--f-mono); font-size: 13px; color: var(--ink-2); border-bottom: 1px solid var(--line-2); padding-bottom: 2px; transition: color .2s, border-color .2s; }
+.ulink:hover { color: var(--ink); border-color: var(--ink); }
+
+/* Header */
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: linear-gradient(180deg, rgba(30, 38, 54, .5), rgba(20, 26, 38, .42)); -webkit-backdrop-filter: blur(14px) saturate(1.15); backdrop-filter: blur(14px) saturate(1.15); border-bottom: 1px solid var(--line); }
+.top-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px 20px; min-height: 68px; padding-block: 8px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--f-display); font-weight: 500; font-size: 20px; letter-spacing: -.02em; }
+.brand .eyebrow { font-size: 12px; white-space: nowrap; }
+.brand .logo { width: 30px; height: 30px; flex: none; border-radius: 50%; transition: transform .8s var(--ease); }
+.brand:hover .logo { transform: rotate(-180deg); }
+.nav { display: flex; justify-content: center; min-width: 0; }
+.top-row.wrap { max-width: none; }
+.nav-inner { display: flex; flex-wrap: nowrap; justify-content: center; gap: 2px; padding: 4px; border-radius: 22px; background: rgba(236, 238, 242, .05); box-shadow: inset 0 0 0 1px var(--line); max-width: 100%; }
+.nav a { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 11px; border-radius: 999px; font-size: 14px; color: var(--ink-2); white-space: nowrap; transition: background-color .3s, color .3s; }
+.nav a:hover { color: var(--ink); }
+.nav a[aria-current="page"] { background: var(--surface-2); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-2); }
+.nav a.all-done, .nav a.all-done .cnt { color: var(--green); }
+.nav a.all-done { background: var(--green-bg); }
+.nav a.all-done[aria-current="page"] { box-shadow: inset 0 0 0 1px var(--green); }
+.nav a.all-done svg { width: 13px; height: 13px; }
+.nav .cnt { font-family: var(--f-mono); font-size: 12px; font-variant-numeric: tabular-nums; color: var(--ink-3); }
+.live { display: flex; align-items: center; gap: 14px; justify-content: flex-end; }
+.sync-wrap { position: relative; display: inline-flex; }
+.sync { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; }
+.sync:disabled { cursor: progress; }
+.sync.loading .dot { animation: breathe 1s ease-in-out infinite; }
+@keyframes breathe { 50% { opacity: .3; } }
+.sync-pop { position: absolute; top: calc(100% + 10px); right: 0; z-index: 6; display: grid; gap: 4px; padding: 10px 14px; border-radius: 14px; background: rgba(16, 19, 26, .94); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: inset 0 0 0 1px var(--line-2), 0 16px 40px rgba(0, 0, 0, .45); font-family: var(--f-mono); font-size: 13px; line-height: 1.35; color: var(--ink-2); white-space: nowrap; opacity: 0; visibility: hidden; transform: translateY(-4px); transition: opacity .25s, transform .4s var(--ease-out), visibility 0s .25s; }
+.sync-pop::before { content: ""; position: absolute; left: 0; right: 0; top: -12px; height: 12px; }
+.sync-pop .hint { color: var(--ink-3); font-size: 12px; }
+.sync-wrap:hover .sync-pop, .sync-wrap:focus-within .sync-pop { opacity: 1; visibility: visible; transform: none; transition: opacity .25s, transform .4s var(--ease-out), visibility 0s; }
+.sync .dot { position: relative; width: 7px; height: 7px; border-radius: 50%; background: var(--ink-3); flex: none; }
+.sync.is-live .dot { background: var(--green); }
+.sync.is-live .dot::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 1px solid var(--green); opacity: 0; animation: ping 2.4s var(--ease-out) infinite; }
+.sync.warn .dot { background: var(--amber); }
+.sync .err { color: var(--amber); }
+@keyframes ping { 0% { transform: scale(.4); opacity: .9; } 100% { transform: scale(1.8); opacity: 0; } }
+@media (max-width: 640px) { .brand .eyebrow { display: none; } }
+@media (max-width: 1359px) {
+  .top-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .nav { grid-column: 1 / -1; grid-row: 2; }
+}
+@media (max-width: 820px) {
+  .nav-inner { flex-wrap: wrap; width: 100%; }
+  .nav a { flex: 1 0 auto; justify-content: center; }
+}
+
+/* Heads and sections */
+.pagehead { padding-block: clamp(56px, 9vw, 128px) 0; display: grid; gap: 22px; }
+/* Lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+main { padding-block: 56px 160px; display: grid; gap: clamp(96px, 12vw, 168px); }
+/* A section is as wide as the page, not as its widest content: the map scrolls in its own frame */
+main > * { min-width: 0; }
+.sec-head { display: grid; gap: 14px; margin-bottom: 40px; max-width: 900px; }
+.sec-head .dim { font-size: 17px; }
+
+/* Status */
+.pill { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px 0 8px; border-radius: 999px; font-family: var(--f-mono); font-size: 12px; font-weight: 500; white-space: nowrap; background: var(--card-hi); color: var(--ink); }
+.pill svg { width: 12px; height: 12px; flex: none; }
+.pill.done { background: var(--green-bg); color: var(--green); }
+.pill.ready { background: var(--blue-bg); color: var(--blue-hi); }
+.pill.wait { background: var(--amber-bg); color: var(--amber); }
+.mini { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--line-2); background: transparent; cursor: pointer; font-family: var(--f-mono); font-size: 12.5px; font-weight: 500; color: var(--ink); white-space: nowrap; transition: border-color .3s, background-color .3s; }
+.mini .who { font-family: var(--f-text); font-size: 13px; color: var(--ink-3); }
+.mini.done { background: var(--green-bg); border-color: transparent; color: var(--green); }
+.mini.ready { border-color: rgba(122, 162, 255, .6); color: var(--blue-hi); }
+.mini.wait { border-style: dashed; color: var(--ink-2); }
+.mini:hover { border-color: var(--ink); }
+.tag { font-family: var(--f-mono); font-size: 12px; font-weight: 500; color: var(--ink-3); }
+.tag.day1 { color: var(--amber); }
+
+/* Figures */
+.figs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+.fig { display: grid; gap: 10px; padding: 22px 20px 0 0; }
+.fig + .fig { padding-left: 20px; border-left: 1px solid var(--line); }
+.fig .v { font-family: var(--f-display); font-weight: 400; font-size: clamp(40px, 4.4vw, 68px); line-height: 1; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.fig .v small { font-size: .42em; color: var(--ink-3); letter-spacing: -.01em; }
+.bar { display: flex; height: 4px; border-radius: 99px; overflow: hidden; background: var(--line); margin-top: 36px; }
+.bar span { height: 100%; transform-origin: left; }
+.bar .done { background: var(--green); } .bar .review { background: var(--ink); opacity: .8; } .bar .dev { background: var(--ink); opacity: .45; } .bar .ready { background: var(--blue); } .bar .wait { background: var(--amber); opacity: .5; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 14px; }
+.legend span { display: inline-flex; align-items: center; gap: 8px; }
+.legend i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+
+/* Cards */
+.card { position: relative; background: var(--card); border-radius: var(--r-lg); box-shadow: inset 0 0 0 1px var(--line); padding: 24px; min-width: 0; transition: background-color .4s, transform .6s var(--ease-out), box-shadow .4s; }
+.is-link { cursor: pointer; }
+@media (hover: hover) and (pointer: fine) { .is-link:hover { background: var(--card-hi); transform: translateY(-3px); box-shadow: inset 0 0 0 1px var(--line-2); } }
+/* In review: pulses green for as long as the PR is in review */
+@keyframes reviewPulse { 0%, 100% { box-shadow: inset 0 0 0 1px rgba(82, 211, 148, .5), 0 0 0 0 rgba(82, 211, 148, 0); } 50% { box-shadow: inset 0 0 0 1px var(--green), 0 0 0 5px rgba(82, 211, 148, .2), 0 0 22px rgba(82, 211, 148, .35); } }
+.chip.review, .mini.review { border-color: var(--green); color: var(--green); animation: reviewPulse 1.6s ease-in-out infinite; }
+.chip.review .ic, .chip.review .num { color: var(--green); }
+.d1.review, .task.review { animation: reviewPulse 1.6s ease-in-out infinite; }
+.pill.review { background: var(--green-bg); color: var(--green); }
+.flash { animation: flash 1.4s var(--ease-out) 3; }
+@keyframes flash { 0% { box-shadow: inset 0 0 0 1px var(--green), 0 0 0 0 rgba(82, 211, 148, .5); } 100% { box-shadow: inset 0 0 0 1px var(--green), 0 0 0 16px rgba(82, 211, 148, 0); } }
+
+/* Day one */
+.dayone { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.d1 { display: grid; gap: 14px; align-content: space-between; min-height: 230px; text-align: left; border: 0; color: inherit; font: inherit; }
+.d1 .d1-top { display: grid; gap: 12px; }
+.d1 .who { color: var(--ink-3); font-size: 15px; }
+.d1 .d1-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.d1 .unl { font-family: var(--f-mono); font-size: 13px; font-weight: 500; color: var(--ink-2); }
+
+/* Map */
+.legend.map-l { margin: 0 0 18px; }
+.legend.map-l svg { margin-right: 2px; }
+.map-frame { overflow-x: auto; border-radius: var(--r-lg); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+.map { position: relative; min-width: 1000px; display: grid; grid-template-columns: 140px repeat(4, minmax(0, 1fr)); }
+.map .colh { display: grid; gap: 6px; padding: 20px 16px 16px; border-bottom: 1px solid var(--line); position: relative; z-index: 2; }
+.map .colh b { font-family: var(--f-display); font-weight: 460; font-size: 18px; letter-spacing: -.02em; }
+.map .lane { display: flex; align-items: flex-start; gap: 10px; padding: 16px; border-top: 1px solid var(--line); border-right: 1px solid var(--line); position: relative; z-index: 2; font-size: 15px; background: var(--surface); }
+.map .lane a { display: inline-flex; align-items: center; min-height: 26px; transition: color .2s; }
+.map .lane a:hover { color: var(--blue-hi); }
+.map .cell { display: flex; flex-direction: column; gap: 8px; padding: 14px 20px 14px 14px; border-top: 1px solid var(--line); position: relative; z-index: 2; }
+.map .first { border-top: 0; }
+.av { width: 26px; height: 26px; border-radius: 50%; display: inline-grid; place-items: center; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line-2); font-family: var(--f-display); font-size: 13px; color: var(--ink); flex: none; }
+.edges { position: absolute; inset: 0; pointer-events: none; z-index: 1; overflow: visible; }
+.edges path { fill: none; stroke: rgba(236, 238, 242, .16); stroke-width: 1.3; transition: stroke .3s, opacity .3s; }
+.edges path.order { stroke-dasharray: 4 4; }
+.edges path.met { stroke: var(--green); opacity: .4; }
+.map.focus .edges path { opacity: .08; }
+.map.focus .edges path.hl { opacity: 1; stroke: var(--blue-hi); stroke-width: 1.8; }
+.chip { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 2px 10px; width: 100%; min-height: 44px; padding: 8px 12px; border-radius: var(--r); border: 1px solid var(--line-2); background: var(--surface-2); color: var(--ink); text-align: left; cursor: pointer; font-size: 14px; line-height: 1.25; transition: opacity .3s, filter .3s, border-color .3s, background-color .3s; }
+.chip .num { font-family: var(--f-mono); font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--ink-3); }
+.chip .ic { width: 13px; height: 13px; color: var(--ink-3); }
+.chip.ready { border-color: rgba(122, 162, 255, .65); }
+.chip.ready .ic, .chip.ready .num { color: var(--blue-hi); }
+.chip.wait { border-style: dashed; background: var(--surface); color: var(--ink-2); }
+.chip.wait .ic { color: var(--amber); }
+.chip.dev .ic, .chip.review .ic { color: var(--ink); }
+.chip.done { background: linear-gradient(var(--green-bg), var(--green-bg)), var(--surface); border-color: transparent; }
+.chip.done .ic, .chip.done .num { color: var(--green); }
+.chip:hover { border-color: var(--ink); }
+/* Dim with a filter, not opacity, so the chips stay opaque over the arrows */
+.map.focus .chip:not(.hl):not(.me) { filter: brightness(.38) saturate(.5); }
+.map.focus .chip.me { border-color: var(--blue-hi); }
+
+/* Merge order */
+.rows { border-top: 1px solid var(--line); }
+.rows .r { display: grid; grid-template-columns: minmax(220px, 360px) minmax(0, 1fr); gap: 10px 32px; align-items: center; padding-block: 20px; border-bottom: 1px solid var(--line); }
+.rows .file { font-family: var(--f-code); font-size: 12.5px; overflow-wrap: anywhere; }
+.order-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.order-line .then { color: var(--ink-3); font-size: 14px; }
+
+/* Screens */
+.gal-group { display: grid; gap: 18px; }
+.gal-group + .gal-group { margin-top: 56px; }
+.gal { display: flex; gap: 18px; overflow-x: auto; padding-bottom: 14px; scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: var(--line-2) transparent; }
+.gal figure { margin: 0; flex: 0 0 auto; width: 230px; scroll-snap-align: start; display: grid; gap: 12px; align-content: start; }
+.screen-title { font-size: 14px; color: var(--ink-2); min-height: 2.6em; line-height: 1.3; }
+.shot { display: block; padding: 0; border: 0; border-radius: 22px; overflow: hidden; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); cursor: zoom-in; width: 100%; }
+.shot img { display: block; width: 100%; height: 470px; object-fit: cover; object-position: top; transition: transform 1s var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .shot:hover img { transform: scale(1.03); } }
+.gal .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+
+/* Person */
+.person-grid { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 48px; align-items: start; }
+.col { display: grid; gap: clamp(80px, 9vw, 128px); min-width: 0; }
+.side { display: grid; gap: 16px; }
+.list { display: grid; gap: 16px; }
+.task { display: grid; gap: 18px; }
+.task.wait { background: transparent; box-shadow: none; border: 1px dashed var(--line-2); }
+.task-top { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; }
+.task-top .ord { font-family: var(--f-display); font-size: 30px; line-height: 1; color: var(--blue-hi); letter-spacing: -.03em; min-width: 22px; }
+.task-top .sp { flex: 1; }
+.task h3 { font-family: var(--f-display); font-weight: 460; font-size: clamp(24px, 2vw, 30px); line-height: 1.05; letter-spacing: -.025em; }
+.task h3 button { all: unset; cursor: pointer; }
+.task h3 button:focus-visible { outline: 2px solid var(--blue-hi); outline-offset: 4px; border-radius: 6px; }
+.hint { display: flex; gap: 8px; align-items: center; font-size: 14px; color: var(--amber); }
+.hint svg { width: 14px; height: 14px; flex: none; }
+.thumbs { display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; }
+.thumbs .shot { width: auto; flex: 0 0 auto; border-radius: 14px; }
+.thumbs .shot img { height: 190px; width: auto; max-width: none; }
+.rel { display: grid; gap: 10px; }
+.rel-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.rel-row .k { min-width: 76px; }
+.side .card { display: grid; gap: 18px; }
+.side ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; }
+.side li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 14px; color: var(--ink-2); }
+.side ul.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.side li.blink .mini, .side li.blink .pill { animation: blink 1.6s ease-in-out infinite; }
+.side li.blink .mini { border-color: var(--green); color: var(--green); }
+.side li.blink .pill { background: var(--green-bg); color: var(--green); }
+@keyframes blink { 0%, 100% { box-shadow: 0 0 0 0 rgba(82, 211, 148, 0); opacity: 1; } 50% { box-shadow: 0 0 0 6px rgba(82, 211, 148, .28), 0 0 22px rgba(82, 211, 148, .35); opacity: .75; } }
+.side .none { color: var(--ink-3); font-size: 15px; }
+.merged { border-top: 1px solid var(--line); }
+.merged .r { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding-block: 16px; border-bottom: 1px solid var(--line); cursor: pointer; transition: background-color .3s; }
+.merged .r:hover { background: var(--card); }
+.merged .r b { font-weight: 500; }
+.empty { padding: 28px; border-radius: var(--r-lg); border: 1px dashed var(--line-2); color: var(--ink-2); }
+
+/* Reviews: the open PRs, in the order to review them */
+.tag.p0 { color: #ff7b6e; } .tag.p1 { color: var(--amber); } .tag.p2 { color: var(--ink-3); }
+.revs { border-top: 1px solid var(--line); }
+.rv { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 10px 24px; align-items: center; padding-block: 20px; border-bottom: 1px solid var(--line); }
+.rv .ord { font-family: var(--f-display); font-size: 30px; line-height: 1; color: var(--blue-hi); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.rv-main { display: grid; gap: 10px; min-width: 0; }
+.rv-title { font-family: var(--f-display); font-weight: 460; font-size: clamp(19px, 1.6vw, 23px); line-height: 1.15; letter-spacing: -.015em; overflow-wrap: anywhere; transition: color .2s; }
+.rv-title:hover { color: var(--blue-hi); }
+.rv-title .num { font-family: var(--f-mono); font-size: 13px; font-weight: 500; letter-spacing: 0; color: var(--ink-3); margin-right: 6px; }
+.rv-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.rv.later { opacity: .55; }
+.rv-sep { padding: 32px 0 12px; border-bottom: 1px solid var(--line); }
+@media (max-width: 640px) {
+  .rv { grid-template-columns: 32px minmax(0, 1fr); }
+  .rv .ord { font-size: 24px; }
+  .rv > .pill { grid-column: 2; justify-self: start; }
+}
+
+/* Dialog */
+dialog { border: 0; padding: 0; border-radius: 24px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 220px 220px, radial-gradient(90% 60% at 10% 0%, rgba(39, 100, 236, .10), transparent 65%), linear-gradient(160deg, #14181f 0%, #0f1218 55%, #0c0e13 100%); background-blend-mode: soft-light, normal, normal; color: var(--ink); width: min(1040px, calc(100vw - 32px)); max-height: calc(100vh - 48px); box-shadow: inset 0 0 0 1px var(--line-2), 0 40px 120px rgba(0, 0, 0, .6); }
+dialog::backdrop { background: rgba(4, 6, 10, .66); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.dlg { display: grid; grid-template-rows: auto 1fr; max-height: calc(100vh - 48px); }
+.dlg-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 28px 32px 22px; border-bottom: 1px solid var(--line); }
+.dlg-head .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-bottom: 14px; }
+.dlg-head .en { margin-top: 8px; color: var(--ink-3); font-size: 15px; }
+.x { flex: none; width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(236, 238, 242, .08); box-shadow: inset 0 0 0 1px var(--line); cursor: pointer; display: grid; place-items: center; color: var(--ink); transition: background-color .3s, transform .6s var(--ease); }
+.x:hover { background: rgba(236, 238, 242, .14); transform: rotate(90deg); }
+.x svg { width: 14px; height: 14px; }
+.dlg-body { overflow: auto; padding: 28px 32px 36px; display: grid; gap: 32px; }
+.dlg-body .lead { font-size: 18px; color: var(--ink-2); max-width: 60ch; }
+.dlg-body .eyebrow { margin-bottom: 12px; }
+.dlg-body ul.todo { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; max-width: 72ch; counter-reset: t; }
+.dlg-body ul.todo li { display: grid; grid-template-columns: 28px 1fr; color: var(--ink-2); }
+.dlg-body ul.todo li::before { counter-increment: t; content: counter(t, decimal-leading-zero); font-family: var(--f-mono); font-size: 11px; color: var(--ink-3); padding-top: 4px; }
+.note { display: flex; gap: 10px; color: var(--ink-2); font-size: 15px; max-width: 70ch; }
+.note svg { width: 15px; height: 15px; flex: none; margin-top: 3px; color: var(--ink-3); }
+.shots { display: flex; gap: 16px; overflow-x: auto; padding-bottom: 8px; scrollbar-width: none; }
+.shots figure { margin: 0; flex: 0 0 auto; display: grid; gap: 10px; width: min(280px, 72vw); align-content: start; }
+.links { display: flex; flex-wrap: wrap; gap: 10px 22px; }
+.seg { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(236, 238, 242, .05); box-shadow: inset 0 0 0 1px var(--line); }
+.seg button { border: 0; background: transparent; height: 36px; padding: 0 14px; border-radius: 999px; cursor: pointer; font-size: 14px; color: var(--ink-2); transition: background-color .3s, color .3s; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.seg button:disabled { opacity: .3; cursor: default; }
+.img-only { justify-items: center; }
+.img-only img { max-height: calc(100vh - 190px); width: auto; border-radius: 24px; box-shadow: inset 0 0 0 1px var(--line); }
+form.tok { display: grid; gap: 10px; max-width: 620px; }
+form.tok .field { display: flex; gap: 10px; flex-wrap: wrap; }
+form.tok input { flex: 1 1 260px; min-width: 0; height: 48px; padding: 0 18px; border-radius: 999px; border: 0; background: rgba(236, 238, 242, .06); box-shadow: inset 0 0 0 1px var(--line-2); color: var(--ink); font-family: var(--f-mono); font-size: 14px; transition: box-shadow .3s; }
+form.tok input:focus { outline: none; box-shadow: inset 0 0 0 1px var(--blue-hi), 0 0 0 4px var(--blue-bg); }
+form.tok .err { color: var(--amber); font-size: 14px; min-height: 1.4em; }
+ol.steps { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 12px; color: var(--ink-2); max-width: 64ch; }
+ol.steps li { display: grid; grid-template-columns: 30px 1fr; }
+ol.steps li::before { counter-increment: s; content: counter(s, decimal-leading-zero); font-family: var(--f-mono); font-size: 11px; color: var(--ink-3); padding-top: 4px; }
+ol.steps a { color: var(--ink); border-bottom: 1px solid var(--line-2); }
+.toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); display: flex; align-items: center; gap: 10px; background: var(--surface-2); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-2), 0 20px 60px rgba(0, 0, 0, .5); padding: 12px 18px; border-radius: 999px; font-size: 14px; z-index: 20; max-width: calc(100vw - 32px); }
+.toast:not([hidden]) { animation: toastIn .6s var(--ease-out); }
+@keyframes toastIn { from { opacity: 0; transform: translate(-50%, 24px); } }
+.toast::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--green); flex: none; }
+
+@media (max-width: 1080px) {
+  .person-grid { grid-template-columns: minmax(0, 1fr); }
+  .dayone { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .figs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fig:nth-child(3) { padding-left: 0; border-left: 0; }
+  .fig:nth-child(n+3) { border-top: 1px solid var(--line); margin-top: 22px; }
+  .dayone { grid-template-columns: minmax(0, 1fr); }
+  .d1 { min-height: 0; }
+  .rows .r { grid-template-columns: minmax(0, 1fr); }
+  .gal figure { width: 180px; }
+  .shot img { height: 370px; }
+  .thumbs .shot img { height: 160px; }
+  .card { padding: 20px; }
+  dialog { width: 100vw; max-width: 100vw; margin: auto 0 0; border-radius: 24px 24px 0 0; max-height: 92vh; }
+  .dlg { max-height: 92vh; }
+  .dlg-head, .dlg-body { padding-left: 20px; padding-right: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+.card.extra{display:flex;flex-direction:column;justify-content:space-between;gap:14px;text-decoration:none}
+.card.extra .why{display:block;color:var(--dim);font-size:12.5px;line-height:1.5;margin-top:8px}
+.card.extra .d1-foot .tag{font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header>
-  <h1>Shifter · Sprint 9</h1>
-  <p class="sub">The Sprint 9 backlog of the <a href="https://github.com/orgs/Shifter-Swent/projects/2">Scrum board</a>, who does what, what waits for what. Last major sprint before M3.</p>
-  <div class="bar">
-    <div class="sync" id="sync">Loading…</div>
-    <div><button id="refresh" type="button">Refresh now</button></div>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="#vue"><img class="logo" src="img/logo.png" alt="" width="30" height="30">Shifter <span class="eyebrow">sprint 9</span></a>
+    <nav class="nav" aria-label="Vues"><div class="nav-inner" id="nav"></div></nav>
+    <div class="live"><div class="sync-wrap"><button type="button" class="sync" id="sync" aria-describedby="syncPop"><span class="dot"></span></button><div class="sync-pop" role="tooltip" id="syncPop"><span id="syncText">Lecture du board</span><span class="hint" id="syncHint"></span></div></div><span id="syncCtl"></span></div>
   </div>
 </header>
 
-<div id="error" class="err hidden"></div>
+<div class="wrap"><div class="pagehead" id="pagehead"></div></div>
+<main class="wrap" id="main"></main>
 
-<div class="cards" id="stats"></div>
+<div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+<dialog data-lenis-prevent id="dlg" aria-labelledby="dlgTitle"></dialog>
+<div class="toast" id="toast" role="status" hidden></div>
 
-<nav class="tabs" role="tablist">
-  <button role="tab" data-view="people" aria-selected="true">By person</button>
-  <button role="tab" data-view="deps" aria-selected="false">Dependencies</button>
-  <button role="tab" data-view="extra" aria-selected="false">If time permits</button>
-</nav>
-
-<main id="main"></main>
-
-<footer>
-  Built from the Scrum board; issue state and open pull requests are read live from the public GitHub
-  API, with no token and nothing stored. <span id="src"></span>
-  Wiki: <a href="https://github.com/Shifter-Swent/shifter/wiki/Sprint-Dependencies#sprint-9">Sprint dependencies</a> ·
-  Previous: <a href="https://dimspronos.github.io/shifter-sprint8/">Sprint 8</a>
-</footer>
-</div>
-
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script>
-const REPO = "Shifter-Swent/shifter";
-const SINCE = "2026-12-01T00:00:00Z";          // sprint 9 opened; narrows the live issue page
-const REFRESH_MS = 5 * 60 * 1000;
+"use strict";
+const REPO = "https://github.com/Shifter-Swent/shifter";
+const FIGMA = "https://www.figma.com/design/mO0rO29TWFRdEhGfm0NPDT/Shifter-Design?node-id=";
+const BOARD_URL = "https://github.com/orgs/Shifter-Swent/projects/2";
+const CONTRACTS = [825, 926, 918, 749, 706];
+const PROJECT_ID = "PVT_kwDOFAHJ_s4BlKtC";
+const PAGES_URL = "https://sefaav.github.io/shifter-sprint9/";
+const TOKEN_KEY = "shifter-sprint9-gh-token";
+const TOKEN_URL = "https://github.com/settings/tokens/new?scopes=read:project&description=Shifter%20Sprint%209";
+const IN_ARTIFACT = !!(window.claude && window.claude.use);
 
-let DATA = null;                                // tasks.json
-let issueState = {};                            // number -> "OPEN" | "CLOSED"
-let prs = {};                                   // number -> [{n, title, url}]
-let syncedAt = null, source = "snapshot", view = "people";
+const PEOPLE = [
+  { id: "liam", name: "Liam", gh: "Lvuilleum", role: "Modération et couvertures d'event", note: "#693 puis #694 : la même chaîne que #692, déjà mergée. #918 avant #919, même écran." },
+  { id: "mattia", name: "Mattia", gh: "nestama4real", role: "Chat, non-lus, demandes", note: "#825 le jour 1 : #925 l'attend. Les non-lus s'enchaînent : #706 → #707, #705 → #715 et #716." },
+  { id: "luigi", name: "Luigi", gh: "luigiIeracitano", role: "Premiers écrans, documentation, équipes", note: "#749 avant #748, même flux. #927 rebase sur #926 (Mehdi), même EndToEndDriver." },
+  { id: "sefa", name: "Sefa", gh: "sefaav", role: "Suppression de compte et vie privée", note: "#690 et #817 attendent #689 (PR #932, en review). #902 touche les règles comme #689." },
+  { id: "thibaud", name: "Thibaud", gh: "thibaudPn", role: "PO · Suppression d'event, formulaires", note: "#801 attend #800 (PR #912, en review), puis #802 attend #801. #904 touche le même formulaire que #181." },
+  { id: "yuael", name: "Yuael", gh: "yuaelTek", role: "Journée d'event, carte, hors ligne", note: "#740 puis #490 : même MapViewModel, même personne. #860 finit le hors ligne du chat avec #181." },
+  { id: "mehdi", name: "Mehdi", gh: "Dimspronos", role: "SM · Hors ligne et tests de bout en bout", note: "#181 le jour 1 : c'est la règle hors ligne de toute l'app. #926 avant #927 (Luigi)." },
+];
 
-const $ = (id) => document.getElementById(id);
-const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const issueUrl = (n) => `https://github.com/${REPO}/issues/${n}`;
-const hours = (m) => (m / 60).toFixed(m % 60 ? 1 : 0);
+const IMG = {};
+const TITLE = {};
 
-/* ---------- state of a task ---------- */
-function stateOf(n) {
-  const t = DATA.tasks[n];
-  if (issueState[n] === "CLOSED") return "done";
-  const open = t.blockedBy.filter((b) => issueState[b] !== "CLOSED");
-  return open.length ? "blocked" : "ready";
-}
-function openBlockers(n) {
-  return DATA.tasks[n].blockedBy.filter((b) => issueState[b] !== "CLOSED");
-}
+// deps = il faut ce code mergé ; after = ordre de merge (même fichier) ; wires = branchement final, ne bloque pas
+const TASKS = [
+  // Liam · Modération et couvertures d'event
+  { n: 693, code: "T1", who: "liam", est: 150, prio: "P0", story: 686, short: "Signaler et bloquer (chat)",
+    title: "Report and block from the chat",
+    sum: "Un appui long sur un message : le signaler avec une raison, ou bloquer son auteur, dont les messages disparaissent.",
+    todo: ["Actions du message dans les channels : « Report message » avec une raison, « Block the sender »", "Après un signalement : « Report sent », le message reste", "Les messages des personnes bloquées sont cachés dans tous les channels"],
+    note: "Google Play l'exige pour une app où les gens se parlent. #692 est mergée : les repositories sont là.", deps: [], after: [], wires: [], imgs: [], figma: "" },
+  { n: 694, code: "T2", who: "liam", est: 150, prio: "P0", story: 686, short: "Signalements de l'orga",
+    title: "Show the reports of an event to its organizer",
+    sum: "Un onglet Reports dans People : l'orga voit chaque signalement ouvert et le traite.",
+    todo: ["Onglet Reports de PeopleScreen (ReportsViewModel) : le message, qui l'a envoyé, qui a signalé, la raison", "Ignorer le signalement, supprimer le message, ou retirer la personne de l'event, avec confirmation", "« No reports » quand il n'y en a pas"],
+    note: "Avec #693, c'est la moitié de l'histoire #686 que Google Play demande.", deps: [], after: [], wires: [], imgs: [], figma: "" },
+  { n: 918, code: "T3", who: "liam", est: 180, prio: "P2", day1: true, story: 917, short: "Couverture par défaut sur My Events",
+    title: "Show a default cover from the type on My Events cards",
+    sum: "Chaque carte de My Events montre une couverture tirée du type de l'event : sa couleur, son icône, sa pastille.",
+    todo: ["Un composable EventCover sans état : la couleur du type, son icône dans des anneaux, la pastille du type", "Sortir EventType.label et EventType.icon de CreateEventScreen.kt, et une couleur par type", "EventCardUi porte le type ; EventCard montre la couverture au-dessus du titre et des dates"],
+    note: "#919 et #922 codent contre ce composable : il passe en premier.", deps: [], after: [], wires: [], imgs: [], figma: "" },
+  { n: 919, code: "T4", who: "liam", est: 120, prio: "P2", story: 917, short: "Couverture dans le formulaire",
+    title: "Show the cover in the Create an event form",
+    sum: "Le formulaire de création montre la couverture en haut, qui suit le type et le titre saisis.",
+    todo: ["Un bloc « Cover · Optional » en haut du formulaire, avec EventCover", "Avant qu'un type soit choisi : la couverture de OTHER et un titre d'exemple", "Un bouton « Choose a photo », désactivé jusqu'à #921"],
+    note: "", deps: [918], after: [], wires: [], imgs: [], figma: "" },
+  // Mattia · Chat, non-lus, demandes
+  { n: 825, code: "T1", who: "mattia", est: 60, prio: "P1", day1: true, story: 502, short: "Règles de choix des shifts",
+    title: "Share the shift picking rules of Join event and Change my shifts",
+    sum: "Les règles de choix des shifts de Join event et de Change my shifts deviennent des fonctions partagées.",
+    todo: ["Déplacer les règles dans ShiftPicking (ui/event/JoinEventViewModel.kt)", "Le choix d'une liste de shifts, en gardant ceux déjà choisis même commencés", "Prendre ou lâcher un shift, en refusant un nouveau déjà commencé"],
+    note: "Le jour 1 : #925 (non assignée, retour des coachs) doit réutiliser ces règles et pas en écrire une deuxième copie.", deps: [], after: [], wires: [], imgs: [], figma: "" },
+  { n: 901, code: "T2", who: "mattia", est: 60, prio: "P2", story: 873, short: "Qui lit la position d'un manager",
+    title: "Say who reads a manager's position in the consent texts",
+    sum: "Les textes de consentement disent encore que seul le manager et l'orga voient une position : ce n'est plus vrai.",
+    todo: ["Dire qui lit la position : pour un volontaire, son manager et l'orga ; pour un manager, aussi son équipe et les autres managers", "Dire aussi pourquoi le partage existe en mode Organizer : le même compte est volontaire ou manager ailleurs", "Mettre à jour les pages privacy anglaise et française"],
+    note: "#882 et #883 (non assignées) l'attendent : le consentement doit partir avant les lecteurs.", deps: [], after: [], wires: [], imgs: [], figma: "" },
+  { n: 706, code: "T3", who: "mattia", est: 60, prio: "P2", day1: true, story: 577, short: "Dernier message et non-lus d'un channel",
+    title: "Show the last message and unread count of a channel",
+    sum: "La liste des channels montre le dernier message, son auteur, l'heure, et un badge de non-lus.",
+    todo: ["ChatChannel gagne lastMessage, lastSender, lastSentAt et unread", "Une ligne « Auteur : texte » sur une ligne, l'heure à droite : « HH:mm » aujourd'hui, « Yesterday », ou la date", "Un badge compte les non-lus, « 99+ » au-delà de 99, pas de badge à 0"],
+    note: "#707 remplit ces champs : #706 passe d'abord.", deps: [], after: [], wires: [], imgs: [], figma: "" },
+  { n: 707, code: "T4", who: "mattia", est: 60, prio: "P2", story: 577, short: "Charger les non-lus de chaque channel",
+    title: "Load the last message and unread count of each channel",
+    sum: "ChatChannelsViewModel lit le dernier message et le nombre de non-lus de chaque channel.",
+    todo: ["Le ViewModel prend ChatRepository, ReadMarkerRepository et UserRepository", "L'aperçu vient de latest, le nom de l'auteur des profils publics", "Le nombre de non-lus vient du marqueur de lecture de #704, déjà mergée"],
+    note: "#703 (en review) donne le latest qu'il observe.", deps: [706], after: [], wires: [], imgs: [], figma: "" },
+  { n: 705, code: "T5", who: "mattia", est: 60, prio: "P2", day1: true, story: 577, short: "Marquer lu seulement quand c'est vu",
+    title: "Mark a channel as read only once it is seen",
+    sum: "Le channel ne se marque lu qu'une fois ouvert, et le séparateur de non-lus ne bouge plus sous les yeux.",
+    todo: ["TeamChatViewModel lit lastRead une fois et le garde dans son état comme readUpTo", "Il ne change pas pendant que l'écran est ouvert : le séparateur reste où il est", "Une lecture en échec donne null : pas de séparateur, et jamais d'erreur"],
+    note: "#715 et #716 lisent ce readUpTo.", deps: [], after: [], wires: [], imgs: [], figma: "" },
+  { n: 715, code: "T6", who: "mattia", est: 60, prio: "P2", story: 577, short: "Où commencent les non-lus",
+    title: "Show where the unread messages start in the chat",
+    sum: "Un séparateur marque le premier message non lu dans le fil.",
+    todo: ["chatRows prend readUpTo et ajoute ChatRow.Unread(count) avant le premier message d'un autre", "count vient du compte de #704, calculé une fois à l'ouverture : il ne grandit pas pendant la lecture", "Ses propres messages ne commencent jamais le séparateur"],
+    note: "", deps: [705], after: [], wires: [], imgs: [], figma: "" },
+  { n: 716, code: "T7", who: "mattia", est: 60, prio: "P2", story: 577, short: "Redescendre aux nouveaux messages",
+    title: "Bring the user back down to the new messages",
+    sum: "Un bouton rond ramène en bas du fil quand de nouveaux messages sont arrivés.",
+    todo: ["La liste dit au ViewModel si son bas est visible, à chaque changement", "Tant que le bas est caché, un bouton « ↓ » s'affiche au-dessus du composer", "Il montre le nombre de messages des autres arrivés depuis"],
+    note: "", deps: [705], after: [], wires: [], imgs: [], figma: "" },
+  { n: 702, code: "T8", who: "mattia", est: 60, prio: "P2", story: 577, short: "Épingler la dernière annonce",
+    title: "Pin the latest announcement under the header",
+    sum: "Quand la dernière annonce sort de l'écran, elle reste épinglée sous l'en-tête, sur une ligne.",
+    todo: ["Épinglée sous l'en-tête avec son auteur et l'heure, tag STICKY_ANNOUNCEMENT", "Un tap y ramène ; elle se cache dès que l'annonce est à l'écran", "Rien quand il n'y a pas d'annonce"],
+    note: "", deps: [], after: [], wires: [], imgs: [], figma: "" },
+  { n: 733, code: "T9", who: "mattia", est: 45, prio: "P2", story: 577, short: "Couper un groupe après un silence",
+    title: "Break a chat group after a long gap",
+    sum: "Deux messages du même auteur à cinq minutes d'écart ne forment plus un seul groupe.",
+    todo: ["chatRows termine un groupe quand le message suivant du même auteur arrive plus de 5 minutes après", "L'écart est une constante nommée dans ChatMessageList.kt", "Un message en attente, sans heure, rejoint quand même le groupe du dernier"],
+    note: "", deps: [], after: [], wires: [], imgs: [], figma: "" },
+  { n: 822, code: "T10", who: "mattia", est: 120, prio: "P1", story: 502, short: "Refonte de la liste des demandes",
+    title: "Redesign the requests list",
+    sum: "La liste des demandes prend la forme du Figma : avatar, sous-titre, sections à traiter et décidées.",
+    todo: ["Avatar : les initiales du volontaire dans un rond, à gauche du nom", "Sous-titre : l'équipe demandée et quand le volontaire a postulé", "Sections « To review N » et « Decided N »"],
+    note: "", deps: [], after: [], wires: [], imgs: [], figma: "" },
+  { n: 577, code: "T11", who: "mattia", est: 500, prio: "P2", story: 31, short: "Refonte des écrans Discussions",
+    title: "Restyle the Discussions screens to match the Figma",
+    sum: "Les écrans Discussions prennent la forme du Figma : titre, groupes de channels, lignes sans séparateurs.",
+    todo: ["Liste des channels : un titre « Discussions », les channels groupés sous « Event » et « Your team »", "Pas de lignes entre les rangées", "Le fil et le composer suivent les mesures du Figma"],
+    note: "Aucun critère M3 et aucune ligne du retour des coachs ne la demandent : c'est elle qui glisse si quelque chose doit glisser.", deps: [], after: [], wires: [], imgs: [], figma: "" },
+  // Luigi · Premiers écrans, documentation, équipes
+  { n: 749, code: "T1", who: "luigi", est: 60, prio: "P1", day1: true, story: 792, short: "Confirmer le mode choisi",
+    title: "Confirm the choice between Volunteer and Organizer",
+    sum: "Le choix entre Volunteer et Organizer demande une confirmation, et dit qu'il se change dans Settings.",
+    todo: ["Demander de confirmer le mode choisi, en disant ce qu'il donne", "Dire qu'il peut être changé dans Settings"],
+    note: "Ligne 32 du retour des coachs, restée depuis M2. #748 passe après.", deps: [], after: [], wires: [], imgs: [], figma: "" },
+  { n: 748, code: "T2", who: "luigi", est: 180, prio: "P1", story: 792, short: "Présenter l'app au premier lancement",
+    title: "Introduce the app on its first screens",
+    sum: "Une courte présentation au premier lancement, et des indices sur les écrans vides.",
+    todo: ["Une introduction au premier lancement (ce que Shifter fait, pour volontaires et orgas), montrée une fois, passable", "Des indices sur les premiers écrans vides : comment rejoindre ou créer un event"],
+    note: "", deps: [749], after: [], wires: [], imgs: [], figma: "" },
+  { n: 924, code: "T3", who: "luigi", est: 180, prio: "P0", day1: true, story: null, short: "README : architecture, mise en route",
+    title: "Update the README with the architecture, the setup and what the app really does",
+    sum: "Le README devient ce que M3 demande : l'architecture, les composants clés, la mise en route et comment contribuer.",
+    todo: ["L'architecture et les composants clés, en pointant la page Architecture du wiki plutôt qu'en la recopiant", "La mise en route : quoi installer, les émulateurs Firebase, comment lancer l'app et les tests", "Contribuer : branches, format des commits, PR et review, et où AGENTS.md prend le relais", "Les features annoncées : seulement ce qui est sur main, le reste dit « prévu »"],
+    note: "Obligatoire pour M3 (Documentation), et ça ferme les lignes 21 et 27 du retour des coachs. Aucun code.", deps: [], after: [], wires: [], imgs: [], figma: "" },
+  { n: 927, code: "T4", who: "luigi", est: 60, prio: "P1", story: null, short: "Test E2E du check-in hors ligne",
+    title: "Add an offline GPS check-in end-to-end test",
+    sum: "Un test de bout en bout : le check-in GPS fait hors ligne, la reconnexion, et le manager qui voit la présence.",
+    todo: ["Le volontaire se check-in sans connexion, le check-in est gardé localement", "Il part à la reconnexion, et le manager finit par voir la présence confirmée", "EndToEndDriver gagne de quoi jouer une étape sans connexion, sans attente fixe"],
+    note: "Avec #926, ça fait les 4 tests E2E que M3 demande, sur les deux épopées. Rebase sur #926 : même EndToEndDriver.", deps: [], after: [926], wires: [], imgs: [], figma: "" },
+  { n: 929, code: "T5", who: "luigi", est: 300, prio: "P1", story: null, short: "Refonte création et gestion d'équipe",
+    title: "Redesign team creation and management, and widen the team icons",
+    sum: "Une équipe créée devient une carte en lecture seule, gérer une équipe n'est plus le formulaire de création, et il y a plus de trois icônes.",
+    todo: ["Une équipe créée s'affiche en carte, avec une confirmation claire ; l'édition se demande", "Gérer les équipes ne s'intitule plus « Team creation » et se distingue de la création", "Un choix d'icônes plus large, chacune avec son libellé ; les équipes existantes gardent la leur"],
+    note: "Lignes 10, 11 et 34 du retour des coachs, toutes trois répétées depuis M2 : l'Autonomie de M3 se juge là-dessus.", deps: [], after: [], wires: [], imgs: [], figma: "" },
+  // Sefa · Suppression de compte et vie privée
+  { n: 690, code: "T1", who: "sefa", est: 210, prio: "P0", story: 685, short: "Supprimer son compte depuis Settings",
+    title: "Add the deletion of the account to Settings",
+    sum: "Une ligne « Delete my account » dans Settings, sa confirmation, et la suppression jusqu'au compte Firebase Auth.",
+    todo: ["Une confirmation qui dit ce qui est supprimé et ce qui est gardé", "Refuser tant que l'utilisateur possède des events, en lui demandant de les supprimer d'abord", "À la confirmation : re-authentification Google, AccountDeletion, puis le compte Auth en dernier, et déconnexion"],
+    note: "Attend #689 (PR #932, en review), qui donne AccountDeletion. Google Play l'exige.", deps: [], after: [], wires: [], imgs: [], figma: "" },
+  { n: 817, code: "T2", who: "sefa", est: 210, prio: "P1", story: 685, short: "Nettoyage administratif après suppression",
+    title: "Clean up residual data after account deletion",
+    sum: "Un script Admin SDK qui supprime ce qu'aucun client ne peut atteindre après une suppression de compte.",
+    todo: ["Traiter les demandes de suppression et supprimer les données résiduelles selon #688", "Garder les enregistrements pseudonymisés selon la politique de rétention", "Un mode « dry run », rejouable sans risque, et la procédure documentée"],
+    note: "Attend #689 (PR #932). Couvre aussi les notices de #802 et les couvertures de #923 quand elles existeront.", deps: [], after: [], wires: [], imgs: [], figma: "" },
+  { n: 902, code: "T3", who: "sefa", est: 180, prio: "P1", story: null, short: "Cacher sa position d'un coéquipier bloqué",
+    title: "Hide a volunteer's position from a teammate they blocked",
+    sum: "Bloquer quelqu'un cache le chat mais pas la position : un coéquipier bloqué peut encore suivre quelqu'un tout l'event.",
+    todo: ["Décider comment un coéquipier bloqué cesse de lire la position : une règle sur get plus un filtre client pour list", "L'appliquer aux coéquipiers seulement, pas au manager de l'équipe ni à l'orga"],
+    note: "#882 et #883 (non assignées) l'attendent. Touche firestore.rules comme #689 : rebase sur le premier mergé.", deps: [], after: [], wires: [], imgs: [], figma: "" },
+  // Thibaud · PO · Suppression d'event, formulaires
+  { n: 801, code: "T1", who: "thibaud", est: 180, prio: "P0", story: 170, short: "Supprimer un event depuis l'app",
+    title: "Delete an event from the organizer's app",
+    sum: "Un menu « ⋮ » sur l'overview de l'event, avec « Delete the event » et sa confirmation.",
+    todo: ["Un menu en haut de l'overview, avec « Delete the event »", "Une confirmation qui dit que tout l'event sera supprimé", "À la confirmation, l'event est supprimé et l'orga revient à ses events"],
+    note: "Attend #800 (PR #912, en review) : sans elle, la suppression reste côté repository et personne ne la voit.", deps: [], after: [], wires: [], imgs: [], figma: "" },
+  { n: 802, code: "T2", who: "thibaud", est: 320, prio: "P2", story: 170, short: "Dire aux membres que l'event est supprimé",
+    title: "Show the members that their event was deleted",
+    sum: "Chaque membre d'un event supprimé garde une notice dans son espace, au lieu de voir l'event disparaître sans raison.",
+    todo: ["Une notice users/{uid}/deletedEvents/{eventId} avec le titre et les dates, écrite par l'orga pendant la suppression", "Dans My events, une carte marquée comme supprimée par l'orga, jusqu'à la fin de l'event", "Une suppression de compte vide users/{uid}/deletedEvents avec deleteAllOnServer, depuis AccountDeletion"],
+    note: "La dernière puce vient de #689 : la collection n'existe pas encore sur main, donc le nettoyage est passé ici.", deps: [801], after: [], wires: [], imgs: [], figma: "" },
+  { n: 904, code: "T3", who: "thibaud", est: 105, prio: "P1", story: 288, short: "Dates d'event aux pickers seulement",
+    title: "Pick the event dates with the date and time pickers only",
+    sum: "Le début et la fin d'un event ne se tapent plus : le champ ouvre le date picker puis le time picker.",
+    todo: ["Taper le champ ouvre le date picker, puis le time picker", "La valeur choisie garde le même format, et la date est pré-sélectionnée à la réouverture"],
+    note: "Ligne 1 du retour des coachs. Touche les mêmes ViewModels de formulaire que #181 (Mehdi).", deps: [], after: [], wires: [], imgs: [], figma: "" },
+  // Yuael · Journée d'event, carte, hors ligne
+  { n: 740, code: "T1", who: "yuael", est: 120, prio: "P1", day1: true, story: 793, short: "Le pin disparaît, la carte se bloque",
+    title: "Find why the map's pin disappears or the map gets stuck",
+    sum: "Reproduire puis corriger la carte qui se bloque et le pin qui disparaît.",
+    todo: ["Reproduire sur un téléphone : quelle carte, quel pin, après quoi", "Écrire les étapes dans l'issue, puis corriger la cause", "Un test qui échoue sans le correctif"],
+    note: "Ligne 15 du retour des coachs, signalée plusieurs fois. M3 (Fonctionnalité) interdit un bug majeur.", deps: [], after: [], wires: [], imgs: [], figma: "" },
+  { n: 490, code: "T2", who: "yuael", est: 120, prio: "P2", story: null, short: "Dire quand la carte ne lit plus les positions",
+    title: "Show when the map cannot read the volunteers' positions",
+    sum: "Un manager hors ligne plus d'une heure finit avec une carte vide, sans savoir pourquoi.",
+    todo: ["Exposer dans MapViewModel si les positions ne peuvent pas être lues en ce moment", "Le montrer sur la carte du manager, par exemple un bandeau, effacé dès qu'une lecture réussit"],
+    note: "Même MapViewModel que #740 : la même personne, dans cet ordre.", deps: [], after: [740], wires: [], imgs: [], figma: "" },
+  { n: 341, code: "T3", who: "yuael", est: 180, prio: "P1", story: 136, short: "L'heure du check-in, pas de la synchro",
+    title: "Store when a check-in happened, not when it synced",
+    sum: "Un check-in fait hors ligne est stocké à l'heure de la synchro : 19h30 au lieu de 18h00.",
+    todo: ["Ajouter occurredAt au document et à CheckIn : l'heure du check-in sur l'appareil", "Les règles vérifient que occurredAt est un timestamp, pas dans le futur", "Le repository écrit l'heure de l'appareil pour SELF et MANAGER ; le mapper retombe sur checkedInAt"],
+    note: "Le test E2E hors ligne #927 ne le couvre pas : il vérifie que le check-in arrive, pas son heure.", deps: [], after: [], wires: [], imgs: [], figma: "" },
+  { n: 860, code: "T4", who: "yuael", est: 180, prio: "P1", story: null, short: "Dire qu'un message en file a été refusé",
+    title: "Tell the sender when a queued chat message is refused",
+    sum: "Un message envoyé hors ligne que le backend refuse reste « Sending… » pour toujours.",
+    todo: ["FirestoreChatRepository.send doit rapporter un message que le backend refuse après coup", "TeamChatViewModel le retire des messages en cours et rend son texte avec sendFailed", "Les annonces ne sont pas concernées : depuis #778 elles ne sont jamais mises en file"],
+    note: "Avec #181 (Mehdi), c'est le hors ligne que M3 demande : un état visible pour chaque écriture.", deps: [], after: [], wires: [], imgs: [], figma: "" },
+  // Mehdi · SM · Hors ligne et tests de bout en bout
+  { n: 181, code: "T1", who: "mehdi", est: 360, prio: "P0", day1: true, story: null, short: "Les écritures hors ligne ne rendent plus",
+    title: "Writes hang offline outside event creation",
+    sum: "Hors ligne, Firestore met l'écriture en file et ne confirme jamais : l'écran tourne pour toujours.",
+    todo: ["Une règle unique pour toutes les sauvegardes de ViewModel, au lieu d'un correctif par écran", "Un état « pas encore confirmé, partira à la reconnexion » plutôt qu'un échec", "M3 (Blue Belt) : les données partagées restent cohérentes hors ligne, avec un état de synchro visible"],
+    note: "C'est le critère hors ligne de M3, cité dans Complétude au jaune, au vert et au bleu. Touche les ViewModels de formulaire comme #904 (Thibaud).", deps: [], after: [], wires: [], imgs: [], figma: "" },
+  { n: 506, code: "T2", who: "mehdi", est: 180, prio: "P2", story: 501, short: "Partager le QR code en image",
+    title: "Share the QR code as an image",
+    sum: "« Export the QR code » ne fait rien : le bouton partage enfin une image.",
+    todo: ["Dessiner le QR code dans un PNG 1024 × 1024, avec sa marge, le titre de l'event et le code", "L'écrire dans le cache de l'app et le partager par un FileProvider", "Le bouton de partage envoie l'image et le texte ensemble"],
+    note: "Ligne 14 du retour des coachs, citée à M1 et à M2 : ne jamais livrer un bouton qui ne fait rien.", deps: [], after: [], wires: [], imgs: [], figma: "" },
+  { n: 926, code: "T3", who: "mehdi", est: 60, prio: "P1", day1: true, story: null, short: "Test E2E planning et affectation",
+    title: "Add a scheduling and assignment end-to-end test",
+    sum: "Un test de bout en bout : disponibilités, planning proposé, acceptation, et les missions dans le Planning du volontaire.",
+    todo: ["Un test du flux tel qu'il est sur main : disponibilités → génération → acceptation → Planning", "Réutiliser EndToEndDriver, en l'étendant de ce que le flux demande", "Vérifier l'écran et ce que Firestore contient, comme EventDayEndToEndTest"],
+    note: "M3 demande au moins 4 tests E2E : #926 et #927 les complètent. #927 (Luigi) rebase sur le driver étendu ici.", deps: [], after: [], wires: [], imgs: [], figma: "" },
+];
 
-/* ---------- loading ---------- */
-async function loadStatic() {
-  const [t, b] = await Promise.all([
-    fetch("tasks.json", { cache: "no-store" }).then((r) => r.json()),
-    fetch("board.json", { cache: "no-store" }).then((r) => r.json()).catch(() => null),
-  ]);
-  DATA = t;
-  if (b) {
-    syncedAt = b.syncedAt;
-    for (const [n, v] of Object.entries(b.items)) issueState[n] = v.issue;
+const EXTRA = [
+  { n: 925, rank: 1, tier: "A", est: 180, prio: "P1", title: "Refuse assignments outside a volunteer's shifts", why: "Ligne 4 des coachs et Fonctionnalité M3 : un orga peut affecter un volontaire hors de tous ses shifts. N'attend que #825, une heure le jour 1.", waits: [825] },
+  { n: 296, rank: 2, tier: "A", est: 150, prio: "P0", title: "Show the volunteer the status of their application", why: "Ligne 18 : une candidature refusée disparaît sans rien dire. P0, et le côté volontaire de #200.", waits: [] },
+  { n: 739, rank: 3, tier: "A", est: 150, prio: "P1", title: "Follow the volunteer's application status live", why: "Ligne 5 : My events ne charge qu'une fois, un volontaire accepté lit encore « pending ».", waits: [] },
+  { n: 928, rank: 4, tier: "A", est: 150, prio: "P1", title: "Follow People live", why: "Ligne 7 : People ne charge qu'une fois. Le dernier écran de la famille, dont la forme est déjà posée ailleurs.", waits: [] },
+  { n: 747, rank: 5, tier: "A", est: 90, prio: "P1", title: "Remove the coordinate fields from the forms", why: "Ligne 2 : les formulaires montrent encore les coordonnées brutes. #746 est mergée, donc libre.", waits: [] },
+  { n: 200, rank: 6, tier: "A", est: 240, prio: "P0", title: "Make membership decisions reversible and allow reapplying.", why: "Ligne 17 : un refus est définitif. P0, et ce que #296 montre au volontaire.", waits: [] },
+  { n: 823, rank: 7, tier: "A", est: 120, prio: "P1", title: "Handle an announcement sent offline", why: "Hors ligne M3 : une annonce envoyée hors ligne n'est jamais publiée. Demande la décision du stand-up.", waits: [] },
+  { n: 337, rank: 8, tier: "B", est: 150, prio: "P1", title: "Stop volunteers who left an event from reading its missions and check-ins", why: "Un volontaire parti lit encore les missions et les check-ins de l'event : Fonctionnalité M3 au bleu, aucune fuite d'information.", waits: [] },
+  { n: 753, rank: 9, tier: "B", est: 150, prio: "P1", title: "Check the organizer's assignments in the rules", why: "Les règles ne vérifient rien des affectations de l'orga : une mission pleine ou finie reste affectable.", waits: [] },
+  { n: 784, rank: 10, tier: "B", est: 150, prio: "P1", title: "Refuse overlapping missions when saving a schedule", why: "Accepter un planning peut réserver deux fois la même personne si un manager affecte à la main au même moment.", waits: [] },
+  { n: 850, rank: 11, tier: "B", est: 90, prio: "P2", title: "Say when location sharing only has the approximate location", why: "Le partage dit « pas d'accès à la position » alors que seule la position approximative a été accordée.", waits: [] },
+  { n: 474, rank: 12, tier: "B", est: 60, prio: "P2", title: "Hide the teams' members from candidates", why: "Un candidat peut lire les membres de toutes les équipes à travers les équipes de l'event.", waits: [] },
+  { n: 930, rank: 13, tier: "C", est: 240, prio: "P2", title: "Guide the organizer through the event setup with a checklist", why: "Ligne 9 : les cartes d'état vide ne font pas un tutoriel. La plus grosse nouveauté de la liste.", waits: [] },
+  { n: 907, rank: 14, tier: "C", est: 240, prio: "P2", title: "Harmonize the mission cards of the three roles", why: "Trois cartes de mission différentes pour trois rôles : l'Expérience utilisateur de M3 demande de la cohérence.", waits: [] },
+  { n: 765, rank: 15, tier: "C", est: 30, prio: "P2", title: "Call the join code by one name", why: "Le code d'invitation porte trois noms selon les écrans. Trente minutes.", waits: [] },
+  { n: 595, rank: 16, tier: "C", est: 90, prio: "P2", title: "Notify organizers of new applications", why: "Les orgas ne sont pas notifiés d'une nouvelle candidature.", waits: [] },
+  { n: 915, rank: 17, tier: "C", est: 150, prio: "P2", title: "Show the pull to refresh as a floating bubble", why: "Le pull to refresh ne ressemble pas aux barres flottantes.", waits: [] },
+  { n: 894, rank: 18, tier: "D", est: 150, prio: "P2", title: "Float the top bar as bubbles", why: "Débloque #893, #895 et #914 : la barre du haut flottante sur laquelle les trois se construisent.", waits: [] },
+  { n: 914, rank: 19, tier: "D", est: 240, prio: "P2", title: "Swipe between the tabs of an event", why: "Glisser entre les onglets d'un event. Attend #894.", waits: [894] },
+  { n: 916, rank: 20, tier: "D", est: 180, prio: "P2", title: "Swipe from an event back to My events", why: "Glisser d'un event vers My events. Attend #914.", waits: [914] },
+  { n: 895, rank: 21, tier: "D", est: 150, prio: "P2", title: "Switch events from the title of the top bar", why: "Changer d'event depuis le titre de la barre. Attend #894 et #914.", waits: [894, 914] },
+  { n: 893, rank: 22, tier: "D", est: 60, prio: "P2", title: "Run the map behind the top bar", why: "Faire passer la carte derrière la barre du haut. Attend #894.", waits: [894] },
+  { n: 920, rank: 23, tier: "D", est: 240, prio: "P2", title: "Store event cover photos in Firebase Storage", why: "Firebase Storage pour les couvertures : la seule pièce backend de cette histoire.", waits: [] },
+  { n: 921, rank: 24, tier: "D", est: 240, prio: "P2", title: "Choose a cover photo when creating an event", why: "Choisir une photo de couverture. Attend #919 (Liam) et #920.", waits: [919, 920] },
+  { n: 922, rank: 25, tier: "D", est: 150, prio: "P2", title: "Show the organizer's photo on the event covers", why: "Montrer la photo de l'orga sur les couvertures. Attend #918 (Liam).", waits: [918] },
+  { n: 923, rank: 26, tier: "D", est: 150, prio: "P1", title: "Delete an event's cover photo when the event or the account is deleted", why: "Supprimer une couverture quand l'event ou le compte de son orga part. Attend #920 et #921.", waits: [920, 921] },
+  { n: 873, rank: 27, tier: "D", est: 0, prio: "P2", title: "Redesign the live map", why: "La refonte de la carte elle-même : une issue de suivi, son travail est dans les sous-issues ci-dessous.", waits: [] },
+  { n: 875, rank: 28, tier: "D", est: 150, prio: "P2", title: "Redesign the mission pins", why: "Refondre les pins de mission. Débloque #876.", waits: [874] },
+  { n: 877, rank: 29, tier: "D", est: 180, prio: "P2", title: "Raise a mission card on tap", why: "Lever une carte de mission au tap. Débloque #878, #879, #880 et #886.", waits: [874] },
+  { n: 884, rank: 30, tier: "D", est: 90, prio: "P2", title: "Show each role its missions", why: "Montrer à chaque rôle ses missions.", waits: [874, 881] },
+  { n: 885, rank: 31, tier: "D", est: 90, prio: "P2", title: "Filter the map by role", why: "Filtrer la carte par rôle.", waits: [881] },
+  { n: 889, rank: 32, tier: "D", est: 150, prio: "P2", title: "Share the organizer's position", why: "Partager la position de l'orga. Débloque #883.", waits: [655, 888] },
+  { n: 876, rank: 33, tier: "D", est: 90, prio: "P2", title: "Merge the missions sharing a place", why: "Fusionner les missions d'un même lieu. Attend #875.", waits: [875] },
+  { n: 878, rank: 34, tier: "D", est: 120, prio: "P2", title: "Swipe between missions in the card", why: "Glisser entre les missions de la carte. Attend #877.", waits: [877] },
+  { n: 879, rank: 35, tier: "D", est: 60, prio: "P2", title: "Open the route to a mission", why: "Ouvrir l'itinéraire vers une mission. Attend #877.", waits: [877] },
+  { n: 880, rank: 36, tier: "D", est: 150, prio: "P2", title: "Fold the mission card", why: "Replier la carte de mission. Attend #877.", waits: [877] },
+  { n: 886, rank: 37, tier: "D", est: 180, prio: "P2", title: "Open a person's card", why: "Ouvrir la fiche d'une personne. Attend #877. Débloque #887.", waits: [877, 881] },
+  { n: 887, rank: 38, tier: "D", est: 60, prio: "P2", title: "Contact a person from the map", why: "Contacter une personne depuis la carte. Attend #886.", waits: [886] },
+  { n: 882, rank: 39, tier: "D", est: 90, prio: "P2", title: "Show a volunteer their team and manager", why: "Montrer à un volontaire son équipe et son manager. Attend #901 et #902, toutes deux assignées.", waits: [881, 890, 901, 902] },
+  { n: 883, rank: 40, tier: "D", est: 90, prio: "P2", title: "Show a manager the staff", why: "Montrer le staff à un manager. Attend #901, #889 et #902.", waits: [881, 888, 889, 901] },
+];
+const EXTRA_TIERS = [
+  { id: "A", name: "À prendre en premier", note: "Obligatoire pour M3, et le retour des coachs." },
+  { id: "B", name: "Exactitude, sécurité, fiabilité", note: "Des trous que M3 juge dans Fonctionnalité." },
+  { id: "C", name: "Expérience et cohérence", note: "Ce qui se voit, sans rien débloquer." },
+  { id: "D", name: "Les familles de design", note: "Cosmétique, volumineux, et surtout en attente les unes des autres." }
+];
+
+const SHARED = [
+  { file: "EndToEndDriver.kt", text: "#926 étend le driver, #927 y branche son étape hors ligne : rebase sur le premier mergé.", order: [[926], [927]] },
+  { file: "Les ViewModels de formulaire", text: "#181 pose la règle d'écriture, #904 change les champs de date : celui qui merge en second rebase.", order: [[181, 904]] },
+  { file: "firestore.rules", text: "Blocs séparés : rebase sur le premier mergé.", order: [[902]] },
+  { file: "MapViewModel", text: "Le bug d'abord, le bandeau ensuite : même personne.", order: [[740], [490]] },
+  { file: "TeamChatViewModel", text: "Les non-lus, le refus d'un message en file, puis les actions du message.", order: [[705, 716], [860], [693]] },
+  { file: "ChatMessageList.kt", text: "Trois petits changements du fil : rebase sur le premier mergé.", order: [[715, 716, 733]] },
+  { file: "EventCover", text: "#918 crée le composable, #919 l'affiche dans le formulaire.", order: [[918], [919]] },
+];
+
+const FINAL = [];
+
+/* ---------- state ---------- */
+const BY = Object.fromEntries(TASKS.map(t => [t.n, t]));
+const PBY = Object.fromEntries(PEOPLE.map(p => [p.id, p]));
+const RANK = { todo: 0, dev: 1, review: 2, done: 3 };
+const STATES = ["todo", "dev", "review", "done"];
+let board = { syncedAt: null, items: {} };
+let manual = {};
+let live = false, dbRef = null, canWrite = null;
+
+const blockers = t => [...t.deps, ...t.after];
+const dependents = n => TASKS.filter(t => blockers(t).includes(n));
+function allDependents(n, acc = new Set()) { for (const t of dependents(n)) if (!acc.has(t.n)) { acc.add(t.n); allDependents(t.n, acc); } return acc; }
+function allBlockers(n, acc = new Set()) { for (const b of blockers(BY[n])) if (!acc.has(b)) { acc.add(b); allBlockers(b, acc); } return acc; }
+const depthMemo = {};
+function depth(n) { if (n in depthMemo) return depthMemo[n]; const b = blockers(BY[n]); return depthMemo[n] = b.length ? 1 + Math.max(...b.map(depth)) : 0; }
+const GH2ID = Object.fromEntries(PEOPLE.map(p => [p.gh.toLowerCase(), p.id]));
+function applyBoard() {
+  for (const t of TASKS) {
+    const it = board.items[String(t.n)];
+    if (!it) continue;
+    if (typeof it.est === "number" && it.est > 0) t.est = it.est;
+    if (it.prio) t.prio = it.prio;
+    const id = it.who && GH2ID[String(it.who).toLowerCase()];
+    if (id) t.who = id;
+    if (Array.isArray(it.deps)) t.deps = it.deps.filter(n => n in BY && n !== t.n);
   }
-  for (const [n, s] of Object.entries(t.outsideBlockers || {})) if (!issueState[n]) issueState[n] = s;
+  for (const k in depthMemo) delete depthMemo[k];
+}
+function boardState(n) { const it = board.items[String(n)]; return it && STATES.includes(it.state) ? it.state : "todo"; }
+function manualState(n) { const m = manual[String(n)]; return m && STATES.includes(m.state) ? m.state : null; }
+function workState(n) { const b = boardState(n), m = manualState(n); return m && RANK[m] > RANK[b] ? m : b; }
+const isDone = n => workState(n) === "done";
+const unmet = t => blockers(t).filter(b => !isDone(b));
+function view(n) {
+  const w = workState(n);
+  if (w === "done") return "done";
+  if (unmet(BY[n]).length) return w === "todo" ? "wait" : w;
+  return w === "todo" ? "ready" : w;
 }
 
-async function loadLive() {
-  const api = (p) => fetch(`https://api.github.com/repos/${REPO}/${p}`, {
-    headers: { Accept: "application/vnd.github+json" }, cache: "no-store",
-  }).then((r) => { if (!r.ok) throw new Error(`GitHub API ${r.status}`); return r.json(); });
+/* ---------- helpers ---------- */
+const LABEL = { done: "Mergée", review: "En review", dev: "En dev", ready: "Prête", wait: "En attente" };
+const ICON = {
+  done: '<svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  review: '<svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><circle cx="5" cy="4" r="1.8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="11" cy="12" r="1.8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5 6v6.5M5 9c0 2 2 3 4.2 3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>',
+  dev: '<svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><path d="M5.5 4.5L2 8l3.5 3.5M10.5 4.5L14 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  ready: '<svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><path d="M3 8h9M8.5 4.5L12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  wait: '<svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5.5 7V5.2a2.5 2.5 0 015 0V7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>',
+};
+const ARR = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const CLOSE = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+const NOTE = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 7.2v4M8 4.9v.1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>';
+function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+const pill = (v, label) => `<span class="pill ${v}">${ICON[v]}${label || LABEL[v]}</span>`;
+const dur = m => m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? " " + String(m % 60).padStart(2, "0") : ""}`;
+const hoursNum = m => Math.round(m / 6) / 10;
+const fmtNum = (x, dec) => x.toFixed(dec).replace(".", ",");
+const who = n => PBY[BY[n].who].name;
+const prsOf = n => { const it = board.items[String(n)]; return it && Array.isArray(it.prs) ? it.prs.filter(p => Number.isInteger(p.n)) : []; };
+const mini = (n, showWho = true) => { const v = view(n); return `<button class="mini ${v}" data-open="${n}" data-n="${n}" title="${esc(BY[n].title)} · ${LABEL[v]}">${v === "done" ? "✓ " : ""}#${n}${showWho ? ` <span class="who">${who(n)}</span>` : ""}</button>`; };
+const btn = (label, attrs, kind = "dark", arrow = true) => `<button class="btn is-${kind}${arrow ? "" : " no-arrow"}" ${attrs}><span class="btn-bg"></span><span class="btn-label">${label}</span>${arrow ? `<span class="btn-arrow">${ARR}${ARR}</span>` : ""}</button>`;
+const abtn = (label, href, kind = "blue") => `<a class="btn is-${kind}" href="${href}" target="_blank" rel="noopener"><span class="btn-bg"></span><span class="btn-label">${label}</span><span class="btn-arrow">${ARR}${ARR}</span></a>`;
+const shotBtn = id => `<button class="shot" data-img="${id}" aria-label="Agrandir : ${esc(TITLE[id])}"><img src="img/${id}.png" alt="${esc(IMG[id])}" loading="lazy"></button>`;
+function waitShort(t) {
+  const u = unmet(t);
+  if (u.every(b => BY[b].who === t.who)) return `Après ta ${u.map(b => "#" + b).join(" et ta ")}`;
+  if (u.every(b => t.after.includes(b))) return "Même fichier : rebase après";
+  return "Code déjà avec les fakes, merge après";
+}
 
-  const [issues, pulls] = await Promise.all([
-    api(`issues?state=all&per_page=100&since=${SINCE}`),
-    api("pulls?state=open&per_page=100"),
-  ]);
-  for (const i of issues) {
-    if (i.pull_request) continue;
-    if (issueState[i.number] !== undefined || DATA.tasks[i.number]) {
-      issueState[i.number] = i.state === "closed" ? "CLOSED" : "OPEN";
+/* ---------- live GitHub ---------- */
+let source = "none", loading = false, lastLoad = 0, liveError = "", memToken = "";
+function getToken() { try { return localStorage.getItem(TOKEN_KEY) || memToken; } catch (_) { return memToken; } }
+function saveToken(v) { memToken = v; try { if (v) localStorage.setItem(TOKEN_KEY, v); else localStorage.removeItem(TOKEN_KEY); } catch (_) {} }
+function stateOf(status, issue, prs) {
+  const s = (status || "").toLowerCase();
+  if (issue === "CLOSED" || s.startsWith("done") || prs.some(p => p.state === "MERGED")) return "done";
+  if (s === "in review") return "review";
+  if (s === "in development") return "dev";
+  if (prs.some(p => p.state === "OPEN")) return "review";
+  return "todo";
+}
+const GQL = `query { repository(owner:"Shifter-Swent", name:"shifter") { ${TASKS.map(t => `i${t.n}: issue(number:${t.n}) { ...F }`).join(" ")} } }
+fragment F on Issue { number state
+  projectItems(first: 10) { nodes { project { id } status: fieldValueByName(name: "Status") { ... on ProjectV2ItemFieldSingleSelectValue { name } }
+    priority: fieldValueByName(name: "Priority") { ... on ProjectV2ItemFieldSingleSelectValue { name } } } }
+  closedByPullRequestsReferences(first: 5, includeClosedPrs: true) { nodes { number state } } }`;
+async function fetchBoard(token) {
+  const r = await fetch("https://api.github.com/graphql", { method: "POST", headers: { Authorization: "bearer " + token, "Content-Type": "application/json" }, body: JSON.stringify({ query: GQL }) });
+  if (r.status === 401) throw { code: "bad_token" };
+  if (!r.ok) throw { code: "http", status: r.status };
+  const j = await r.json();
+  const repo = (j.data && j.data.repository) || null;
+  if (!repo) throw { code: "gql" };
+  const items = {};
+  for (const t of TASKS) {
+    const is = repo["i" + t.n]; if (!is) continue;
+    const pi = ((is.projectItems && is.projectItems.nodes) || []).find(x => x && x.project && x.project.id === PROJECT_ID);
+    const status = (pi && pi.status && pi.status.name) || "";
+    const prs = ((is.closedByPullRequestsReferences && is.closedByPullRequestsReferences.nodes) || []).filter(Boolean).map(p => ({ n: p.number, state: p.state }));
+    const prio = (pi && pi.priority && pi.priority.name) || "";
+    items[t.n] = { status, prio, issue: is.state, prs, state: stateOf(status, is.state, prs) };
+  }
+  if (!Object.values(items).some(x => x.status)) throw { code: "no_project" };
+  return { syncedAt: new Date().toISOString(), items };
+}
+async function fetchPublic() {
+  const items = JSON.parse(JSON.stringify(board.items || {}));
+  const nums = new Set(TASKS.map(t => t.n));
+  const get = n => items[n] || (items[n] = { status: "", issue: "OPEN", prs: [], state: "todo" });
+  let url = "https://api.github.com/repos/Shifter-Swent/shifter/issues?state=all&per_page=100&since=2026-12-01T00:00:00Z";
+  for (let page = 0; page < 4 && url; page++) {
+    const r = await fetch(url, { headers: { Accept: "application/vnd.github+json" } });
+    if (!r.ok) throw { code: "http", status: r.status };
+    for (const it of await r.json()) {
+      if (it.pull_request) {
+        const text = (it.title || "") + " " + (it.body || "");
+        const refs = [...text.matchAll(/\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)\s+#(\d+)/gi)].map(m => +m[1]).filter(n => nums.has(n));
+        const st = it.pull_request.merged_at ? "MERGED" : it.state === "closed" ? "CLOSED" : "OPEN";
+        for (const n of refs) { const x = get(n); x.prs = [...(x.prs || []).filter(p => p.n !== it.number), { n: it.number, state: st }]; }
+      } else if (nums.has(it.number)) get(it.number).issue = it.state === "closed" ? "CLOSED" : "OPEN";
     }
+    const m = (r.headers.get("Link") || "").match(/<([^>]+)>;\s*rel="next"/);
+    url = m ? m[1] : null;
   }
-  prs = {};
-  for (const p of pulls) {
-    const seen = new Set();
-    const add = (n) => { if (DATA.tasks[n] && !seen.has(n)) { seen.add(n); (prs[n] = prs[n] || []).push({ n: p.number, title: p.title, url: p.html_url }); } };
-    const branch = /\/(\d+)-/.exec("/" + (p.head && p.head.ref || ""));
-    if (branch) add(branch[1]);
-    const body = (p.body || "") + " " + (p.title || "");
-    for (const m of body.matchAll(/(?:closes|close|fixes|part of)\s+#(\d+)/gi)) add(m[1]);
+  for (const x of Object.values(items)) { const s = stateOf(x.status, x.issue, x.prs || []); if (!STATES.includes(x.state) || RANK[s] > RANK[x.state]) x.state = s; }
+  return { syncedAt: board.syncedAt, items };
+}
+/* ---------- reviews ---------- */
+// The open PRs of the repo, read with the board. With a token, their reviews too: without one,
+// GitHub answers anonymous clients too rarely to read the reviews of each PR.
+let reviews = { list: null, known: false, failed: false };
+const PGH = Object.fromEntries(PEOPLE.map(p => [p.gh.toLowerCase(), p]));
+const nameOf = login => (PGH[String(login || "").toLowerCase()] || {}).name || login || "?";
+const PRIO_RANK = { P0: 0, P1: 1, P2: 2 };
+// "Closes #N" and its variants, and "Part of #N", which a PR uses for a task it only partly does
+const REF_RE = /\b(close[sd]?|fix(?:e[sd])?|resolve[sd]?|part of)\s+#(\d+)/gi;
+function refsOf(text, closing) {
+  const refs = [...String(text || "").matchAll(REF_RE)].map(m => ({ n: +m[2], closes: !/^part/i.test(m[1]) }));
+  for (const n of closing) if (!refs.some(r => r.n === n)) refs.push({ n, closes: true });
+  return refs;
+}
+const GQL_PRS = `query { repository(owner:"Shifter-Swent", name:"shifter") { pullRequests(states: OPEN, first: 60, orderBy: {field: CREATED_AT, direction: ASC}) { nodes {
+  number title body url isDraft createdAt reviewDecision author { login }
+  reviewRequests(first: 10) { nodes { requestedReviewer { ... on User { login } } } }
+  latestOpinionatedReviews(first: 20) { nodes { state submittedAt } }
+  commits(last: 1) { nodes { commit { committedDate } } }
+  closingIssuesReferences(first: 5) { nodes { number projectItems(first: 5) { nodes { project { id } priority: fieldValueByName(name: "Priority") { ... on ProjectV2ItemFieldSingleSelectValue { name } } } } } }
+} } } }`;
+function prsFromGraphql(nodes) {
+  return nodes.filter(Boolean).map(p => {
+    const prios = {}, closing = [];
+    for (const i of ((p.closingIssuesReferences && p.closingIssuesReferences.nodes) || []).filter(Boolean)) {
+      closing.push(i.number);
+      const pi = ((i.projectItems && i.projectItems.nodes) || []).find(x => x && x.project && x.project.id === PROJECT_ID);
+      if (pi && pi.priority && pi.priority.name) prios[i.number] = pi.priority.name;
+    }
+    const changesAt = ((p.latestOpinionatedReviews && p.latestOpinionatedReviews.nodes) || [])
+      .filter(x => x && x.state === "CHANGES_REQUESTED").map(x => x.submittedAt).sort().pop() || null;
+    const last = p.commits && p.commits.nodes && p.commits.nodes[0];
+    return {
+      n: p.number, title: p.title, url: p.url, author: p.author && p.author.login, created: p.createdAt, draft: !!p.isDraft,
+      requested: ((p.reviewRequests && p.reviewRequests.nodes) || []).map(x => x && x.requestedReviewer && x.requestedReviewer.login).filter(Boolean),
+      decision: p.reviewDecision || null, changesAt, lastCommit: (last && last.commit && last.commit.committedDate) || null,
+      refs: refsOf(p.title + " " + (p.body || ""), closing), prios,
+    };
+  });
+}
+async function fetchReviews(token) {
+  if (!token) {
+    const r = await fetch("https://api.github.com/repos/Shifter-Swent/shifter/pulls?state=open&per_page=100", { headers: { Accept: "application/vnd.github+json" } });
+    if (!r.ok) throw { code: "http", status: r.status };
+    const list = (await r.json()).map(p => ({
+      n: p.number, title: p.title, url: p.html_url, author: p.user && p.user.login, created: p.created_at, draft: !!p.draft,
+      requested: (p.requested_reviewers || []).map(u => u.login), decision: null, changesAt: null, lastCommit: null,
+      refs: refsOf(p.title + " " + (p.body || ""), []), prios: {},
+    }));
+    return { list, known: false, failed: false };
   }
-  syncedAt = new Date().toISOString();
-  source = "live";
+  const r = await fetch("https://api.github.com/graphql", { method: "POST", headers: { Authorization: "bearer " + token, "Content-Type": "application/json" }, body: JSON.stringify({ query: GQL_PRS }) });
+  if (!r.ok) throw { code: "http", status: r.status };
+  const j = await r.json();
+  const nodes = j.data && j.data.repository && j.data.repository.pullRequests && j.data.repository.pullRequests.nodes;
+  if (!nodes) throw { code: "gql" };
+  return { list: prsFromGraphql(nodes), known: true, failed: false };
+}
+function loadReviews(token) {
+  return fetchReviews(token).then(x => { reviews = x; }, () => { if (!reviews.list) reviews = { list: null, known: false, failed: true }; });
+}
+/*
+ * The order to review the open PRs in: first the P0 and those that unblock other tasks, the ones
+ * that unblock the most first, then those that plug in the most, then P1, P2 and the rest, the
+ * oldest first. Those waiting for their author (changes requested and nothing pushed since, or a
+ * draft) go last. The approved ones are out: they wait for their merge, not for a review.
+ */
+function reviewOrder() {
+  if (!reviews.list) return null;
+  const rows = reviews.list.filter(p => p.decision !== "APPROVED").map(p => {
+    // The sprint task the PR does, rather than the user story its description names too
+    const pick = p.refs.find(r => BY[r.n] && r.closes) || p.refs.find(r => BY[r.n]) || p.refs.find(r => r.closes) || p.refs[0];
+    const task = pick ? pick.n : null;
+    const item = task ? board.items[String(task)] : null;
+    const prio = (task && (p.prios[task] || (item && item.prio) || (BY[task] && BY[task].prio))) || "";
+    const open = !!(task && BY[task] && !isDone(task));
+    const unblocks = open ? [...allDependents(task)].filter(d => !isDone(d)) : [];
+    const plugs = open ? TASKS.filter(t => t.wires.includes(task) && !isDone(t.n)).map(t => t.n) : [];
+    const state = p.draft ? "draft"
+      : p.decision === "CHANGES_REQUESTED" ? (p.lastCommit && p.changesAt && p.lastCommit > p.changesAt ? "again" : "author")
+      : "todo";
+    return { ...p, task, prio, unblocks, plugs, state };
+  });
+  const later = r => (r.state === "author" || r.state === "draft") ? 1 : 0;
+  const top = r => (r.prio === "P0" || r.unblocks.length) ? 0 : 1;
+  const rank = r => r.prio in PRIO_RANK ? PRIO_RANK[r.prio] : 3;
+  rows.sort((a, b) => later(a) - later(b) || top(a) - top(b) || b.unblocks.length - a.unblocks.length
+    || b.plugs.length - a.plugs.length || rank(a) - rank(b) || String(a.created).localeCompare(String(b.created)));
+  return { rows, approved: reviews.list.length - rows.length };
 }
 
-async function refresh() {
-  $("refresh").disabled = true;
+function liveMessage(e) {
+  if (e && e.code === "bad_token") return "Token refusé ou expiré.";
+  if (e && e.code === "no_project") return "Ce token n'a pas read:project.";
+  if (e && e.status === 403) return "GitHub limite les requêtes, réessaie plus tard.";
+  return "GitHub ne répond pas.";
+}
+async function loadLive(force) {
+  if (IN_ARTIFACT || loading) return;
+  if (!force && Date.now() - lastLoad < 15000) return;
+  loading = true; lastLoad = Date.now(); renderSync();
+  const token = getToken();
   try {
-    if (!DATA) await loadStatic();
-    await loadLive();
-    $("error").className = "err hidden";
-  } catch (e) {
-    $("error").className = "err";
-    $("error").textContent =
-      `Live refresh failed (${e.message}). Showing the snapshot built with the board; the public GitHub API allows 60 requests an hour per address.`;
-  }
-  $("refresh").disabled = false;
+    if (token) { board = await fetchBoard(token); source = "board"; }
+    else { board = await fetchPublic(); source = "public"; }
+    applyBoard();
+    liveError = "";
+  } catch (e) { liveError = liveMessage(e); }
+  loading = false; render();
+}
+async function loadSnapshot() {
+  try { const r = await fetch("board.json", { cache: "no-store" }); if (r.ok) takeBoard(await r.json(), "snapshot"); } catch (_) {}
+}
+function takeBoard(data, src) {
+  if (source === "board" || !data || typeof data !== "object" || !data.items || typeof data.items !== "object") return;
+  const t = Date.parse(data.syncedAt), cur = Date.parse(board.syncedAt);
+  if (board.syncedAt && !(t >= cur)) return;
+  board = { syncedAt: data.syncedAt, items: data.items };
+  source = src;
+  applyBoard();
   render();
 }
 
-/* ---------- rendering ---------- */
-function statePill(n) {
-  const s = stateOf(n);
-  const label = s === "done" ? "Done" : s === "blocked" ? "Blocked" : "Available";
-  return `<span class="pill ${s}">${label}</span>`;
-}
-
-function taskRow(n, opts = {}) {
-  const t = DATA.tasks[n], s = stateOf(n), blockers = openBlockers(n);
-  const mine = prs[n] || [];
-  const bits = [];
-  if (t.est) bits.push(`${t.est} min`);
-  if (t.epic) bits.push(esc(t.epic));
-  if (t.who.length) bits.push(t.who.map(esc).join(", "));
-  if (blockers.length) bits.push(`waits for ${blockers.map((b) => `<a href="${issueUrl(b)}">#${b}</a>`).join(", ")}`);
-  if (t.blocking.length) bits.push(`unblocks ${t.blocking.map((b) => `#${b}`).join(", ")}`);
-  return `<article class="t ${s}">
-    <div class="top">
-      ${opts.rank ? `<span class="rank">${t.rank}</span>` : ""}
-      <a class="mono" href="${issueUrl(n)}">#${n}</a>
-      <span class="ttl">${esc(t.title)}</span>
-      ${t.prio ? `<span class="pill ${t.prio}">${t.prio}</span>` : ""}
-      ${statePill(n)}
-      ${mine.map((p) => `<a class="pill pr" href="${p.url}">PR #${p.n}</a>`).join("")}
-    </div>
-    <div class="meta">${bits.join(" · ")}</div>
-    ${opts.why && t.why ? `<div class="why">${esc(t.why)}</div>` : ""}
-  </article>`;
-}
-
-function renderStats() {
-  const ns = Object.keys(DATA.tasks);
-  const counts = { done: 0, ready: 0, blocked: 0 };
-  let minutes = 0, assigned = 0;
-  for (const n of ns) {
-    counts[stateOf(n)]++;
-    minutes += DATA.tasks[n].est || 0;
-    if (DATA.tasks[n].who.length) assigned++;
-  }
-  const cards = [
-    ["Tasks in Sprint 9", ns.length],
-    ["Assigned", `${assigned} / ${ns.length}`],
-    ["Done", counts.done],
-    ["Available", counts.ready],
-    ["Blocked", counts.blocked],
-    ["Estimated", `${hours(minutes)} h`],
-  ];
-  $("stats").innerHTML = cards
-    .map(([k, v]) => `<div class="stat"><div class="k">${k}</div><div class="v">${v}</div></div>`)
-    .join("");
-}
-
-function renderPeople() {
-  return DATA.people.map((p) => {
-    const done = p.issues.filter((n) => stateOf(n) === "done").length;
-    const over = p.minutes > 600;
-    const order = [...p.issues].sort((a, b) => {
-      const w = (n) => ({ ready: 0, blocked: 1, done: 2 }[stateOf(n)]);
-      return w(a) - w(b) || (DATA.tasks[a].prio || "P3").localeCompare(DATA.tasks[b].prio || "P3") || a - b;
-    });
-    return `<section class="lane">
-      <header>
-        <div><h3>${esc(p.name)}</h3><div class="team">${esc(p.team)}</div></div>
-        <div class="load"><b class="${over ? "over" : ""}">${hours(p.minutes)} h</b> · ${done}/${p.issues.length} done${over ? " · over the 10 h target" : ""}</div>
-      </header>
-      ${order.map((n) => taskRow(n)).join("")}
-    </section>`;
-  }).join("");
-}
-
-function renderDeps() {
-  const rows = Object.keys(DATA.tasks)
-    .filter((n) => DATA.tasks[n].blockedBy.length)
-    .sort((a, b) => openBlockers(b).length - openBlockers(a).length || a - b)
-    .map((n) => {
-      const t = DATA.tasks[n];
-      return `<tr>
-        <td class="mono"><a href="${issueUrl(n)}">#${n}</a></td>
-        <td>${esc(t.title)}</td>
-        <td>${t.who.map(esc).join(", ") || "<span class=\"pill\">unassigned</span>"}</td>
-        <td>${t.blockedBy.map((b) => `<a href="${issueUrl(b)}">#${b}</a>${issueState[b] === "CLOSED" ? " ✔" : ""}`).join(", ")}</td>
-        <td>${statePill(n)}</td>
-      </tr>`;
+/* ---------- header ---------- */
+function route() { const h = location.hash.slice(1); return PBY[h] ? h : "vue"; }
+function renderNav() {
+  const r = route();
+  document.getElementById("nav").innerHTML =
+    `<a href="#vue" ${r === "vue" ? 'aria-current="page"' : ""}>Vue d'ensemble</a>` +
+    PEOPLE.map(p => {
+      const mine = TASKS.filter(t => t.who === p.id), done = mine.filter(t => isDone(t.n)).length;
+      const all = done === mine.length;
+      return `<a href="#${p.id}" ${r === p.id ? 'aria-current="page"' : ""}${all ? ' class="all-done" title="Toutes ses PR sont mergées"' : ""}>${all ? ICON.done : ""}${p.name}<span class="cnt">${done}/${mine.length}</span></a>`;
     }).join("");
-  const gates = Object.keys(DATA.tasks)
-    .filter((n) => DATA.tasks[n].blocking.length && stateOf(n) !== "done")
-    .sort((a, b) => DATA.tasks[b].blocking.length - DATA.tasks[a].blocking.length)
-    .slice(0, 8)
-    .map((n) => `<li><a href="${issueUrl(n)}">#${n}</a> ${esc(DATA.tasks[n].title)} — unblocks ${DATA.tasks[n].blocking.map((b) => `#${b}`).join(", ")}${DATA.tasks[n].who.length ? ` (${DATA.tasks[n].who.map(esc).join(", ")})` : " (unassigned)"}</li>`)
-    .join("");
-  return `<section class="tier">
-      <h3>Merge these first</h3>
-      <div class="note">The tasks the most others wait for. A ✔ marks a blocker already merged or closed.</div>
-      <ul>${gates}</ul>
-    </section>
-    <section class="tier">
-      <h3>Every dependency in the sprint</h3>
-      <table><thead><tr><th>Issue</th><th>Title</th><th>Who</th><th>Waits for</th><th>State</th></tr></thead>
-      <tbody>${rows}</tbody></table>
-    </section>`;
+}
+function renderSync() {
+  const el = document.getElementById("sync"), txt = document.getElementById("syncText"), ctl = document.getElementById("syncCtl");
+  const time = iso => { const d = iso ? new Date(iso) : null; return d && !isNaN(d) ? d.toLocaleTimeString("fr-CH", { hour: "2-digit", minute: "2-digit" }) : ""; };
+  const day = iso => { const d = iso ? new Date(iso) : null; return d && !isNaN(d) ? d.toLocaleString("fr-CH", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : ""; };
+  let text, ok = false;
+  if (loading) text = "Lecture du board…";
+  else if (source === "board") { text = `Board en direct · ${time(board.syncedAt)}`; ok = true; }
+  else if (source === "public") text = "Issues en direct, board sans token";
+  else if (IN_ARTIFACT && live) { text = `Board · ${day(board.syncedAt)}`; ok = true; }
+  else text = board.syncedAt ? `Board · ${day(board.syncedAt)}` : "Board pas encore lu";
+  if (liveError) text = `<span class="err">${esc(liveError)}</span>`;
+  el.classList.toggle("is-live", ok && !liveError);
+  el.classList.toggle("warn", !!liveError);
+  txt.innerHTML = text;
+  // The dot is the control: with a token it re-reads the board, otherwise it opens the connect pop-up
+  const canRead = !IN_ARTIFACT && !!getToken();
+  el.classList.toggle("loading", !!loading);
+  el.disabled = !!loading;
+  el.toggleAttribute("data-refresh", canRead);
+  el.toggleAttribute("data-connect", !IN_ARTIFACT && !canRead);
+  document.getElementById("syncHint").innerHTML = loading ? "" : canRead ? "Cliquer pour relire" : IN_ARTIFACT ? "" : "Cliquer pour connecter le board";
+  el.setAttribute("aria-label", txt.textContent + (canRead ? ", relire le board" : ""));
+  const sig = IN_ARTIFACT ? "a" : getToken() ? "t" : "n";
+  if (ctl.dataset.sig === sig) return;
+  ctl.dataset.sig = sig;
+  ctl.innerHTML = IN_ARTIFACT
+    ? abtn("Version en direct", PAGES_URL)
+    : getToken()
+      ? btn("Token", "data-connect", "dark", false)
+      : btn("Connecter le board", "data-connect", "blue");
+  rollify(ctl);
+}
+
+/* ---------- views ---------- */
+function headHTML(r) {
+  if (r === "vue") return `<p class="eyebrow fade">Shifter · sprint 9 · 33 tâches · 82,17 h</p>
+    <h1 class="h-display glow" data-split>Qui merge quoi,<br><span class="dim">et quand.</span></h1>`;
+  const p = PBY[r];
+  return `<p class="eyebrow fade">@${p.gh} · ${esc(p.role)}</p><h1 class="h-display glow" data-split>${p.name}</h1>`;
+}
+function figures(list) {
+  return `<div class="figs">${list.map(f => `<div class="fig"><span class="eyebrow">${f.k}</span><span class="v"><span data-count="${f.v}" data-dec="${f.dec || 0}">${fmtNum(f.v, f.dec || 0)}</span>${f.of != null ? `<small> / ${f.of}</small>` : ""}</span></div>`).join("")}</div>`;
+}
+function bar(counts, total) {
+  const seg = k => counts[k] ? `<span class="${k}" style="width:${counts[k] / total * 100}%"></span>` : "";
+  return `<div class="bar" role="img" aria-label="${counts.done || 0} mergées sur ${total}">${seg("done")}${seg("review")}${seg("dev")}${seg("ready")}${seg("wait")}</div>`;
+}
+
+const REV_STATE = { todo: ["review", "À reviewer"], again: ["ready", "À re-reviewer"], author: ["wait", "Attend l'auteur"], draft: ["wait", "Brouillon"] };
+const RULE = "D'abord les P0 et celles qui débloquent d'autres PR, puis les P1 et les P2, la plus ancienne d'abord.";
+function reviewsSection() {
+  const o = reviewOrder();
+  const head = (count, text) => `<div class="sec-head"><p class="eyebrow">Reviews${count != null ? ` · ${count}` : ""}</p>
+      <h2 class="h-medium" id="h-rev" data-split>L'ordre des reviews.</h2><p class="dim">${text}</p></div>`;
+  if (!o) {
+    const text = IN_ARTIFACT ? "Ouvre la version en direct pour lire les PR ouvertes."
+      : reviews.failed ? "GitHub ne répond pas : les PR ouvertes n'ont pas pu être lues." : "Lecture des PR ouvertes…";
+    return `<section aria-labelledby="h-rev">${head(null, text)}</section>`;
+  }
+  const { rows, approved } = o;
+  const now = rows.filter(r => r.state === "todo" || r.state === "again");
+  let text = RULE;
+  if (!reviews.known) text += " Connecte le board pour voir où en est chaque review.";
+  if (approved) text += ` ${approved} déjà approuvée${approved > 1 ? "s" : ""}, à merger.`;
+  const chips = (k, ns) => ns.length ? `<span class="eyebrow">${k}</span>${ns.slice(0, 6).map(n => mini(n)).join("")}${ns.length > 6 ? `<span class="tag">+${ns.length - 6}</span>` : ""}` : "";
+  const row = (r, i) => {
+    const later = r.state === "author" || r.state === "draft";
+    const st = REV_STATE[r.state];
+    const showState = reviews.known || r.state === "draft";
+    const task = !r.task ? "" : BY[r.task] ? mini(r.task, false)
+      : `<a class="ulink" href="${REPO}/issues/${r.task}" target="_blank" rel="noopener">#${r.task} ↗</a>`;
+    const asked = r.requested.length ? `<span class="eyebrow">demandée à ${r.requested.map(l => esc(nameOf(l))).join(", ")}</span>` : "";
+    return `<div class="rv${later ? " later" : ""}">
+      <span class="ord" aria-hidden="true">${later ? "" : i + 1}</span>
+      <div class="rv-main"><a class="rv-title" href="${esc(r.url)}" target="_blank" rel="noopener"><span class="num">#${r.n}</span>${esc(r.title)}</a>
+        <div class="rv-meta"><span class="eyebrow">${esc(nameOf(r.author))}</span>${r.prio ? `<span class="tag ${r.prio.toLowerCase()}">${r.prio}</span>` : ""}${task}${chips("débloque", r.unblocks)}${chips("branche", r.plugs)}${asked}</div></div>
+      ${showState ? pill(st[0], st[1]) : ""}
+    </div>`;
+  };
+  const waiting = rows.filter(r => !now.includes(r));
+  const list = now.map(row).join("")
+    + (waiting.length ? `<p class="eyebrow rv-sep">Attendent leur auteur · ${waiting.length}</p>${waiting.map(row).join("")}` : "");
+  return `<section aria-labelledby="h-rev">${head(now.length, text)}
+    ${rows.length ? `<div class="revs">${list}</div>` : `<div class="empty">Aucune PR à reviewer.</div>`}
+  </section>`;
+}
+
+function renderOverview() {
+  const counts = { done: 0, review: 0, dev: 0, ready: 0, wait: 0 };
+  let minDone = 0, minAll = 0;
+  for (const t of TASKS) { counts[view(t.n)]++; minAll += t.est; if (isDone(t.n)) minDone += t.est; }
+  const total = TASKS.length;
+  const contractsLeft = CONTRACTS.filter(n => !isDone(n));
+  const blocked = new Set(); contractsLeft.forEach(n => allDependents(n).forEach(d => { if (!isDone(d)) blocked.add(d); }));
+
+  const day1 = TASKS.filter(t => t.day1).map(t => {
+    const unl = allDependents(t.n).size;
+    return `<button class="card is-link d1 ${view(t.n)}" data-open="${t.n}" data-n="${t.n}">
+      <span class="d1-top"><span class="eyebrow">#${t.n} · ${t.code}</span><span class="h-small">${t.short}</span><span class="who">${who(t.n)} · ${dur(t.est)}</span></span>
+      <span class="d1-foot">${pill(view(t.n))}<span class="unl">${unl ? `→ ${unl} PR` : "hors code"}</span></span>
+    </button>`;
+  }).join("");
+
+  const colHead = ["Libres", "Après 1 merge", "Après 2 merges", "Après 3 merges"];
+  let map = `<div class="colh" style="border-right:1px solid var(--line)"><span class="eyebrow">Personne</span></div>` +
+    colHead.map((h, c) => `<div class="colh"><span class="eyebrow">${["0", "1", "2", "3"][c]}</span><b>${h}</b></div>`).join("");
+  PEOPLE.forEach((p, i) => {
+    const first = i === 0 ? " first" : "";
+    map += `<div class="lane${first}"><span class="av" aria-hidden="true">${p.name[0]}</span><a href="#${p.id}">${p.name}</a></div>`;
+    for (let c = 0; c < 4; c++) {
+      map += `<div class="cell${first}">${TASKS.filter(t => t.who === p.id && depth(t.n) === c).map(t => {
+        const v = view(t.n);
+        return `<button class="chip ${v}" data-n="${t.n}" data-col="${c}" data-open="${t.n}" aria-label="#${t.n} ${esc(t.short)}, ${LABEL[v]}"><span class="num">${t.n}</span><span>${t.short}</span>${ICON[v]}</button>`;
+      }).join("")}</div>`;
+    }
+  });
+
+  const rows = SHARED.map(s => `<div class="r"><span class="file">${esc(s.file)}</span>
+    <span class="order-line">${s.order.map(g => g.map(n => mini(n)).join("")).join('<span class="then">→</span>')}</span></div>`).join("");
+
+  const gal = FINAL.map(g => `<div class="gal-group"><p class="eyebrow">${g.role}</p><div class="gal">${g.items.map(([id, ns]) => `<figure>
+      <span class="screen-title">${esc(TITLE[id])}</span>${shotBtn(id)}
+      <span class="tags">${ns.map(n => mini(n, false)).join("")}</span></figure>`).join("")}</div></div>`).join("");
+
+  return `
+  <section aria-label="Avancement">
+    ${figures([{ k: "Mergées", v: counts.done, of: total }, { k: "Heures mergées", v: hoursNum(minDone), dec: minDone % 60 ? 1 : 0, of: fmtNum(hoursNum(minAll), minAll % 60 ? 1 : 0) + " h" }, { k: "Prêtes ou en cours", v: counts.ready + counts.dev + counts.review }, { k: "En attente", v: counts.wait }])}
+    ${bar(counts, total)}
+    <div class="legend eyebrow"><span><i style="background:var(--green)"></i>Mergée</span><span><i style="background:var(--ink)"></i>En cours</span><span><i style="background:var(--blue)"></i>Prête</span><span><i style="background:var(--amber)"></i>En attente</span></div>
+  </section>
+
+
+  <section aria-labelledby="h-d1">
+    <div class="sec-head"><p class="eyebrow">Jour 1</p><h2 class="h-medium" id="h-d1" data-split>Ce qui débloque les autres.</h2>
+      <p class="dim">${contractsLeft.length ? `${blocked.size} tâches les attendent. À reviewer en premier.` : "Tous mergés. Plus personne n'attend."}</p></div>
+    <div class="dayone">${day1}</div>
+  </section>
+
+  <section aria-labelledby="h-map">
+    <div class="sec-head"><p class="eyebrow">Dépendances</p><h2 class="h-medium" id="h-map" data-split>Qui attend qui.</h2></div>
+    <div class="legend eyebrow map-l">
+      <span><svg width="28" height="8" aria-hidden="true"><path d="M1 4h26" stroke="rgba(236,238,242,.4)" stroke-width="1.4"/></svg>besoin du code</span>
+      <span><svg width="28" height="8" aria-hidden="true"><path d="M1 4h26" stroke="rgba(236,238,242,.4)" stroke-width="1.4" stroke-dasharray="4 4"/></svg>ordre de merge</span>
+      <span><svg width="28" height="8" aria-hidden="true"><path d="M1 4h26" stroke="var(--green)" stroke-width="1.4"/></svg>déjà mergée</span>
+    </div>
+    <div class="map-frame"><div class="map" id="map">${map}<svg class="edges" id="edges" aria-hidden="true"></svg></div></div>
+  </section>
+
+  <section aria-labelledby="h-order">
+    <div class="sec-head"><p class="eyebrow">Fichiers partagés</p><h2 class="h-medium" id="h-order" data-split>L'ordre de merge.</h2></div>
+    <div class="rows">${rows}</div>
+  </section>
+
+  ${renderExtra()}`;
 }
 
 function renderExtra() {
-  const ranked = Object.keys(DATA.tasks).filter((n) => DATA.tasks[n].rank)
-    .sort((a, b) => DATA.tasks[a].rank - DATA.tasks[b].rank);
-  const byTier = {};
-  for (const n of ranked) (byTier[DATA.tasks[n].tier] = byTier[DATA.tasks[n].tier] || []).push(n);
-  const minutes = ranked.reduce((s, n) => s + (DATA.tasks[n].est || 0), 0);
-  return `<section class="tier">
-      <h3>${ranked.length} unassigned tasks, ${hours(minutes)} h</h3>
-      <div class="note">Nobody has capacity for these: the seven lanes above already hold more than the sprint. Ranked by what M3 is graded on, then the coaches' feedback, then how much each unblocks. Take them from the top when something frees up.</div>
-    </section>` +
-    Object.keys(byTier).sort().map((tier) => `<section class="tier">
-      <h3>${esc(DATA.tiers[tier] || tier)}</h3>
-      ${byTier[tier].map((n) => taskRow(n, { rank: true, why: true })).join("")}
-    </section>`).join("");
+  const left = EXTRA.filter(e => !isDone(e.n));
+  const mins = EXTRA.reduce((s, e) => s + e.est, 0);
+  const groups = EXTRA_TIERS.map(g => {
+    const ns = EXTRA.filter(e => e.tier === g.id);
+    if (!ns.length) return "";
+    return `<div class="gal-group"><p class="eyebrow">${esc(g.name)} · ${esc(g.note)}</p>
+      <div class="dayone">${ns.map(e => `<a class="card is-link extra ${e.waits.length ? "wait" : "ready"}" href="${REPO}/issues/${e.n}" target="_blank" rel="noopener">
+        <span class="d1-top"><span class="eyebrow">${e.rank} · #${e.n} · ${dur(e.est)} · ${e.prio}</span>
+          <span class="h-small">${esc(e.title)}</span>
+          <span class="why">${esc(e.why)}</span></span>
+        <span class="d1-foot">${e.waits.length ? `<span class="tag">attend ${e.waits.map(w => "#" + w).join(", ")}</span>` : '<span class="tag">libre</span>'}<span class="unl">voir l'issue</span></span>
+      </a>`).join("")}</div></div>`;
+  }).join("");
+  return `
+  <section aria-labelledby="h-extra">
+    <div class="sec-head"><p class="eyebrow">S'il reste du temps</p><h2 class="h-medium" id="h-extra" data-split>Les tâches sans personne.</h2>
+      <p class="dim">${left.length} tâches du backlog du sprint 9 n'ont personne, ${dur(mins)} en tout : les sept files ci-dessus tiennent déjà plus que le sprint. Classées par ce que M3 note, puis le retour des coachs, puis ce que chacune débloque. À prendre par le haut quand quelque chose se libère.</p></div>
+    ${groups}
+  </section>`;
 }
 
-function render() {
-  if (!DATA) return;
-  renderStats();
-  $("main").innerHTML = view === "people" ? renderPeople() : view === "deps" ? renderDeps() : renderExtra();
-  const when = syncedAt ? new Date(syncedAt) : null;
-  $("sync").innerHTML = when
-    ? `Last synchronized <b>${when.toLocaleString()}</b> · ${source === "live" ? "live from GitHub" : "from the committed snapshot"}`
-    : "Not synchronized yet";
-  $("src").textContent = source === "live" ? "" : "Live values unavailable right now.";
-  document.querySelectorAll("[data-view]").forEach((b) =>
-    b.setAttribute("aria-selected", String(b.dataset.view === view)));
+function taskCard(t, order) {
+  const v = view(t.n), u = unmet(t), deps = dependents(t.n);
+  const rows = [];
+  if (u.length) rows.push(`<div class="rel-row"><span class="eyebrow k">attend</span>${u.map(b => mini(b)).join("")}</div>`);
+  if (deps.length) rows.push(`<div class="rel-row"><span class="eyebrow k">débloque</span>${deps.map(d => mini(d.n)).join("")}</div>`);
+  return `<article class="card task ${v} is-link" data-card="${t.n}" data-n="${t.n}">
+    <div class="task-top">${order ? `<span class="ord" aria-label="Priorité ${order}">${order}</span>` : ""}<span class="eyebrow">#${t.n} · ${t.code} · ${dur(t.est)} · ${t.prio}</span>${t.day1 ? '<span class="tag day1">jour 1</span>' : ""}<span class="sp"></span>${pill(v)}</div>
+    <h3><button data-open="${t.n}">${t.short}</button></h3>
+    ${v === "wait" ? `<p class="hint">${ICON.wait}${waitShort(t)}</p>` : ""}
+    ${t.imgs.length ? `<div class="thumbs">${t.imgs.slice(0, 3).map(shotBtn).join("")}</div>` : ""}
+    ${rows.length ? `<div class="rel">${rows.join("")}</div>` : ""}
+  </article>`;
+}
+function renderPerson(id) {
+  const mine = TASKS.filter(t => t.who === id);
+  const minAll = mine.reduce((s, t) => s + t.est, 0), minDone = mine.filter(t => isDone(t.n)).reduce((s, t) => s + t.est, 0);
+  const pri = { review: 0, dev: 1, ready: 2 };
+  const now = mine.filter(t => view(t.n) in pri).sort((a, b) => (b.day1 ? 1 : 0) - (a.day1 ? 1 : 0) || pri[view(a.n)] - pri[view(b.n)] || mine.indexOf(a) - mine.indexOf(b));
+  const waiting = mine.filter(t => view(t.n) === "wait");
+  const done = mine.filter(t => view(t.n) === "done");
+  const counts = { done: done.length, review: 0, dev: 0, ready: 0, wait: waiting.length };
+  now.forEach(t => counts[view(t.n)]++);
+
+  const toReview = new Map();
+  waiting.forEach(t => unmet(t).filter(b => BY[b].who !== id).forEach(b => toReview.set(b, true)));
+  const reviews = [...toReview.keys()].map(b => {
+    const pr = prsOf(b).find(x => x.state === "OPEN");
+    return `<li${view(b) === "review" ? ' class="blink"' : ""}>${mini(b)}${pill(view(b))}${pr ? `<a class="ulink" href="${REPO}/pull/${pr.n}" target="_blank" rel="noopener">PR #${pr.n} ↗</a>` : ""}</li>`;
+  }).join("");
+  const waitMe = new Set();
+  mine.filter(t => !isDone(t.n)).forEach(t => dependents(t.n).filter(d => d.who !== id).forEach(d => waitMe.add(d.n)));
+  const waiters = [...waitMe].map(n => mini(n)).join("");
+
+  return `
+  <section aria-label="Avancement">
+    ${figures([{ k: "Mergées", v: done.length, of: mine.length }, { k: "Heures mergées", v: hoursNum(minDone), dec: minDone % 60 ? 1 : 0, of: fmtNum(hoursNum(minAll), minAll % 60 ? 1 : 0) + " h" }, { k: "Prêtes", v: now.length }, { k: "En attente", v: waiting.length }])}
+    ${bar(counts, mine.length)}
+  </section>
+  <div class="person-grid">
+    <div class="col">
+      <section aria-labelledby="h-now">
+        <div class="sec-head"><p class="eyebrow">Maintenant · ${now.length}</p><h2 class="h-medium" id="h-now" data-split>À faire en priorité.</h2></div>
+        <div class="list">${now.length ? now.map((t, i) => taskCard(t, i + 1)).join("") : `<div class="empty">${waiting.length ? `Rien de prêt. Commence <b>#${waiting[0].n}</b> avec les fakes.` : "Tout est mergé."}</div>`}</div>
+      </section>
+      ${waiting.length ? `<section aria-labelledby="h-wait">
+        <div class="sec-head"><p class="eyebrow">En attente · ${waiting.length}</p><h2 class="h-medium" id="h-wait" data-split>Après une merge.</h2></div>
+        <div class="list">${waiting.map(t => taskCard(t)).join("")}</div>
+      </section>` : ""}
+      ${done.length ? `<section aria-labelledby="h-done">
+        <div class="sec-head"><p class="eyebrow">Mergées · ${done.length}</p><h2 class="h-medium" id="h-done" data-split>C'est fait.</h2></div>
+        <div class="merged">${done.map(t => `<div class="r" data-card="${t.n}" data-n="${t.n}">${pill("done")}<b>${t.short}</b><span class="eyebrow">#${t.n} · ${dur(t.est)}</span></div>`).join("")}</div>
+      </section>` : ""}
+    </div>
+    <aside class="side" aria-label="Dépendances">
+      <div class="card"><p class="eyebrow">À reviewer pour avancer</p>${reviews ? `<ul>${reviews}</ul>` : '<p class="none">Personne à attendre.</p>'}</div>
+      <div class="card"><p class="eyebrow">T'attendent</p>${waiters ? `<ul class="chips">${waiters}</ul>` : '<p class="none">Personne.</p>'}</div>
+    </aside>
+  </div>`;
 }
 
-document.querySelectorAll("[data-view]").forEach((b) =>
-  b.addEventListener("click", () => { view = b.dataset.view; render(); }));
-$("refresh").addEventListener("click", refresh);
-document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });
-setInterval(refresh, REFRESH_MS);
-
-loadStatic().then(render).then(refresh).catch((e) => {
-  $("error").className = "err";
-  $("error").textContent = "Could not load the sprint data: " + e.message;
+/* ---------- dialog ---------- */
+const dlg = document.getElementById("dlg");
+let dlgTask = null;
+function showDialog() {
+  const fresh = !dlg.open;
+  if (fresh) dlg.showModal();
+  rollify(dlg);
+  if (fresh && G) {
+    // Never tween the <dialog> itself: GSAP briefly detaches fixed elements to measure transforms, which drops the modal state.
+    G.fromTo(dlg.querySelector(".dlg"), { opacity: 0, y: 32, scale: .985 }, { opacity: 1, y: 0, scale: 1, duration: .7, ease: "expo.out", clearProps: "transform,opacity" });
+    G.from(dlg.querySelectorAll(".shots figure, .img-only img"), { opacity: 0, x: 28, duration: .8, ease: "expo.out", stagger: .05, delay: .08, clearProps: "transform,opacity" });
+  }
+}
+function openTask(n) { dlgTask = n; renderDialog(); showDialog(); }
+function renderDialog() {
+  if (dlgTask == null) return;
+  const t = BY[dlgTask], v = view(t.n), deps = dependents(t.n);
+  const b = boardState(t.n), m = manualState(t.n), it = board.items[String(t.n)];
+  const prs = prsOf(t.n).map(p => `<a class="ulink" href="${REPO}/pull/${p.n}" target="_blank" rel="noopener">PR #${p.n}${p.state === "MERGED" ? " mergée" : ""} ↗</a>`).join("");
+  const ctl = (IN_ARTIFACT && live && canWrite !== false) ? `<div><p class="eyebrow">Statut à la main · le board dit « ${esc((it && it.status) || "—")} »</p>
+      <div class="seg" role="group" aria-label="Statut">${STATES.map(s => `<button data-set="${s}" aria-pressed="${workState(t.n) === s}" ${RANK[s] < RANK[b] ? "disabled" : ""}>${{ todo: "À faire", dev: "En dev", review: "En review", done: "Mergée" }[s]}</button>`).join("")}${m ? '<button data-set="reset">Revenir au board</button>' : ""}</div></div>` : "";
+  dlg.innerHTML = `<div class="dlg">
+    <div class="dlg-head"><div>
+      <div class="meta"><span class="eyebrow">#${t.n} · ${t.code} · ${who(t.n)} · ${dur(t.est)} · ${t.prio}</span>${t.day1 ? '<span class="tag day1">jour 1</span>' : ""}${pill(v)}</div>
+      <h2 class="h-medium" id="dlgTitle">${t.short}</h2><p class="en">${t.title}</p></div>
+      <button class="x" data-close aria-label="Fermer">${CLOSE}</button></div>
+    <div class="dlg-body">
+      <p class="lead">${t.sum}</p>
+      ${t.imgs.length ? `<div><p class="eyebrow">À l'écran</p><div class="shots">${t.imgs.map(id => `<figure><span class="screen-title">${esc(TITLE[id])}</span>${shotBtn(id)}</figure>`).join("")}</div></div>` : ""}
+      <div><p class="eyebrow">Dans la PR</p><ul class="todo">${t.todo.map(x => `<li><span>${x}</span></li>`).join("")}</ul></div>
+      ${t.note ? `<p class="note">${NOTE}<span>${t.note}</span></p>` : ""}
+      <div class="rel">
+        <div class="rel-row"><span class="eyebrow k">attend</span>${blockers(t).length ? blockers(t).map(x => mini(x)).join("") : '<span class="dim">rien</span>'}</div>
+        ${deps.length ? `<div class="rel-row"><span class="eyebrow k">débloque</span>${deps.map(d => mini(d.n)).join("")}</div>` : ""}
+        ${t.wires.length ? `<div class="rel-row"><span class="eyebrow k">branché par</span>${t.wires.map(w => mini(w)).join("")}</div>` : ""}
+      </div>
+      <div class="links"><a class="ulink" href="${REPO}/issues/${t.n}" target="_blank" rel="noopener">Issue #${t.n} ↗</a>${prs}${t.figma ? `<a class="ulink" href="${FIGMA}${t.figma}" target="_blank" rel="noopener">Figma ↗</a>` : ""}</div>
+      ${ctl}
+    </div></div>`;
+}
+function openImage(id) {
+  dlgTask = null;
+  dlg.innerHTML = `<div class="dlg"><div class="dlg-head"><div><p class="eyebrow" style="margin-bottom:10px">Figma · Mockup</p><h2 class="h-medium" id="dlgTitle">${esc(TITLE[id])}</h2></div><button class="x" data-close aria-label="Fermer">${CLOSE}</button></div>
+    <div class="dlg-body img-only"><img src="img/${id}.png" alt="${esc(IMG[id])}"><a class="ulink" href="${FIGMA}${id}" target="_blank" rel="noopener">Ouvrir dans Figma ↗</a></div></div>`;
+  showDialog();
+}
+function openConnect() {
+  dlgTask = null;
+  dlg.innerHTML = `<div class="dlg"><div class="dlg-head"><div><p class="eyebrow" style="margin-bottom:10px">Une fois par navigateur</p><h2 class="h-medium" id="dlgTitle">Connecter le board.</h2></div>
+      <button class="x" data-close aria-label="Fermer">${CLOSE}</button></div>
+    <div class="dlg-body">
+      <ol class="steps">
+        <li><span>Ouvre <a href="${TOKEN_URL}" target="_blank" rel="noopener">GitHub › New token (classic) ↗</a>. <code>read:project</code> est déjà coché.</span></li>
+        <li><span>Choisis une expiration, puis Generate token.</span></li>
+        <li><span>Colle le token ici. Il reste dans ce navigateur.</span></li>
+      </ol>
+      <form class="tok" id="tokForm" novalidate><label class="eyebrow" for="tok">Token GitHub</label>
+        <div class="field"><input id="tok" type="password" autocomplete="off" spellcheck="false" placeholder="ghp_…" aria-describedby="tokMsg">${btn("Connecter", 'type="submit"', "blue")}</div>
+        <p class="err" id="tokMsg" role="status"></p></form>
+      ${getToken() ? `<div><button class="tlink" data-forget>Oublier mon token</button></div>` : ""}
+    </div></div>`;
+  showDialog();
+  setTimeout(() => { const i = document.getElementById("tok"); if (i) i.focus(); }, 60);
+}
+dlg.addEventListener("click", e => { if (e.target === dlg || e.target.closest("[data-close]")) dlg.close(); });
+dlg.addEventListener("close", () => { dlgTask = null; });
+dlg.addEventListener("submit", async e => {
+  if (e.target.id !== "tokForm") return;
+  e.preventDefault();
+  const input = document.getElementById("tok"), msg = document.getElementById("tokMsg"), b = e.target.querySelector("button[type=submit]");
+  const token = input.value.trim();
+  if (!token) { msg.textContent = "Colle ton token : il commence par ghp_."; input.setAttribute("aria-invalid", "true"); input.focus(); return; }
+  input.removeAttribute("aria-invalid"); b.disabled = true; msg.textContent = "Lecture du board…";
+  try {
+    board = await fetchBoard(token); source = "board"; liveError = ""; lastLoad = Date.now();
+    saveToken(token); dlg.close(); render(); toast("Board connecté. Chaque refresh le relit.");
+  } catch (err) { msg.textContent = liveMessage(err); input.setAttribute("aria-invalid", "true"); b.disabled = false; }
 });
+async function setManual(s) {
+  if (!dbRef || dlgTask == null) return;
+  const n = dlgTask;
+  try {
+    if (s === "reset") await dbRef.doc("manual/" + n).delete();
+    else await dbRef.doc("manual/" + n).set({ state: s, at: new Date().toISOString() });
+  } catch (e) {
+    if (e && e.code === "invalid_argument") { canWrite = false; renderDialog(); toast("Lecture seule : statut non enregistré."); }
+    else toast("Pas enregistré, réessaie.");
+  }
+}
+
+let toastTimer;
+function toast(msg) {
+  const el = document.getElementById("toast"); el.hidden = true; void el.offsetWidth; el.textContent = msg; el.hidden = false;
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => { el.hidden = true; }, 4200);
+}
+
+/* ---------- motion ---------- */
+const RM = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+const G = (!RM && window.gsap) ? window.gsap : null;
+function rollify(root) {
+  root.querySelectorAll(".btn-label:not([data-rolled])").forEach(l => {
+    const text = l.textContent; l.dataset.rolled = "1"; l.setAttribute("aria-label", text);
+    l.innerHTML = [...text].map((c, i) => `<span class="ch" aria-hidden="true" style="--i:${i}">${esc(c)}</span>`).join("");
+  });
+}
+function splitWords(el) {
+  if (el.dataset.splitDone) return; el.dataset.splitDone = "1";
+  const walk = node => {
+    [...node.childNodes].forEach(ch => {
+      if (ch.nodeType === 3) {
+        const parts = ch.textContent.split(/(\s+)/);
+        const frag = document.createDocumentFragment();
+        parts.forEach(p => {
+          if (!p) return;
+          if (/^\s+$/.test(p)) { frag.appendChild(document.createTextNode(p)); return; }
+          const w = document.createElement("span"); w.className = "w";
+          const wi = document.createElement("span"); wi.className = "wi"; wi.textContent = p;
+          w.appendChild(wi); frag.appendChild(w);
+        });
+        ch.replaceWith(frag);
+      } else if (ch.nodeType === 1 && ch.tagName !== "BR") walk(ch);
+    });
+  };
+  walk(el);
+}
+function countUp(root) {
+  root.querySelectorAll("[data-count]").forEach(el => {
+    const target = +el.dataset.count, dec = +el.dataset.dec || 0, o = { v: 0 };
+    if (!G || !target) return;
+    el.textContent = fmtNum(0, dec);
+    G.to(o, { v: target, duration: 1.4, ease: "expo.out", delay: .25, onUpdate: () => { el.textContent = fmtNum(o.v, dec); } });
+  });
+}
+function introView() {
+  const head = document.getElementById("pagehead"), main = document.getElementById("main");
+  head.querySelectorAll("[data-split]").forEach(splitWords);
+  main.querySelectorAll("h2[data-split]").forEach(splitWords);
+  if (!G) return;
+  G.from(head.querySelectorAll(".wi"), { yPercent: 115, duration: 1.2, ease: "expo.out", stagger: .05 });
+  G.from(head.querySelectorAll(".fade"), { y: 14, opacity: 0, duration: 1, ease: "expo.out" });
+  G.from(main.querySelectorAll(".fig"), { y: 24, opacity: 0, duration: 1, ease: "expo.out", stagger: .06, delay: .15, clearProps: "transform,opacity" });
+  countUp(main);
+  G.from(main.querySelectorAll(".bar span"), { scaleX: 0, duration: 1.4, ease: "expo.out", stagger: .08, delay: .35 });
+  const firstH2 = main.querySelectorAll("section")[1];
+  if (firstH2) G.from(firstH2.querySelectorAll(".wi"), { yPercent: 115, duration: 1.1, ease: "expo.out", stagger: .04, delay: .3 });
+  G.from(main.querySelectorAll(".d1, .task, .side .card, .rv"), { y: 40, opacity: 0, duration: 1.1, ease: "expo.out", stagger: .07, delay: .4, clearProps: "transform,opacity" });
+}
+function drawEdges(animate) {
+  const mapEl = document.getElementById("map"), svg = document.getElementById("edges");
+  if (!mapEl || !svg) return;
+  const mr = mapEl.getBoundingClientRect();
+  svg.setAttribute("width", mapEl.scrollWidth); svg.setAttribute("height", mapEl.scrollHeight);
+  svg.setAttribute("viewBox", `0 0 ${mapEl.scrollWidth} ${mapEl.scrollHeight}`);
+  const pos = {};
+  mapEl.querySelectorAll(".chip").forEach(c => { const r = c.getBoundingClientRect(); pos[c.dataset.n] = { l: r.left - mr.left, r: r.right - mr.left, y: r.top - mr.top + r.height / 2 }; });
+  let out = "";
+  for (const t of TASKS) for (const [list, cls] of [[t.deps, "need"], [t.after, "order"]]) for (const b of list) {
+    const a = pos[b], z = pos[t.n]; if (!a || !z) continue;
+    const x1 = a.r, x2 = z.l, dx = Math.max(28, (x2 - x1) / 2);
+    out += `<path class="${cls}${isDone(b) ? " met" : ""}" data-from="${b}" data-to="${t.n}" data-col="${depth(b)}" d="M${x1} ${a.y} C${x1 + dx} ${a.y}, ${x2 - dx} ${z.y}, ${x2} ${z.y}"/>`;
+  }
+  svg.innerHTML = out;
+  if (!animate || !G) return;
+  G.from(mapEl.querySelectorAll(".chip"), { opacity: 0, x: -16, duration: .9, ease: "expo.out", delay: (i, el) => .1 + (+el.dataset.col) * .22 + (i % 8) * .015, clearProps: "transform,opacity" });
+  svg.querySelectorAll("path.need").forEach(p => {
+    const len = p.getTotalLength();
+    G.fromTo(p, { strokeDasharray: len, strokeDashoffset: len }, { strokeDashoffset: 0, duration: 1.1, ease: "power2.inOut", delay: .3 + (+p.dataset.col) * .22, clearProps: "strokeDasharray,strokeDashoffset" });
+  });
+  G.from(svg.querySelectorAll("path.order"), { opacity: 0, duration: .8, delay: 1.2, clearProps: "opacity" });
+}
+function focusChain(n) {
+  const mapEl = document.getElementById("map"); if (!mapEl) return;
+  if (n == null) { mapEl.classList.remove("focus"); mapEl.querySelectorAll(".hl,.me").forEach(e => e.classList.remove("hl", "me")); return; }
+  const set = new Set([n, ...allBlockers(n), ...allDependents(n)]);
+  mapEl.classList.add("focus");
+  mapEl.querySelectorAll(".chip").forEach(c => { const k = +c.dataset.n; c.classList.toggle("hl", set.has(k)); c.classList.toggle("me", k === n); });
+  mapEl.querySelectorAll(".edges path").forEach(p => p.classList.toggle("hl", set.has(+p.dataset.from) && set.has(+p.dataset.to)));
+}
+const SEEN_KEY = "shifter-sprint8-seen";
+function flashChanges() {
+  let seen = null;
+  try { seen = JSON.parse(localStorage.getItem(SEEN_KEY) || "null"); } catch (_) {}
+  const nowStates = Object.fromEntries(TASKS.map(t => [t.n, workState(t.n)]));
+  if (seen && typeof seen === "object") {
+    const changed = TASKS.filter(t => seen[t.n] && RANK[nowStates[t.n]] > RANK[seen[t.n]]).map(t => t.n);
+    if (changed.length) {
+      setTimeout(() => changed.forEach(n => document.querySelectorAll(`#main [data-n="${n}"]`).forEach(el => { el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); })), 900);
+      const done = changed.filter(isDone);
+      toast(done.length ? `${done.map(n => "#" + n).join(", ")} ${done.length > 1 ? "sont mergées" : "est mergée"}. La suite est débloquée.` : `${changed.map(n => "#" + n).join(", ")} ${changed.length > 1 ? "ont avancé" : "a avancé"} sur le board.`);
+    }
+  }
+  try { localStorage.setItem(SEEN_KEY, JSON.stringify(nowStates)); } catch (_) {}
+}
+
+/* ---------- render ---------- */
+let ready = false, lastSig = "", lastRoute = null;
+function render() {
+  renderNav(); renderSync();
+  if (!ready) return;
+  const r = route();
+  const sig = JSON.stringify([r, board.items, manual, reviews]);
+  const routeChanged = r !== lastRoute;
+  if (sig === lastSig && !routeChanged) return;
+  lastSig = sig;
+  const head = document.getElementById("pagehead"), main = document.getElementById("main");
+  if (routeChanged) head.innerHTML = headHTML(r);
+  main.innerHTML = r === "vue" ? renderOverview() : renderPerson(r);
+  rollify(document);
+  if (routeChanged) { lastRoute = r; introView(); }
+  else main.querySelectorAll("h2[data-split]").forEach(splitWords);
+  if (r === "vue") requestAnimationFrame(() => drawEdges(routeChanged));
+  if (dlg.open && dlgTask != null) { renderDialog(); rollify(dlg); }
+  flashChanges();
+}
+
+document.addEventListener("click", e => {
+  if (e.target.closest("[data-connect]")) { openConnect(); return; }
+  if (e.target.closest("[data-refresh]")) { loadLive(true); return; }
+  if (e.target.closest("[data-forget]")) { saveToken(""); dlg.close(); source = "none"; loadSnapshot().then(() => loadLive(true)); toast("Token oublié dans ce navigateur."); return; }
+  const set = e.target.closest("[data-set]"); if (set) { setManual(set.dataset.set); return; }
+  const img = e.target.closest("[data-img]"); if (img) { openImage(img.dataset.img); return; }
+  const op = e.target.closest("[data-open]"); if (op) { e.preventDefault(); openTask(+op.dataset.open); return; }
+  if (e.target.closest("a")) return;
+  const card = e.target.closest("[data-card]"); if (card) openTask(+card.dataset.card);
+});
+const mainEl = document.getElementById("main");
+mainEl.addEventListener("mouseover", e => { const c = e.target.closest(".map .chip"); focusChain(c ? +c.dataset.n : null); });
+mainEl.addEventListener("mouseleave", () => focusChain(null));
+mainEl.addEventListener("focusin", e => { const c = e.target.closest(".map .chip"); if (c) focusChain(+c.dataset.n); });
+mainEl.addEventListener("focusout", e => { if (e.target.closest(".map .chip")) focusChain(null); });
+window.addEventListener("hashchange", () => { window.scrollTo(0, 0); render(); });
+let rT; window.addEventListener("resize", () => { clearTimeout(rT); rT = setTimeout(() => drawEdges(false), 80); });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => drawEdges(false));
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") loadLive(false); });
+
+/* ---------- boot ---------- */
+(async () => {
+  renderNav(); renderSync();
+  const first = (async () => {
+    if (IN_ARTIFACT) { await loadSnapshot(); return; }
+    if (getToken()) { await loadLive(true); if (source === "board") return; }
+    await loadSnapshot();
+    if (!getToken()) await loadLive(true);
+  })();
+  await Promise.race([first, new Promise(r => setTimeout(r, 2500))]);
+  ready = true; render();
+})();
+
+(async () => {
+  if (!IN_ARTIFACT) return;
+  let db = null;
+  try { db = await window.claude.use("db"); } catch (_) { db = null; }
+  if (!db) return;
+  dbRef = db; live = true; renderSync();
+  try { const u = await window.claude.use("user"); if (u) canWrite = await u.can("data.write"); } catch (_) { canWrite = null; }
+  db.doc("meta/board").onSnapshot(s => { if (s.exists) takeBoard(s.data(), "db"); }, () => { live = false; renderSync(); });
+  db.collection("manual").onSnapshot(q => {
+    const m = {};
+    q.docs.forEach(d => { const x = d.data(); if (x && STATES.includes(x.state) && BY[+d.id]) m[d.id] = { state: x.state, at: x.at }; });
+    manual = m; render();
+  }, () => {});
+})();
+
+/* ---------- cursor halo (Mattia) ---------- */
+(() => {
+  const g = document.getElementById("cursorGlow");
+  if (!g) return;
+  let x = innerWidth / 2, y = innerHeight / 3, cx = x, cy = y, raf = 0;
+  const tick = () => { const k = matchMedia("(prefers-reduced-motion: reduce)").matches ? 1 : .12; cx += (x - cx) * k; cy += (y - cy) * k; g.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
+    raf = Math.abs(x - cx) + Math.abs(y - cy) > .5 ? requestAnimationFrame(tick) : 0; };
+  addEventListener("pointermove", e => { if (e.pointerType === "touch") return; x = e.clientX; y = e.clientY; g.classList.add("on"); if (!raf) raf = requestAnimationFrame(tick); }, { passive: true });
+  document.documentElement.addEventListener("pointerleave", () => g.classList.remove("on"));
+})();
+
+/* ---------- smooth scroll (as on cortexexam.com: Lenis, lerp .12, on GSAP's ticker) ---------- */
+(() => {
+  if (!window.Lenis || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  /* Magnet, in Lenis terms. Snap points are the titles (page top + each section head, 36px under
+     the header). Near a title the wheel meets friction, so even a steady scroll slows as it
+     passes one; when the wheel goes quiet near a title, the page glides onto it. */
+  const ZONE = 170, MIN = .28, GAP = 36, LERP_TITLE = .2, LERP_FREE = .4;
+  const points = () => {
+    const off = (document.querySelector(".top")?.offsetHeight || 0) + GAP, ys = [0];
+    document.querySelectorAll("main .sec-head").forEach(h => { if (h.offsetParent) ys.push(Math.round(h.getBoundingClientRect().top + scrollY - off)); });
+    return ys;
+  };
+  const nearest = y => points().reduce((b, p) => Math.abs(p - y) < Math.abs(b - y) ? p : b, Infinity);
+  let idle = 0;
+  const settle = () => {
+    const y = lenis.targetScroll, p = nearest(y), reach = Math.min(260, innerHeight * .3);
+    if (Math.abs(p - y) > 2 && Math.abs(p - y) <= reach) lenis.scrollTo(p, { duration: .9, easing: t => 1 - Math.pow(2, -10 * t) });
+  };
+  const lenis = window.lenis = new Lenis({
+    lerp: 0.2, anchors: false,
+    virtualScroll: d => {
+      if (!d.event.type.includes("wheel") || d.event.ctrlKey) return true;
+      const y = lenis.targetScroll, dist = Math.abs(nearest(y + d.deltaY * .5) - (y + d.deltaY * .5));
+      const k = Math.min(1, dist / ZONE), ease = k * k * (3 - 2 * k);
+      d.deltaY *= MIN + (1 - MIN) * ease;
+      lenis.options.lerp = LERP_TITLE + (LERP_FREE - LERP_TITLE) * ease;   // soft near titles, quick elsewhere
+      clearTimeout(idle); idle = setTimeout(settle, 140);
+      return true;
+    }
+  });
+  if (window.gsap) { gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0); }
+  else { const raf = t => { lenis.raf(t); requestAnimationFrame(raf); }; requestAnimationFrame(raf); }
+  // Changing view jumps back to the top without a glide
+  addEventListener("hashchange", () => lenis.scrollTo(0, { immediate: true, force: true }));
+  // Freeze the page behind an open pop-up; the pop-up scrolls natively
+  const dlg = document.getElementById("dlg");
+  if (dlg) new MutationObserver(() => dlg.open ? lenis.stop() : lenis.start()).observe(dlg, { attributes: true, attributeFilter: ["open"] });
+})();
 </script>
+
 </body>
 </html>

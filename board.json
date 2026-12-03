@@ -1,350 +1,821 @@
 {
- "syncedAt": "2026-12-03T23:03:06+00:00",
+ "syncedAt": "2026-12-03T23:20:11+00:00",
  "source": "Scrum Board",
  "items": {
   "181": {
    "status": "Sprint Backlog",
-   "issue": "OPEN"
+   "prio": "P0",
+   "issue": "OPEN",
+   "prs": [],
+   "state": "todo",
+   "who": "Dimspronos",
+   "est": 360,
+   "deps": []
   },
   "200": {
    "status": "Sprint Backlog",
-   "issue": "OPEN"
+   "prio": "P0",
+   "issue": "OPEN",
+   "prs": [],
+   "state": "todo",
+   "who": "",
+   "est": 240,
+   "deps": []
   },
   "296": {
    "status": "Sprint Backlog",
-   "issue": "OPEN"
+   "prio": "P0",
+   "issue": "OPEN",
+   "prs": [],
+   "state": "todo",
+   "who": "",
+   "est": 150,
+   "deps": []
   },
   "337": {
    "status": "Sprint Backlog",
-   "issue": "OPEN"
+   "prio": "P1",
+   "issue": "OPEN",
+   "prs": [],
+   "state": "todo",
+   "who": "",
+   "est": 150,
+   "deps": []
   },
   "341": {
    "status": "Sprint Backlog",
-   "issue": "OPEN"
+   "prio": "P1",
+   "issue": "OPEN",
+   "prs": [],
+   "state": "todo",
+   "who": "yuaelTek",
+   "est": 180,
+   "deps": []
   },
   "474": {
    "status": "Sprint Backlog",
-   "issue": "OPEN"
+   "prio": "P2",
+   "issue": "OPEN",
+   "prs": [],
+   "state": "todo",
+   "who": "",
+   "est": 60,
+   "deps": []
   },
   "490": {
    "status": "Sprint Backlog",
-   "issue": "OPEN"
+   "prio": "P2",
+   "issue": "OPEN",
+   "prs": [],
+   "state": "todo",
+   "who": "yuaelTek",
+   "est": 120,
+   "deps": []
   },
   "506": {
    "status": "Sprint Backlog",
-   "issue": "OPEN"
+   "prio": "P2",
+   "issue": "OPEN",
+   "prs": [],
+   "state": "todo",
+   "who": "Dimspronos",
+   "est": 180,
+   "deps": []
   },
   "577": {
    "status": "Sprint Backlog",
-   "issue": "OPEN"
+   "prio": "P2",
+   "issue": "OPEN",
+   "prs": [],
+   "state": "todo",
+   "who": "nestama4real",
+   "est": 500,
+   "deps": []
   },
   "595": {
    "status": "Sprint Backlog",
-   "issue": "OPEN"
+   "prio": "P2",
+   "issue": "OPEN",
+   "prs": [],
+   "state": "todo",
+   "who": "",
+   "est": 90,
+   "deps": []
   },
   "690": {
    "status": "Sprint Backlog",
-   "issue": "OPEN"
+   "prio": "P0",
+   "issue": "OPEN",
+   "prs": [],
+   "state": "todo",
+   "who": "sefaav",
+   "est": 210,
+   "deps": [
+    689
+   ]
   },
   "693": {
    "status": "Sprint Backlog",
-   "issue": "OPEN"
+   "prio": "P0",
+   "issue": "OPEN",
+   "prs": [],
+   "state": "todo",
+   "who": "Lvuilleum",
+   "est": 150,
+   "deps": []
   },
   "694": {
    "status": "Sprint Backlog",
-   "issue": "OPEN"
+   "prio": "P0",
+   "issue": "OPEN",
+   "prs": [],
+   "state": "todo",
+   "who": "Lvuilleum",
+   "est": 150,
+   "deps": []
   },
   "702": {
    "status": "Sprint Backlog",
-   "issue": "OPEN"
+   "prio": "P2",
+   "issue": "OPEN",
+   "prs": [],
+   "state": "todo",
+   "who": "nestama4real",
+   "est": 60,
+   "deps": [
+    666,
+    700
+   ]
   },
   "705": {
    "status": "Sprint Backlog",
-   "issue": "OPEN"
+   "prio": "P2",
+   "issue": "OPEN",
+   "prs": [],
+   "state": "todo",
+   "who": "nestama4real",
+   "est": 60,
+   "deps": [
+    704
+   ]
   },
   "706": {
    "status": "Sprint Backlog",
-   "issue": "OPEN"
+   "prio": "P2",
+   "issue": "OPEN",
+   "prs": [],
+   "state": "todo",
+   "who": "nestama4real",
+   "est": 60,
+   "deps": [
+    697
+   ]
   },
   "707": {
    "status": "Sprint Backlog",
-   "issue": "OPEN"
+   "prio": "P2",
+   "issue": "OPEN",
+   "prs": [],
+   "state": "todo",
+   "who": "nestama4real",
+   "est": 60,
+   "deps": [
+    703,
+    704,
+    706
+   ]
   },
   "715": {
    "status": "Sprint Backlog",
-   "issue": "OPEN"
+   "prio": "P2",
+   "issue": "OPEN",
+   "prs": [],
+   "state": "todo",
+   "who": "nestama4real",
+   "est": 60,
+   "deps": [
+    698,
+    705
+   ]
   },
   "716": {
    "status": "Sprint Backlog",
-   "issue": "OPEN"
+   "prio": "P2",
+   "issue": "OPEN",
+   "prs": [],
+   "state": "todo",
+   "who": "nestama4real",
+   "est": 60,
+   "deps": [
+    698,
+    705
+   ]
   },
   "733": {
    "status": "Sprint Backlog",
-   "issue": "OPEN"
+   "prio": "P2",
+   "issue": "OPEN",
+   "prs": [],
+   "state": "todo",
+   "who": "nestama4real",
+   "est": 45,
+   "deps": [
+    698
+   ]
   },
   "739": {
    "status": "Sprint Backlog",
-   "issue": "OPEN"
+   "prio": "P1",
+   "issue": "OPEN",
+   "prs": [],
+   "state": "todo",
+   "who": "",
+   "est": 150,
+   "deps": []
   },
   "740": {
    "status": "Sprint Backlog",
-   "issue": "OPEN"
+   "prio": "P1",
+   "issue": "OPEN",
+   "prs": [],
+   "state": "todo",
+   "who": "yuaelTek",
+   "est": 120,
+   "deps": []
   },
   "747": {
    "status": "Sprint Backlog",
-   "issue": "OPEN"
+   "prio": "P1",
+   "issue": "OPEN",
+   "prs": [],
+   "state": "todo",
+   "who": "",
+   "est": 90,
+   "deps": []
   },
   "748": {
    "status": "Sprint Backlog",
-   "issue": "OPEN"
+   "prio": "P1",
+   "issue": "OPEN",
+   "prs": [],
+   "state": "todo",
+   "who": "luigiIeracitano",
+   "est": 180,
+   "deps": [
+    749
+   ]
   },
   "749": {
    "status": "Sprint Backlog",
-   "issue": "OPEN"
+   "prio": "P1",
+   "issue": "OPEN",
+   "prs": [],
+   "state": "todo",
+   "who": "luigiIeracitano",
+   "est": 60,
+   "deps": []
   },
   "753": {
    "status": "Sprint Backlog",
-   "issue": "OPEN"
+   "prio": "P1",
+   "issue": "OPEN",
+   "prs": [],
+   "state": "todo",
+   "who": "",
+   "est": 150,
+   "deps": []
   },
   "765": {
    "status": "Sprint Backlog",
-   "issue": "OPEN"
+   "prio": "P2",
+   "issue": "OPEN",
+   "prs": [],
+   "state": "todo",
+   "who": "",
+   "est": 30,
+   "deps": []
   },
   "784": {
    "status": "Sprint Backlog",
-   "issue": "OPEN"
+   "prio": "P1",
+   "issue": "OPEN",
+   "prs": [],
+   "state": "todo",
+   "who": "",
+   "est": 150,
+   "deps": []
   },
   "801": {
    "status": "Sprint Backlog",
-   "issue": "OPEN"
+   "prio": "P0",
+   "issue": "OPEN",
+   "prs": [],
+   "state": "todo",
+   "who": "thibaudPn",
+   "est": 180,
+   "deps": [
+    800
+   ]
   },
   "802": {
    "status": "Sprint Backlog",
-   "issue": "OPEN"
+   "prio": "P2",
+   "issue": "OPEN",
+   "prs": [],
+   "state": "todo",
+   "who": "thibaudPn",
+   "est": 320,
+   "deps": [
+    801
+   ]
   },
   "817": {
    "status": "Sprint Backlog",
-   "issue": "OPEN"
+   "prio": "P1",
+   "issue": "OPEN",
+   "prs": [],
+   "state": "todo",
+   "who": "sefaav",
+   "est": 210,
+   "deps": [
+    689
+   ]
   },
   "822": {
    "status": "Sprint Backlog",
-   "issue": "OPEN"
+   "prio": "P1",
+   "issue": "OPEN",
+   "prs": [],
+   "state": "todo",
+   "who": "nestama4real",
+   "est": 120,
+   "deps": []
   },
   "823": {
    "status": "Sprint Backlog",
-   "issue": "OPEN"
+   "prio": "P1",
+   "issue": "OPEN",
+   "prs": [],
+   "state": "todo",
+   "who": "",
+   "est": 120,
+   "deps": []
   },
   "825": {
    "status": "Sprint Backlog",
-   "issue": "OPEN"
+   "prio": "P1",
+   "issue": "OPEN",
+   "prs": [],
+   "state": "todo",
+   "who": "nestama4real",
+   "est": 60,
+   "deps": []
   },
   "850": {
    "status": "Sprint Backlog",
-   "issue": "OPEN"
+   "prio": "P2",
+   "issue": "OPEN",
+   "prs": [],
+   "state": "todo",
+   "who": "",
+   "est": 90,
+   "deps": []
   },
   "860": {
    "status": "Sprint Backlog",
-   "issue": "OPEN"
+   "prio": "P1",
+   "issue": "OPEN",
+   "prs": [],
+   "state": "todo",
+   "who": "yuaelTek",
+   "est": 180,
+   "deps": []
   },
   "873": {
    "status": "Sprint Backlog",
-   "issue": "OPEN"
+   "prio": "P2",
+   "issue": "OPEN",
+   "prs": [],
+   "state": "todo",
+   "who": "",
+   "est": 0,
+   "deps": []
   },
   "875": {
    "status": "Sprint Backlog",
-   "issue": "OPEN"
+   "prio": "P2",
+   "issue": "OPEN",
+   "prs": [],
+   "state": "todo",
+   "who": "",
+   "est": 150,
+   "deps": [
+    874
+   ]
   },
   "876": {
    "status": "Sprint Backlog",
-   "issue": "OPEN"
+   "prio": "P2",
+   "issue": "OPEN",
+   "prs": [],
+   "state": "todo",
+   "who": "",
+   "est": 90,
+   "deps": [
+    875
+   ]
   },
   "877": {
    "status": "Sprint Backlog",
-   "issue": "OPEN"
+   "prio": "P2",
+   "issue": "OPEN",
+   "prs": [],
+   "state": "todo",
+   "who": "",
+   "est": 180,
+   "deps": [
+    874
+   ]
   },
   "878": {
    "status": "Sprint Backlog",
-   "issue": "OPEN"
+   "prio": "P2",
+   "issue": "OPEN",
+   "prs": [],
+   "state": "todo",
+   "who": "",
+   "est": 120,
+   "deps": [
+    877
+   ]
   },
   "879": {
    "status": "Sprint Backlog",
-   "issue": "OPEN"
+   "prio": "P2",
+   "issue": "OPEN",
+   "prs": [],
+   "state": "todo",
+   "who": "",
+   "est": 60,
+   "deps": [
+    877
+   ]
   },
   "880": {
    "status": "Sprint Backlog",
-   "issue": "OPEN"
+   "prio": "P2",
+   "issue": "OPEN",
+   "prs": [],
+   "state": "todo",
+   "who": "",
+   "est": 150,
+   "deps": [
+    877
+   ]
   },
   "882": {
    "status": "Sprint Backlog",
-   "issue": "OPEN"
+   "prio": "P2",
+   "issue": "OPEN",
+   "prs": [],
+   "state": "todo",
+   "who": "",
+   "est": 90,
+   "deps": [
+    881,
+    890,
+    901,
+    902
+   ]
   },
   "883": {
    "status": "Sprint Backlog",
-   "issue": "OPEN"
+   "prio": "P2",
+   "issue": "OPEN",
+   "prs": [],
+   "state": "todo",
+   "who": "",
+   "est": 90,
+   "deps": [
+    881,
+    888,
+    889,
+    901
+   ]
   },
   "884": {
    "status": "Sprint Backlog",
-   "issue": "OPEN"
+   "prio": "P2",
+   "issue": "OPEN",
+   "prs": [],
+   "state": "todo",
+   "who": "",
+   "est": 90,
+   "deps": [
+    874,
+    881
+   ]
   },
   "885": {
    "status": "Sprint Backlog",
-   "issue": "OPEN"
+   "prio": "P2",
+   "issue": "OPEN",
+   "prs": [],
+   "state": "todo",
+   "who": "",
+   "est": 90,
+   "deps": [
+    881
+   ]
   },
   "886": {
    "status": "Sprint Backlog",
-   "issue": "OPEN"
+   "prio": "P2",
+   "issue": "OPEN",
+   "prs": [],
+   "state": "todo",
+   "who": "",
+   "est": 180,
+   "deps": [
+    877,
+    881
+   ]
   },
   "887": {
    "status": "Sprint Backlog",
-   "issue": "OPEN"
+   "prio": "P2",
+   "issue": "OPEN",
+   "prs": [],
+   "state": "todo",
+   "who": "",
+   "est": 60,
+   "deps": [
+    886
+   ]
   },
   "889": {
    "status": "Sprint Backlog",
-   "issue": "OPEN"
+   "prio": "P2",
+   "issue": "OPEN",
+   "prs": [],
+   "state": "todo",
+   "who": "",
+   "est": 150,
+   "deps": [
+    655,
+    888
+   ]
   },
   "893": {
    "status": "Sprint Backlog",
-   "issue": "OPEN"
+   "prio": "P2",
+   "issue": "OPEN",
+   "prs": [],
+   "state": "todo",
+   "who": "",
+   "est": 60,
+   "deps": [
+    894
+   ]
   },
   "894": {
    "status": "Sprint Backlog",
-   "issue": "OPEN"
+   "prio": "P2",
+   "issue": "OPEN",
+   "prs": [],
+   "state": "todo",
+   "who": "",
+   "est": 150,
+   "deps": []
   },
   "895": {
    "status": "Sprint Backlog",
-   "issue": "OPEN"
+   "prio": "P2",
+   "issue": "OPEN",
+   "prs": [],
+   "state": "todo",
+   "who": "",
+   "est": 150,
+   "deps": [
+    894,
+    914
+   ]
   },
   "901": {
    "status": "Sprint Backlog",
-   "issue": "OPEN"
+   "prio": "P2",
+   "issue": "OPEN",
+   "prs": [],
+   "state": "todo",
+   "who": "nestama4real",
+   "est": 60,
+   "deps": []
   },
   "902": {
    "status": "Sprint Backlog",
-   "issue": "OPEN"
+   "prio": "P1",
+   "issue": "OPEN",
+   "prs": [],
+   "state": "todo",
+   "who": "sefaav",
+   "est": 180,
+   "deps": []
   },
   "904": {
    "status": "Sprint Backlog",
-   "issue": "OPEN"
+   "prio": "P1",
+   "issue": "OPEN",
+   "prs": [],
+   "state": "todo",
+   "who": "thibaudPn",
+   "est": 105,
+   "deps": []
   },
   "907": {
    "status": "Sprint Backlog",
-   "issue": "OPEN"
+   "prio": "P2",
+   "issue": "OPEN",
+   "prs": [],
+   "state": "todo",
+   "who": "",
+   "est": 240,
+   "deps": []
   },
   "914": {
    "status": "Sprint Backlog",
-   "issue": "OPEN"
+   "prio": "P2",
+   "issue": "OPEN",
+   "prs": [],
+   "state": "todo",
+   "who": "",
+   "est": 240,
+   "deps": [
+    894
+   ]
   },
   "915": {
    "status": "Sprint Backlog",
-   "issue": "OPEN"
+   "prio": "P2",
+   "issue": "OPEN",
+   "prs": [],
+   "state": "todo",
+   "who": "",
+   "est": 150,
+   "deps": []
   },
   "916": {
    "status": "Sprint Backlog",
-   "issue": "OPEN"
+   "prio": "P2",
+   "issue": "OPEN",
+   "prs": [],
+   "state": "todo",
+   "who": "",
+   "est": 180,
+   "deps": [
+    914
+   ]
   },
   "918": {
    "status": "Sprint Backlog",
-   "issue": "OPEN"
+   "prio": "P2",
+   "issue": "OPEN",
+   "prs": [],
+   "state": "todo",
+   "who": "Lvuilleum",
+   "est": 180,
+   "deps": []
   },
   "919": {
    "status": "Sprint Backlog",
-   "issue": "OPEN"
+   "prio": "P2",
+   "issue": "OPEN",
+   "prs": [],
+   "state": "todo",
+   "who": "Lvuilleum",
+   "est": 120,
+   "deps": [
+    918
+   ]
   },
   "920": {
    "status": "Sprint Backlog",
-   "issue": "OPEN"
+   "prio": "P2",
+   "issue": "OPEN",
+   "prs": [],
+   "state": "todo",
+   "who": "",
+   "est": 240,
+   "deps": []
   },
   "921": {
    "status": "Sprint Backlog",
-   "issue": "OPEN"
+   "prio": "P2",
+   "issue": "OPEN",
+   "prs": [],
+   "state": "todo",
+   "who": "",
+   "est": 240,
+   "deps": [
+    919,
+    920
+   ]
   },
   "922": {
    "status": "Sprint Backlog",
-   "issue": "OPEN"
+   "prio": "P2",
+   "issue": "OPEN",
+   "prs": [],
+   "state": "todo",
+   "who": "",
+   "est": 150,
+   "deps": [
+    918
+   ]
   },
   "923": {
    "status": "Sprint Backlog",
-   "issue": "OPEN"
+   "prio": "P1",
+   "issue": "OPEN",
+   "prs": [],
+   "state": "todo",
+   "who": "",
+   "est": 150,
+   "deps": [
+    920,
+    921
+   ]
   },
   "924": {
    "status": "Sprint Backlog",
-   "issue": "OPEN"
+   "prio": "P0",
+   "issue": "OPEN",
+   "prs": [],
+   "state": "todo",
+   "who": "luigiIeracitano",
+   "est": 180,
+   "deps": []
   },
   "925": {
    "status": "Sprint Backlog",
-   "issue": "OPEN"
+   "prio": "P1",
+   "issue": "OPEN",
+   "prs": [],
+   "state": "todo",
+   "who": "",
+   "est": 180,
+   "deps": [
+    825
+   ]
   },
   "926": {
    "status": "Sprint Backlog",
-   "issue": "OPEN"
+   "prio": "P1",
+   "issue": "OPEN",
+   "prs": [],
+   "state": "todo",
+   "who": "Dimspronos",
+   "est": 60,
+   "deps": []
   },
   "927": {
    "status": "Sprint Backlog",
-   "issue": "OPEN"
+   "prio": "P1",
+   "issue": "OPEN",
+   "prs": [],
+   "state": "todo",
+   "who": "luigiIeracitano",
+   "est": 60,
+   "deps": []
   },
   "928": {
    "status": "Sprint Backlog",
-   "issue": "OPEN"
+   "prio": "P1",
+   "issue": "OPEN",
+   "prs": [],
+   "state": "todo",
+   "who": "",
+   "est": 150,
+   "deps": []
   },
   "929": {
    "status": "Sprint Backlog",
-   "issue": "OPEN"
+   "prio": "P1",
+   "issue": "OPEN",
+   "prs": [],
+   "state": "todo",
+   "who": "luigiIeracitano",
+   "est": 300,
+   "deps": []
   },
   "930": {
    "status": "Sprint Backlog",
-   "issue": "OPEN"
-  },
-  "655": {
-   "status": null,
-   "issue": "CLOSED"
-  },
-  "666": {
-   "status": null,
-   "issue": "CLOSED"
-  },
-  "689": {
-   "status": null,
-   "issue": "OPEN"
-  },
-  "697": {
-   "status": null,
-   "issue": "CLOSED"
-  },
-  "698": {
-   "status": null,
-   "issue": "CLOSED"
-  },
-  "700": {
-   "status": null,
-   "issue": "CLOSED"
-  },
-  "703": {
-   "status": null,
-   "issue": "OPEN"
-  },
-  "704": {
-   "status": null,
-   "issue": "CLOSED"
-  },
-  "800": {
-   "status": null,
-   "issue": "OPEN"
-  },
-  "874": {
-   "status": null,
-   "issue": "CLOSED"
-  },
-  "881": {
-   "status": null,
-   "issue": "CLOSED"
-  },
-  "888": {
-   "status": null,
-   "issue": "CLOSED"
-  },
-  "890": {
-   "status": null,
-   "issue": "CLOSED"
+   "prio": "P2",
+   "issue": "OPEN",
+   "prs": [],
+   "state": "todo",
+   "who": "",
+   "est": 240,
+   "deps": []
   }
  }
 }

@@ -1,0 +1,39 @@
+name: Refresh the board snapshot
+
+# Keeps board.json in step with the Scrum board: statuses, assignees, estimates, priorities and
+# dependencies. The token lives in a repository secret and is only ever read here, server side.
+on:
+  schedule:
+    - cron: "17 */3 * * *"        # every three hours
+  workflow_dispatch:
+
+permissions:
+  contents: write                 # only to commit board.json
+
+concurrency:
+  group: board-snapshot
+  cancel-in-progress: true
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Read the board
+        env:
+          GH_TOKEN: ${{ secrets.BOARD_TOKEN }}
+        run: python sync_board.py
+      - name: Commit the snapshot when it changed
+        run: |
+          if git diff --quiet -- board.json; then
+            echo "board.json unchanged"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add board.json
+          git commit -m "chore: Refresh the board snapshot"
+          git push
