@@ -905,7 +905,7 @@ async function loadLive(force) {
   loading = false; render();
 }
 async function loadSnapshot() {
-  try { const r = await fetch("board.json", { cache: "no-store" }); if (r.ok) takeBoard(await r.json(), "snapshot"); } catch (_) {}
+  try { const r = await fetch("board.json?t=" + Date.now(), { cache: "no-store" }); if (r.ok) takeBoard(await r.json(), "snapshot"); } catch (_) {}
 }
 function takeBoard(data, src) {
   if (source === "board" || !data || typeof data !== "object" || !data.items || typeof data.items !== "object") return;

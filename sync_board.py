@@ -86,13 +86,24 @@ def main():
             }
     if not any(v["status"] for v in items.values()):
         sys.exit("No project field came back: the token is missing the project scope.")
-    out = {"syncedAt": datetime.datetime.now(datetime.timezone.utc)
-           .replace(microsecond=0).isoformat().replace("+00:00", "+00:00"),
-           "source": "Scrum Board", "items": items}
     path = os.path.join(HERE, "board.json")
+    now = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat()
+    try:
+        before = json.load(open(path, encoding="utf-8"))
+    except Exception:
+        before = {}
+    # Only a real change rewrites the file: the commit, and the Pages rebuild behind it, are for
+    # news and not for a new timestamp. syncedAt therefore says when the board last moved.
+    if before.get("items") == items:
+        print("board unchanged since %s: nothing to commit" % before.get("syncedAt"))
+        return
+    out = {"syncedAt": now, "source": "Scrum Board", "items": items}
     json.dump(out, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1, sort_keys=False)
-    open(path, "a", encoding="utf-8").write("\n")
-    print("board.json: %d issues, %d done" % (len(items), sum(1 for v in items.values() if v["state"] == "done")))
+    open(path, "a", encoding="utf-8").write(chr(10))
+    moved = [n for n, v in items.items() if before.get("items", {}).get(n) != v]
+    print("board.json: %d issues, %d done, %d changed: %s"
+          % (len(items), sum(1 for v in items.values() if v["state"] == "done"),
+             len(moved), ", ".join("#" + n for n in moved[:12])))
 
 
 if __name__ == "__main__":
