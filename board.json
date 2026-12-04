@@ -1,5 +1,5 @@
 {
- "syncedAt": "2026-12-04T13:26:21+00:00",
+ "syncedAt": "2026-12-04T22:29:00+00:00",
  "source": "Scrum Board",
  "items": {
   "181": {
@@ -115,7 +115,7 @@
    ]
   },
   "693": {
-   "status": "Sprint Backlog",
+   "status": "In Review",
    "prio": "P0",
    "issue": "OPEN",
    "prs": [
@@ -271,11 +271,16 @@
    ]
   },
   "749": {
-   "status": "Sprint Backlog",
+   "status": "Done in 9",
    "prio": "P1",
-   "issue": "OPEN",
-   "prs": [],
-   "state": "todo",
+   "issue": "CLOSED",
+   "prs": [
+    {
+     "n": 944,
+     "state": "MERGED"
+    }
+   ],
+   "state": "done",
    "who": "luigiIeracitano",
    "est": 60,
    "deps": []
@@ -686,7 +691,7 @@
    ]
   },
   "918": {
-   "status": "Sprint Backlog",
+   "status": "In Review",
    "prio": "P2",
    "issue": "OPEN",
    "prs": [
@@ -761,11 +766,16 @@
    ]
   },
   "924": {
-   "status": "Sprint Backlog",
+   "status": "Done in 9",
    "prio": "P0",
-   "issue": "OPEN",
-   "prs": [],
-   "state": "todo",
+   "issue": "CLOSED",
+   "prs": [
+    {
+     "n": 946,
+     "state": "MERGED"
+    }
+   ],
+   "state": "done",
    "who": "luigiIeracitano",
    "est": 180,
    "deps": []
@@ -783,11 +793,16 @@
    ]
   },
   "926": {
-   "status": "Sprint Backlog",
+   "status": "In Review",
    "prio": "P1",
    "issue": "OPEN",
-   "prs": [],
-   "state": "todo",
+   "prs": [
+    {
+     "n": 947,
+     "state": "OPEN"
+    }
+   ],
+   "state": "review",
    "who": "Dimspronos",
    "est": 60,
    "deps": []
@@ -813,11 +828,11 @@
    "deps": []
   },
   "929": {
-   "status": "Sprint Backlog",
+   "status": "In Development",
    "prio": "P1",
    "issue": "OPEN",
    "prs": [],
-   "state": "todo",
+   "state": "dev",
    "who": "luigiIeracitano",
    "est": 180,
    "deps": []
