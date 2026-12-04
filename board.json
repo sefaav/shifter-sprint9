@@ -1,5 +1,5 @@
 {
- "syncedAt": "2026-12-03T23:35:14+00:00",
+ "syncedAt": "2026-12-04T13:26:21+00:00",
  "source": "Scrum Board",
  "items": {
   "181": {
@@ -118,8 +118,13 @@
    "status": "Sprint Backlog",
    "prio": "P0",
    "issue": "OPEN",
-   "prs": [],
-   "state": "todo",
+   "prs": [
+    {
+     "n": 942,
+     "state": "OPEN"
+    }
+   ],
+   "state": "review",
    "who": "Lvuilleum",
    "est": 150,
    "deps": []
@@ -625,8 +630,13 @@
    "status": "Sprint Backlog",
    "prio": "P1",
    "issue": "OPEN",
-   "prs": [],
-   "state": "todo",
+   "prs": [
+    {
+     "n": 941,
+     "state": "OPEN"
+    }
+   ],
+   "state": "review",
    "who": "thibaudPn",
    "est": 105,
    "deps": []
@@ -679,8 +689,13 @@
    "status": "Sprint Backlog",
    "prio": "P2",
    "issue": "OPEN",
-   "prs": [],
-   "state": "todo",
+   "prs": [
+    {
+     "n": 943,
+     "state": "OPEN"
+    }
+   ],
+   "state": "review",
    "who": "Lvuilleum",
    "est": 180,
    "deps": []
@@ -804,7 +819,7 @@
    "prs": [],
    "state": "todo",
    "who": "luigiIeracitano",
-   "est": 300,
+   "est": 180,
    "deps": []
   },
   "930": {
