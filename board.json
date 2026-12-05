@@ -1,5 +1,5 @@
 {
- "syncedAt": "2026-12-05T17:55:34+00:00",
+ "syncedAt": "2026-12-05T23:59:43+00:00",
  "source": "Scrum Board",
  "items": {
   "181": {
@@ -18,17 +18,17 @@
    "issue": "OPEN",
    "prs": [],
    "state": "todo",
-   "who": "",
+   "who": "yuaelTek",
    "est": 240,
    "deps": []
   },
   "296": {
-   "status": "Sprint Backlog",
+   "status": "In Review",
    "prio": "P0",
    "issue": "OPEN",
    "prs": [],
-   "state": "todo",
-   "who": "",
+   "state": "review",
+   "who": "yuaelTek",
    "est": 150,
    "deps": []
   },
@@ -38,7 +38,7 @@
    "issue": "OPEN",
    "prs": [],
    "state": "todo",
-   "who": "",
+   "who": "yuaelTek",
    "est": 150,
    "deps": []
   },
@@ -88,11 +88,11 @@
    "deps": []
   },
   "577": {
-   "status": "Sprint Backlog",
+   "status": "In Development",
    "prio": "P2",
    "issue": "OPEN",
    "prs": [],
-   "state": "todo",
+   "state": "dev",
    "who": "nestama4real",
    "est": 500,
    "deps": []
@@ -145,11 +145,16 @@
    "deps": []
   },
   "702": {
-   "status": "In Development",
+   "status": "In Review",
    "prio": "P2",
    "issue": "OPEN",
-   "prs": [],
-   "state": "dev",
+   "prs": [
+    {
+     "n": 958,
+     "state": "OPEN"
+    }
+   ],
+   "state": "review",
    "who": "nestama4real",
    "est": 60,
    "deps": [
@@ -158,11 +163,16 @@
    ]
   },
   "705": {
-   "status": "In Development",
+   "status": "In Review",
    "prio": "P2",
    "issue": "OPEN",
-   "prs": [],
-   "state": "dev",
+   "prs": [
+    {
+     "n": 957,
+     "state": "OPEN"
+    }
+   ],
+   "state": "review",
    "who": "nestama4real",
    "est": 60,
    "deps": [
@@ -170,11 +180,16 @@
    ]
   },
   "706": {
-   "status": "In Development",
+   "status": "In Review",
    "prio": "P2",
    "issue": "OPEN",
-   "prs": [],
-   "state": "dev",
+   "prs": [
+    {
+     "n": 956,
+     "state": "OPEN"
+    }
+   ],
+   "state": "review",
    "who": "nestama4real",
    "est": 60,
    "deps": [
@@ -234,12 +249,17 @@
    ]
   },
   "739": {
-   "status": "Sprint Backlog",
+   "status": "In Review",
    "prio": "P1",
    "issue": "OPEN",
-   "prs": [],
-   "state": "todo",
-   "who": "",
+   "prs": [
+    {
+     "n": 961,
+     "state": "OPEN"
+    }
+   ],
+   "state": "review",
+   "who": "yuaelTek",
    "est": 150,
    "deps": []
   },
@@ -259,7 +279,7 @@
    "issue": "OPEN",
    "prs": [],
    "state": "todo",
-   "who": "",
+   "who": "yuaelTek",
    "est": 90,
    "deps": []
   },
@@ -296,7 +316,7 @@
    "issue": "OPEN",
    "prs": [],
    "state": "todo",
-   "who": "",
+   "who": "yuaelTek",
    "est": 150,
    "deps": []
   },
@@ -306,7 +326,7 @@
    "issue": "OPEN",
    "prs": [],
    "state": "todo",
-   "who": "",
+   "who": "yuaelTek",
    "est": 30,
    "deps": []
   },
@@ -316,7 +336,7 @@
    "issue": "OPEN",
    "prs": [],
    "state": "todo",
-   "who": "",
+   "who": "yuaelTek",
    "est": 150,
    "deps": []
   },
@@ -345,11 +365,11 @@
    ]
   },
   "817": {
-   "status": "Sprint Backlog",
+   "status": "In Development",
    "prio": "P1",
    "issue": "OPEN",
    "prs": [],
-   "state": "todo",
+   "state": "dev",
    "who": "sefaav",
    "est": 210,
    "deps": [
@@ -357,11 +377,16 @@
    ]
   },
   "822": {
-   "status": "Sprint Backlog",
+   "status": "In Review",
    "prio": "P1",
    "issue": "OPEN",
-   "prs": [],
-   "state": "todo",
+   "prs": [
+    {
+     "n": 959,
+     "state": "OPEN"
+    }
+   ],
+   "state": "review",
    "who": "nestama4real",
    "est": 120,
    "deps": []
@@ -372,7 +397,7 @@
    "issue": "OPEN",
    "prs": [],
    "state": "todo",
-   "who": "",
+   "who": "yuaelTek",
    "est": 120,
    "deps": []
   },
@@ -828,12 +853,12 @@
    "deps": []
   },
   "928": {
-   "status": "Sprint Backlog",
+   "status": "In Development",
    "prio": "P1",
    "issue": "OPEN",
    "prs": [],
-   "state": "todo",
-   "who": "",
+   "state": "dev",
+   "who": "yuaelTek",
    "est": 150,
    "deps": []
   },
