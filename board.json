@@ -1,5 +1,5 @@
 {
- "syncedAt": "2026-12-05T23:59:43+00:00",
+ "syncedAt": "2026-12-06T17:50:02+00:00",
  "source": "Scrum Board",
  "items": {
   "181": {
@@ -78,11 +78,16 @@
    "deps": []
   },
   "506": {
-   "status": "Sprint Backlog",
+   "status": "In Review",
    "prio": "P2",
    "issue": "OPEN",
-   "prs": [],
-   "state": "todo",
+   "prs": [
+    {
+     "n": 963,
+     "state": "OPEN"
+    }
+   ],
+   "state": "review",
    "who": "Dimspronos",
    "est": 180,
    "deps": []
@@ -274,11 +279,11 @@
    "deps": []
   },
   "747": {
-   "status": "Sprint Backlog",
+   "status": "In Review",
    "prio": "P1",
    "issue": "OPEN",
    "prs": [],
-   "state": "todo",
+   "state": "review",
    "who": "yuaelTek",
    "est": 90,
    "deps": []
@@ -365,12 +370,12 @@
    ]
   },
   "817": {
-   "status": "In Development",
+   "status": "Sprint Backlog",
    "prio": "P1",
    "issue": "OPEN",
    "prs": [],
-   "state": "dev",
-   "who": "sefaav",
+   "state": "todo",
+   "who": "",
    "est": 210,
    "deps": [
     689
@@ -657,11 +662,16 @@
    "deps": []
   },
   "902": {
-   "status": "Sprint Backlog",
+   "status": "In Review",
    "prio": "P1",
    "issue": "OPEN",
-   "prs": [],
-   "state": "todo",
+   "prs": [
+    {
+     "n": 962,
+     "state": "OPEN"
+    }
+   ],
+   "state": "review",
    "who": "sefaav",
    "est": 180,
    "deps": []
