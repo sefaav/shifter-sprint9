@@ -1,5 +1,5 @@
 {
- "syncedAt": "2026-12-07T07:58:34+00:00",
+ "syncedAt": "2026-12-07T22:48:24+00:00",
  "source": "Scrum Board",
  "items": {
   "181": {
@@ -13,21 +13,21 @@
    "deps": []
   },
   "200": {
-   "status": "Sprint Backlog",
-   "prio": "P0",
-   "issue": "OPEN",
-   "prs": [],
-   "state": "todo",
-   "who": "yuaelTek",
-   "est": 240,
-   "deps": []
-  },
-  "296": {
    "status": "In Review",
    "prio": "P0",
    "issue": "OPEN",
    "prs": [],
    "state": "review",
+   "who": "yuaelTek",
+   "est": 240,
+   "deps": []
+  },
+  "296": {
+   "status": "Done in 9",
+   "prio": "P0",
+   "issue": "CLOSED",
+   "prs": [],
+   "state": "done",
    "who": "yuaelTek",
    "est": 150,
    "deps": []
@@ -58,12 +58,12 @@
    "deps": []
   },
   "474": {
-   "status": "Sprint Backlog",
+   "status": "In Development",
    "prio": "P2",
    "issue": "OPEN",
    "prs": [],
-   "state": "todo",
-   "who": "",
+   "state": "dev",
+   "who": "Dimspronos",
    "est": 60,
    "deps": []
   },
@@ -103,12 +103,17 @@
    "deps": []
   },
   "595": {
-   "status": "Sprint Backlog",
+   "status": "Done in 9",
    "prio": "P2",
-   "issue": "OPEN",
-   "prs": [],
-   "state": "todo",
-   "who": "",
+   "issue": "CLOSED",
+   "prs": [
+    {
+     "n": 976,
+     "state": "MERGED"
+    }
+   ],
+   "state": "done",
+   "who": "Dimspronos",
    "est": 90,
    "deps": []
   },
@@ -150,16 +155,16 @@
    "deps": []
   },
   "702": {
-   "status": "In Review",
+   "status": "Done in 9",
    "prio": "P2",
-   "issue": "OPEN",
+   "issue": "CLOSED",
    "prs": [
     {
      "n": 958,
-     "state": "OPEN"
+     "state": "MERGED"
     }
    ],
-   "state": "review",
+   "state": "done",
    "who": "nestama4real",
    "est": 60,
    "deps": [
@@ -168,16 +173,16 @@
    ]
   },
   "705": {
-   "status": "In Review",
+   "status": "Done in 9",
    "prio": "P2",
-   "issue": "OPEN",
+   "issue": "CLOSED",
    "prs": [
     {
      "n": 957,
-     "state": "OPEN"
+     "state": "MERGED"
     }
    ],
-   "state": "review",
+   "state": "done",
    "who": "nestama4real",
    "est": 60,
    "deps": [
@@ -316,11 +321,16 @@
    "deps": []
   },
   "753": {
-   "status": "Sprint Backlog",
+   "status": "In Review",
    "prio": "P1",
    "issue": "OPEN",
-   "prs": [],
-   "state": "todo",
+   "prs": [
+    {
+     "n": 988,
+     "state": "OPEN"
+    }
+   ],
+   "state": "review",
    "who": "yuaelTek",
    "est": 150,
    "deps": []
@@ -346,11 +356,11 @@
    "deps": []
   },
   "801": {
-   "status": "Sprint Backlog",
+   "status": "In Development",
    "prio": "P0",
    "issue": "OPEN",
    "prs": [],
-   "state": "todo",
+   "state": "dev",
    "who": "thibaudPn",
    "est": 180,
    "deps": [
@@ -417,26 +427,31 @@
    "deps": []
   },
   "850": {
-   "status": "Sprint Backlog",
+   "status": "Done in 9",
    "prio": "P2",
-   "issue": "OPEN",
-   "prs": [],
-   "state": "todo",
-   "who": "",
+   "issue": "CLOSED",
+   "prs": [
+    {
+     "n": 974,
+     "state": "MERGED"
+    }
+   ],
+   "state": "done",
+   "who": "Dimspronos",
    "est": 90,
    "deps": []
   },
   "860": {
-   "status": "In Review",
+   "status": "Done in 9",
    "prio": "P1",
-   "issue": "OPEN",
+   "issue": "CLOSED",
    "prs": [
     {
      "n": 953,
-     "state": "OPEN"
+     "state": "MERGED"
     }
    ],
-   "state": "review",
+   "state": "done",
    "who": "yuaelTek",
    "est": 180,
    "deps": []
@@ -452,16 +467,16 @@
    "deps": []
   },
   "875": {
-   "status": "In Review",
+   "status": "Done in 9",
    "prio": "P2",
-   "issue": "OPEN",
+   "issue": "CLOSED",
    "prs": [
     {
      "n": 966,
-     "state": "OPEN"
+     "state": "MERGED"
     }
    ],
-   "state": "review",
+   "state": "done",
    "who": "nestama4real",
    "est": 150,
    "deps": [
@@ -564,12 +579,17 @@
    ]
   },
   "884": {
-   "status": "Sprint Backlog",
+   "status": "In Review",
    "prio": "P2",
    "issue": "OPEN",
-   "prs": [],
-   "state": "todo",
-   "who": "",
+   "prs": [
+    {
+     "n": 979,
+     "state": "OPEN"
+    }
+   ],
+   "state": "review",
+   "who": "Dimspronos",
    "est": 90,
    "deps": [
     874,
@@ -582,7 +602,7 @@
    "issue": "OPEN",
    "prs": [],
    "state": "todo",
-   "who": "",
+   "who": "Dimspronos",
    "est": 90,
    "deps": [
     881
@@ -617,9 +637,14 @@
    "status": "Sprint Backlog",
    "prio": "P2",
    "issue": "OPEN",
-   "prs": [],
-   "state": "todo",
-   "who": "",
+   "prs": [
+    {
+     "n": 983,
+     "state": "OPEN"
+    }
+   ],
+   "state": "review",
+   "who": "Lvuilleum",
    "est": 150,
    "deps": [
     655,
@@ -667,12 +692,17 @@
    ]
   },
   "901": {
-   "status": "Sprint Backlog",
+   "status": "In Review",
    "prio": "P2",
    "issue": "OPEN",
-   "prs": [],
-   "state": "todo",
-   "who": "nestama4real",
+   "prs": [
+    {
+     "n": 980,
+     "state": "OPEN"
+    }
+   ],
+   "state": "review",
+   "who": "Dimspronos",
    "est": 60,
    "deps": []
   },
@@ -692,7 +722,7 @@
    "deps": []
   },
   "904": {
-   "status": "In Development",
+   "status": "In Review",
    "prio": "P1",
    "issue": "OPEN",
    "prs": [
@@ -701,7 +731,7 @@
      "state": "OPEN"
     }
    ],
-   "state": "dev",
+   "state": "review",
    "who": "thibaudPn",
    "est": 105,
    "deps": []
@@ -729,12 +759,17 @@
    ]
   },
   "915": {
-   "status": "Sprint Backlog",
+   "status": "In Review",
    "prio": "P2",
    "issue": "OPEN",
-   "prs": [],
-   "state": "todo",
-   "who": "",
+   "prs": [
+    {
+     "n": 978,
+     "state": "OPEN"
+    }
+   ],
+   "state": "review",
+   "who": "sefaav",
    "est": 150,
    "deps": []
   },
@@ -883,21 +918,31 @@
    "deps": []
   },
   "928": {
-   "status": "In Development",
+   "status": "In Review",
    "prio": "P1",
    "issue": "OPEN",
-   "prs": [],
-   "state": "dev",
+   "prs": [
+    {
+     "n": 977,
+     "state": "OPEN"
+    }
+   ],
+   "state": "review",
    "who": "yuaelTek",
    "est": 150,
    "deps": []
   },
   "929": {
-   "status": "In Development",
+   "status": "In Review",
    "prio": "P1",
    "issue": "OPEN",
-   "prs": [],
-   "state": "dev",
+   "prs": [
+    {
+     "n": 985,
+     "state": "OPEN"
+    }
+   ],
+   "state": "review",
    "who": "luigiIeracitano",
    "est": 180,
    "deps": []
