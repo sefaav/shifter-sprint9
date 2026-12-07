@@ -1,5 +1,5 @@
 {
- "syncedAt": "2026-12-07T00:10:14+00:00",
+ "syncedAt": "2026-12-07T07:58:34+00:00",
  "source": "Scrum Board",
  "items": {
   "181": {
@@ -868,11 +868,16 @@
    "deps": []
   },
   "927": {
-   "status": "In Development",
+   "status": "In Review",
    "prio": "P1",
    "issue": "OPEN",
-   "prs": [],
-   "state": "dev",
+   "prs": [
+    {
+     "n": 973,
+     "state": "OPEN"
+    }
+   ],
+   "state": "review",
    "who": "luigiIeracitano",
    "est": 60,
    "deps": []
