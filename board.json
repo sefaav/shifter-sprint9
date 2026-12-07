@@ -1,5 +1,5 @@
 {
- "syncedAt": "2026-12-06T17:50:02+00:00",
+ "syncedAt": "2026-12-07T00:10:14+00:00",
  "source": "Scrum Board",
  "items": {
   "181": {
@@ -254,16 +254,16 @@
    ]
   },
   "739": {
-   "status": "In Review",
+   "status": "Done in 9",
    "prio": "P1",
-   "issue": "OPEN",
+   "issue": "CLOSED",
    "prs": [
     {
      "n": 961,
-     "state": "OPEN"
+     "state": "MERGED"
     }
    ],
-   "state": "review",
+   "state": "done",
    "who": "yuaelTek",
    "est": 150,
    "deps": []
@@ -452,12 +452,17 @@
    "deps": []
   },
   "875": {
-   "status": "Sprint Backlog",
+   "status": "In Review",
    "prio": "P2",
    "issue": "OPEN",
-   "prs": [],
-   "state": "todo",
-   "who": "",
+   "prs": [
+    {
+     "n": 966,
+     "state": "OPEN"
+    }
+   ],
+   "state": "review",
+   "who": "nestama4real",
    "est": 150,
    "deps": [
     874
@@ -476,12 +481,17 @@
    ]
   },
   "877": {
-   "status": "Sprint Backlog",
+   "status": "In Review",
    "prio": "P2",
    "issue": "OPEN",
-   "prs": [],
-   "state": "todo",
-   "who": "",
+   "prs": [
+    {
+     "n": 967,
+     "state": "OPEN"
+    }
+   ],
+   "state": "review",
+   "who": "nestama4real",
    "est": 180,
    "deps": [
     874
@@ -629,12 +639,17 @@
    ]
   },
   "894": {
-   "status": "Sprint Backlog",
+   "status": "In Review",
    "prio": "P2",
    "issue": "OPEN",
-   "prs": [],
-   "state": "todo",
-   "who": "",
+   "prs": [
+    {
+     "n": 968,
+     "state": "OPEN"
+    }
+   ],
+   "state": "review",
+   "who": "nestama4real",
    "est": 150,
    "deps": []
   },
@@ -853,11 +868,11 @@
    "deps": []
   },
   "927": {
-   "status": "Sprint Backlog",
+   "status": "In Development",
    "prio": "P1",
    "issue": "OPEN",
    "prs": [],
-   "state": "todo",
+   "state": "dev",
    "who": "luigiIeracitano",
    "est": 60,
    "deps": []
