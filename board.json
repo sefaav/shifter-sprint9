@@ -1,5 +1,5 @@
 {
- "syncedAt": "2026-12-07T22:48:24+00:00",
+ "syncedAt": "2026-12-08T10:52:44+00:00",
  "source": "Scrum Board",
  "items": {
   "181": {
@@ -346,11 +346,16 @@
    "deps": []
   },
   "784": {
-   "status": "Sprint Backlog",
+   "status": "In Review",
    "prio": "P1",
    "issue": "OPEN",
-   "prs": [],
-   "state": "todo",
+   "prs": [
+    {
+     "n": 994,
+     "state": "OPEN"
+    }
+   ],
+   "state": "review",
    "who": "yuaelTek",
    "est": 150,
    "deps": []
@@ -707,16 +712,16 @@
    "deps": []
   },
   "902": {
-   "status": "In Review",
+   "status": "Done in 9",
    "prio": "P1",
-   "issue": "OPEN",
+   "issue": "CLOSED",
    "prs": [
     {
      "n": 962,
-     "state": "OPEN"
+     "state": "MERGED"
     }
    ],
-   "state": "review",
+   "state": "done",
    "who": "sefaav",
    "est": 180,
    "deps": []
