@@ -1,13 +1,18 @@
 {
- "syncedAt": "2026-12-08T10:52:44+00:00",
+ "syncedAt": "2026-12-08T23:30:36+00:00",
  "source": "Scrum Board",
  "items": {
   "181": {
-   "status": "In Development",
+   "status": "In Review",
    "prio": "P0",
    "issue": "OPEN",
-   "prs": [],
-   "state": "dev",
+   "prs": [
+    {
+     "n": 1005,
+     "state": "OPEN"
+    }
+   ],
+   "state": "review",
    "who": "Dimspronos",
    "est": 360,
    "deps": []
@@ -43,16 +48,16 @@
    "deps": []
   },
   "341": {
-   "status": "In Review",
+   "status": "Done in 9",
    "prio": "P1",
-   "issue": "OPEN",
+   "issue": "CLOSED",
    "prs": [
     {
      "n": 951,
-     "state": "OPEN"
+     "state": "MERGED"
     }
    ],
-   "state": "review",
+   "state": "done",
    "who": "yuaelTek",
    "est": 180,
    "deps": []
@@ -145,11 +150,16 @@
    "deps": []
   },
   "694": {
-   "status": "Sprint Backlog",
+   "status": "In Review",
    "prio": "P0",
    "issue": "OPEN",
-   "prs": [],
-   "state": "todo",
+   "prs": [
+    {
+     "n": 1001,
+     "state": "OPEN"
+    }
+   ],
+   "state": "review",
    "who": "Lvuilleum",
    "est": 150,
    "deps": []
@@ -247,11 +257,16 @@
    ]
   },
   "733": {
-   "status": "Sprint Backlog",
+   "status": "In Review",
    "prio": "P2",
    "issue": "OPEN",
-   "prs": [],
-   "state": "todo",
+   "prs": [
+    {
+     "n": 1000,
+     "state": "OPEN"
+    }
+   ],
+   "state": "review",
    "who": "nestama4real",
    "est": 45,
    "deps": [
@@ -294,11 +309,11 @@
    "deps": []
   },
   "748": {
-   "status": "Sprint Backlog",
+   "status": "In Development",
    "prio": "P1",
    "issue": "OPEN",
    "prs": [],
-   "state": "todo",
+   "state": "dev",
    "who": "luigiIeracitano",
    "est": 180,
    "deps": [
@@ -336,11 +351,16 @@
    "deps": []
   },
   "765": {
-   "status": "Sprint Backlog",
+   "status": "In Review",
    "prio": "P2",
    "issue": "OPEN",
-   "prs": [],
-   "state": "todo",
+   "prs": [
+    {
+     "n": 1004,
+     "state": "OPEN"
+    }
+   ],
+   "state": "review",
    "who": "yuaelTek",
    "est": 30,
    "deps": []
@@ -501,16 +521,16 @@
    ]
   },
   "877": {
-   "status": "In Review",
+   "status": "Done in 9",
    "prio": "P2",
-   "issue": "OPEN",
+   "issue": "CLOSED",
    "prs": [
     {
      "n": 967,
-     "state": "OPEN"
+     "state": "MERGED"
     }
    ],
-   "state": "review",
+   "state": "done",
    "who": "nestama4real",
    "est": 180,
    "deps": [
@@ -639,7 +659,7 @@
    ]
   },
   "889": {
-   "status": "Sprint Backlog",
+   "status": "In Review",
    "prio": "P2",
    "issue": "OPEN",
    "prs": [
@@ -697,16 +717,16 @@
    ]
   },
   "901": {
-   "status": "In Review",
+   "status": "Done in 9",
    "prio": "P2",
-   "issue": "OPEN",
+   "issue": "CLOSED",
    "prs": [
     {
      "n": 980,
-     "state": "OPEN"
+     "state": "MERGED"
     }
    ],
-   "state": "review",
+   "state": "done",
    "who": "Dimspronos",
    "est": 60,
    "deps": []
@@ -791,16 +811,16 @@
    ]
   },
   "918": {
-   "status": "In Review",
+   "status": "Done in 9",
    "prio": "P2",
-   "issue": "OPEN",
+   "issue": "CLOSED",
    "prs": [
     {
      "n": 943,
-     "state": "OPEN"
+     "state": "MERGED"
     }
    ],
-   "state": "review",
+   "state": "done",
    "who": "Lvuilleum",
    "est": 180,
    "deps": []
@@ -809,8 +829,13 @@
    "status": "Sprint Backlog",
    "prio": "P2",
    "issue": "OPEN",
-   "prs": [],
-   "state": "todo",
+   "prs": [
+    {
+     "n": 995,
+     "state": "OPEN"
+    }
+   ],
+   "state": "review",
    "who": "Lvuilleum",
    "est": 120,
    "deps": [
@@ -821,9 +846,14 @@
    "status": "Sprint Backlog",
    "prio": "P2",
    "issue": "OPEN",
-   "prs": [],
-   "state": "todo",
-   "who": "",
+   "prs": [
+    {
+     "n": 996,
+     "state": "OPEN"
+    }
+   ],
+   "state": "review",
+   "who": "Lvuilleum",
    "est": 240,
    "deps": []
   },
@@ -833,7 +863,7 @@
    "issue": "OPEN",
    "prs": [],
    "state": "todo",
-   "who": "",
+   "who": "Lvuilleum",
    "est": 240,
    "deps": [
     919,
