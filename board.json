@@ -1,5 +1,5 @@
 {
- "syncedAt": "2026-12-10T02:56:37+00:00",
+ "syncedAt": "2026-12-10T18:00:31+00:00",
  "source": "Scrum Board",
  "items": {
   "181": {
@@ -63,16 +63,16 @@
    "deps": []
   },
   "474": {
-   "status": "In Review",
+   "status": "Done in 9",
    "prio": "P2",
-   "issue": "OPEN",
+   "issue": "CLOSED",
    "prs": [
     {
      "n": 1020,
-     "state": "OPEN"
+     "state": "MERGED"
     }
    ],
-   "state": "review",
+   "state": "done",
    "who": "Dimspronos",
    "est": 60,
    "deps": []
@@ -133,18 +133,18 @@
    "deps": []
   },
   "690": {
-   "status": "In Review",
+   "status": "Done in 9",
    "prio": "P0",
-   "issue": "OPEN",
+   "issue": "CLOSED",
    "prs": [
     {
      "n": 1021,
-     "state": "OPEN"
+     "state": "MERGED"
     }
    ],
-   "state": "review",
+   "state": "done",
    "who": "sefaav",
-   "est": 210,
+   "est": 500,
    "deps": [
     689
    ]
@@ -165,16 +165,16 @@
    "deps": []
   },
   "694": {
-   "status": "In Review",
+   "status": "Done in 9",
    "prio": "P0",
-   "issue": "OPEN",
+   "issue": "CLOSED",
    "prs": [
     {
      "n": 1001,
-     "state": "OPEN"
+     "state": "MERGED"
     }
    ],
-   "state": "review",
+   "state": "done",
    "who": "Lvuilleum",
    "est": 150,
    "deps": []
@@ -309,11 +309,16 @@
    "deps": []
   },
   "740": {
-   "status": "Sprint Backlog",
+   "status": "In Development",
    "prio": "P1",
    "issue": "OPEN",
-   "prs": [],
-   "state": "todo",
+   "prs": [
+    {
+     "n": 1043,
+     "state": "OPEN"
+    }
+   ],
+   "state": "dev",
    "who": "thibaudPn",
    "est": 120,
    "deps": []
@@ -329,11 +334,16 @@
    "deps": []
   },
   "748": {
-   "status": "In Development",
+   "status": "In Review",
    "prio": "P1",
    "issue": "OPEN",
-   "prs": [],
-   "state": "dev",
+   "prs": [
+    {
+     "n": 1034,
+     "state": "OPEN"
+    }
+   ],
+   "state": "review",
    "who": "luigiIeracitano",
    "est": 180,
    "deps": [
@@ -371,16 +381,16 @@
    "deps": []
   },
   "765": {
-   "status": "In Review",
+   "status": "Done in 9",
    "prio": "P2",
-   "issue": "OPEN",
+   "issue": "CLOSED",
    "prs": [
     {
      "n": 1004,
-     "state": "OPEN"
+     "state": "MERGED"
     }
    ],
-   "state": "review",
+   "state": "done",
    "who": "yuaelTek",
    "est": 30,
    "deps": []
@@ -401,11 +411,16 @@
    "deps": []
   },
   "801": {
-   "status": "In Development",
+   "status": "Done in 9",
    "prio": "P0",
-   "issue": "OPEN",
-   "prs": [],
-   "state": "dev",
+   "issue": "CLOSED",
+   "prs": [
+    {
+     "n": 1028,
+     "state": "MERGED"
+    }
+   ],
+   "state": "done",
    "who": "thibaudPn",
    "est": 180,
    "deps": [
@@ -462,11 +477,16 @@
    "deps": []
   },
   "825": {
-   "status": "Sprint Backlog",
+   "status": "Done in 9",
    "prio": "P1",
-   "issue": "OPEN",
-   "prs": [],
-   "state": "todo",
+   "issue": "CLOSED",
+   "prs": [
+    {
+     "n": 1027,
+     "state": "MERGED"
+    }
+   ],
+   "state": "done",
    "who": "nestama4real",
    "est": 60,
    "deps": []
@@ -529,16 +549,16 @@
    ]
   },
   "876": {
-   "status": "In Review",
+   "status": "Done in 9",
    "prio": "P2",
-   "issue": "OPEN",
+   "issue": "CLOSED",
    "prs": [
     {
      "n": 1018,
-     "state": "OPEN"
+     "state": "MERGED"
     }
    ],
-   "state": "review",
+   "state": "done",
    "who": "nestama4real",
    "est": 90,
    "deps": [
@@ -563,16 +583,16 @@
    ]
   },
   "878": {
-   "status": "Sprint Backlog",
+   "status": "Done in 9",
    "prio": "P2",
-   "issue": "OPEN",
+   "issue": "CLOSED",
    "prs": [
     {
      "n": 1025,
-     "state": "OPEN"
+     "state": "MERGED"
     }
    ],
-   "state": "review",
+   "state": "done",
    "who": "Dimspronos",
    "est": 120,
    "deps": [
@@ -580,7 +600,7 @@
    ]
   },
   "879": {
-   "status": "Sprint Backlog",
+   "status": "In Review",
    "prio": "P2",
    "issue": "OPEN",
    "prs": [
@@ -597,11 +617,16 @@
    ]
   },
   "880": {
-   "status": "Sprint Backlog",
+   "status": "In Review",
    "prio": "P2",
    "issue": "OPEN",
-   "prs": [],
-   "state": "todo",
+   "prs": [
+    {
+     "n": 1042,
+     "state": "OPEN"
+    }
+   ],
+   "state": "review",
    "who": "Dimspronos",
    "est": 150,
    "deps": [
@@ -609,16 +634,16 @@
    ]
   },
   "882": {
-   "status": "In Review",
+   "status": "Done in 9",
    "prio": "P2",
-   "issue": "OPEN",
+   "issue": "CLOSED",
    "prs": [
     {
      "n": 1016,
-     "state": "OPEN"
+     "state": "MERGED"
     }
    ],
-   "state": "review",
+   "state": "done",
    "who": "nestama4real",
    "est": 90,
    "deps": [
@@ -629,12 +654,21 @@
    ]
   },
   "883": {
-   "status": "Sprint Backlog",
+   "status": "Done in 9",
    "prio": "P2",
-   "issue": "OPEN",
-   "prs": [],
-   "state": "todo",
-   "who": "",
+   "issue": "CLOSED",
+   "prs": [
+    {
+     "n": 1040,
+     "state": "OPEN"
+    },
+    {
+     "n": 1032,
+     "state": "MERGED"
+    }
+   ],
+   "state": "done",
+   "who": "Dimspronos",
    "est": 90,
    "deps": [
     881,
@@ -662,16 +696,16 @@
    ]
   },
   "885": {
-   "status": "In Review",
+   "status": "Done in 9",
    "prio": "P2",
-   "issue": "OPEN",
+   "issue": "CLOSED",
    "prs": [
     {
      "n": 1015,
-     "state": "OPEN"
+     "state": "MERGED"
     }
    ],
-   "state": "review",
+   "state": "done",
    "who": "Dimspronos",
    "est": 90,
    "deps": [
@@ -679,11 +713,16 @@
    ]
   },
   "886": {
-   "status": "Sprint Backlog",
+   "status": "In Review",
    "prio": "P2",
    "issue": "OPEN",
-   "prs": [],
-   "state": "todo",
+   "prs": [
+    {
+     "n": 1041,
+     "state": "OPEN"
+    }
+   ],
+   "state": "review",
    "who": "Dimspronos",
    "est": 180,
    "deps": [
@@ -754,16 +793,16 @@
    "deps": []
   },
   "895": {
-   "status": "In Review",
+   "status": "Done in 9",
    "prio": "P2",
-   "issue": "OPEN",
+   "issue": "CLOSED",
    "prs": [
     {
      "n": 1026,
-     "state": "OPEN"
+     "state": "MERGED"
     }
    ],
-   "state": "review",
+   "state": "done",
    "who": "nestama4real",
    "est": 150,
    "deps": [
@@ -913,16 +952,16 @@
    "deps": []
   },
   "921": {
-   "status": "In Review",
+   "status": "Done in 9",
    "prio": "P2",
-   "issue": "OPEN",
+   "issue": "CLOSED",
    "prs": [
     {
      "n": 1010,
-     "state": "OPEN"
+     "state": "MERGED"
     }
    ],
-   "state": "review",
+   "state": "done",
    "who": "Lvuilleum",
    "est": 240,
    "deps": [
@@ -931,11 +970,16 @@
    ]
   },
   "922": {
-   "status": "Sprint Backlog",
+   "status": "Done in 9",
    "prio": "P2",
-   "issue": "OPEN",
-   "prs": [],
-   "state": "todo",
+   "issue": "CLOSED",
+   "prs": [
+    {
+     "n": 1030,
+     "state": "MERGED"
+    }
+   ],
+   "state": "done",
    "who": "Lvuilleum",
    "est": 150,
    "deps": [
@@ -943,12 +987,17 @@
    ]
   },
   "923": {
-   "status": "Sprint Backlog",
+   "status": "In Review",
    "prio": "P1",
    "issue": "OPEN",
-   "prs": [],
-   "state": "todo",
-   "who": "",
+   "prs": [
+    {
+     "n": 1035,
+     "state": "OPEN"
+    }
+   ],
+   "state": "review",
+   "who": "Lvuilleum",
    "est": 150,
    "deps": [
     920,
