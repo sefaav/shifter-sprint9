@@ -1,5 +1,5 @@
 {
- "syncedAt": "2026-12-11T09:11:13+00:00",
+ "syncedAt": "2026-12-12T02:25:28+00:00",
  "source": "Scrum Board",
  "items": {
   "181": {
@@ -447,7 +447,7 @@
    ]
   },
   "817": {
-   "status": "Sprint Backlog",
+   "status": "Product Backlog",
    "prio": "P1",
    "issue": "OPEN",
    "prs": [],
@@ -866,9 +866,14 @@
    "status": "Sprint Backlog",
    "prio": "P2",
    "issue": "OPEN",
-   "prs": [],
-   "state": "todo",
-   "who": "nestama4real",
+   "prs": [
+    {
+     "n": 1066,
+     "state": "OPEN"
+    }
+   ],
+   "state": "review",
+   "who": "Lvuilleum",
    "est": 240,
    "deps": []
   },
@@ -1030,8 +1035,13 @@
    "status": "Sprint Backlog",
    "prio": "P1",
    "issue": "OPEN",
-   "prs": [],
-   "state": "todo",
+   "prs": [
+    {
+     "n": 1071,
+     "state": "OPEN"
+    }
+   ],
+   "state": "review",
    "who": "luigiIeracitano",
    "est": 180,
    "deps": [
